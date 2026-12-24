@@ -1,5 +1,0 @@
-# Temporary: keeps the github.io copy out of search results while the real
-# domain still points at Netlify. Delete this file when the custom domain is
-# attached to this GitHub Pages site, or it will block the real domain too.
-User-agent: *
-Disallow: /
