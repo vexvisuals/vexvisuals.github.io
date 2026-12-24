@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEX — Packages & Pricing for clinics</title>
+    <meta name="description" content="VEX monthly video packages for clinics: three tiers, campaign management and ad budget explained, terms.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Crect%20width%3D%22120%22%20height%3D%22100%22%20fill%3D%22%23F4F4F2%22%2F%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M22%2014C24.5%2014%2026.8%2025%2035%2044C42.2%2060.5%2049.5%2068%2057%2068C66.5%2068%2079%2056%2089%2045C90.5%2043.3%2089.8%2041.2%2087.5%2042.2C77.5%2046.8%2066.5%2055.5%2056.5%2056.2C47.5%2056.8%2039%2045%2031.5%2029C27.2%2019.5%2024%2014%2022%2014Z%22%2F%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M62%2056.5L88.5%2018C90.5%2015%2093.8%2014.5%2096.2%2016.5C98.8%2018.8%2099.5%2024.5%2098.2%2031C97.2%2035.8%2095.5%2040%2094.2%2042.5C93.5%2043.8%2092.2%2043.2%2092.6%2041.6C94.2%2035%2095.5%2027.5%2094%2023.2C93%2020.5%2091.2%2020.2%2089.2%2023.2L66.5%2057.2L62%2056.5Z%22%2F%3E%3C%2Fsvg%3E">
+<!-- Tailwind compiled inline: no CDN, renders with no network -->
+
+    <style>
+        /* Base Setup & Theme Variables */
+        :root {
+            --bg-paper: #F4F4F2;
+            --bg-surface: #ECECE9;
+            --ink: #111111;
+            --muted: #6E6E6E;
+            --grid-color: rgba(0, 0, 0, 0.06);
+            --header-bg: rgba(244, 244, 242, 0.78);
+            --blob-from: rgba(0, 0, 0, 0.14);
+            --blob-via: rgba(115, 115, 115, 0.18);
+            --ribbon-a: rgba(255, 255, 255, 0.30);
+            --ribbon-b: rgba(255, 255, 255, 0.02);
+            --ribbon-c: rgba(255, 255, 255, 0.24);
+            --input-bg: rgba(255, 255, 255, 0.72);
+            --input-focus: #FFFFFF;
+        }
+
+        html.dark {
+            --bg-paper: #0A0A0A;
+            --bg-surface: #141414;
+            --ink: #F4F4F2;
+            --muted: #888888;
+            --grid-color: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(10, 10, 10, 0.78);
+            --blob-from: rgba(255, 255, 255, 0.09);
+            --blob-via: rgba(160, 160, 160, 0.06);
+            --ribbon-a: rgba(255, 255, 255, 0.07);
+            --ribbon-b: rgba(255, 255, 255, 0.01);
+            --ribbon-c: rgba(255, 255, 255, 0.05);
+            --input-bg: rgba(20, 20, 20, 0.85);
+            --input-focus: #1C1C1C;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink);
+            font-family: 'Inter', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Arabic RTL Font Refinement */
+        html[dir="rtl"] body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        /* -------------------------------------------------------
+         * Analog Film Grain, Architectural Grid & Ambient Silhouette
+         * ------------------------------------------------------- */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0.045;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 180px 180px;
+        }
+        html.dark .film-grain {
+            opacity: 0.07;
+            mix-blend-mode: screen;
+        }
+
+        .swiss-grid-lines {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .swiss-grid-lines > div {
+            flex: 1 1 0;
+            border-right: 1px solid var(--grid-color);
+        }
+        .swiss-grid-lines > div:first-child {
+            border-left: 1px solid var(--grid-color);
+        }
+
+        .organic-silhouette {
+            background: radial-gradient(ellipse at 50% 42%, var(--blob-from) 0%, var(--blob-via) 44%, transparent 72%);
+            filter: blur(38px);
+            animation: silhouetteDrift 18s ease-in-out infinite;
+            will-change: transform;
+        }
+        @keyframes silhouetteDrift {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -52%) scale(1.045); }
+        }
+
+        /* Navigation Link Base State */
+        .nav-link {
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+
+        /* Phone-width refinements (keeps the Swiss grid intact on small screens) */
+        @media (max-width: 639px) {
+            p[data-i18n="heroTrustLine"] {
+                display: block;
+            }
+            p[data-i18n="heroTrustLine"] > span:first-child {
+                margin-inline-end: 0.5rem;
+                vertical-align: middle;
+            }
+        }
+        /* Footer social icons: hairline outline, muted to ink */
+        .footer-social {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: color 150ms ease;
+        }
+        .footer-social:hover { color: var(--ink); }
+        .footer-social:focus-visible { color: var(--ink); outline: 1px solid var(--ink); outline-offset: 4px; }
+
+        /* Hero statement line: we come to your clinic */
+        .hero-clinic-line {
+            font-size: 1.0625rem;
+            line-height: 1.35;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
+        }
+        @media (min-width: 640px) {
+            .hero-clinic-line { font-size: 1.375rem; }
+        }
+        @media (min-width: 1024px) {
+            .hero-clinic-line { font-size: 1.625rem; letter-spacing: -0.02em; }
+        }
+        html[dir="rtl"] p.hero-clinic-line { letter-spacing: 0; line-height: 1.55; max-width: 46rem; }
+        html[dir="rtl"] h1,
+        html[dir="rtl"] h2,
+        html[dir="rtl"] h3 {
+            letter-spacing: 0;
+        }
+
+        /* Experimental Glass / Motion-Blur Typography Effect */
+        .blur-focal-word {
+            position: relative;
+            display: inline-block;
+            color: var(--ink);
+            filter: blur(5.5px);
+            opacity: 0.72;
+            letter-spacing: -0.02em;
+            transition: filter 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s ease;
+            cursor: default;
+            will-change: filter, opacity;
+        }
+
+        /* Reveal on Hover or when active class is toggled */
+        .hero-headline:hover .blur-focal-word,
+        .blur-focal-word:hover,
+        .blur-focal-word.is-focused {
+            filter: blur(0px);
+            opacity: 1;
+        }
+
+        /* Subtle vertical frosted glass strip mimicking Vitrium Opus poster */
+        .glass-ribbon {
+            background: linear-gradient(90deg, var(--ribbon-a) 0%, var(--ribbon-b) 50%, var(--ribbon-c) 100%);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+        }
+
+        /* Continuous Scroll Layout — every section lives on one page */
+        .page-view {
+            position: relative;
+            scroll-margin-top: 92px;
+        }
+        @media (max-width: 640px) {
+            .page-view {
+                scroll-margin-top: 76px;
+            }
+        }
+        /* The hero still fills the first screen, everything else flows naturally */
+        #view-home {
+            min-height: calc(100vh - 5rem);
+        }
+        @media (max-width: 640px) {
+            #view-home {
+                min-height: calc(100vh - 4rem);
+            }
+        }
+        /* Scroll progress hairline */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            inset-inline-start: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--ink);
+            transform: scaleX(0);
+            transform-origin: left center;
+            opacity: 0.8;
+            z-index: 50;
+            pointer-events: none;
+        }
+        [dir="rtl"] .scroll-progress {
+            transform-origin: right center;
+        }
+
+        /* Active Nav Indicator */
+        .nav-link.active {
+            color: var(--ink);
+        }
+        .nav-link.active::after {
+            width: 100% !important;
+        }
+
+        /* Theme Surface Helpers */
+        .theme-header {
+            background-color: var(--header-bg);
+            transition: background-color 0.45s ease, border-color 0.45s ease;
+        }
+        .theme-input {
+            background-color: var(--input-bg);
+            color: var(--ink);
+            border-color: var(--grid-color);
+        }
+        .theme-input:focus {
+            background-color: var(--input-focus);
+            border-color: var(--ink);
+        }
+
+        /* -------------------------------------------------------
+         * Kinetic Text Marquee & Soft Motion Blur Animations
+         * ------------------------------------------------------- */
+        @keyframes kineticScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .kinetic-track {
+            display: flex;
+            width: max-content;
+            animation: kineticScroll 32s linear infinite;
+            will-change: transform;
+        }
+        .kinetic-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes kineticFadeUpBlur {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: translateY(0);
+            }
+        }
+        .kinetic-reveal {
+            animation: kineticFadeUpBlur 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .kinetic-delay-1 { animation-delay: 0.08s; }
+        .kinetic-delay-2 { animation-delay: 0.18s; }
+        .kinetic-delay-3 { animation-delay: 0.28s; }
+
+        /* Reels Showcase Motion Blur & Transition */
+        .reel-stage-card {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, filter, opacity;
+        }
+        .reel-stage-card.is-transitioning-next {
+            opacity: 0.15;
+            filter: blur(14px);
+            transform: translateX(-28px) scale(0.95);
+        }
+        .reel-stage-card.is-transitioning-prev {
+            opacity: 0.15;
+            filter: blur(14px);
+            transform: translateX(28px) scale(0.95);
+        }
+
+        /* Subtle Ambient Side Reel Blur */
+        .reel-preview-side {
+            filter: blur(4.5px) grayscale(40%);
+            opacity: 0.42;
+            transform: scale(0.84);
+            transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .reel-preview-side:hover {
+            filter: blur(1px) grayscale(0%);
+            opacity: 0.78;
+            transform: scale(0.88);
+        }
+
+        /* Smooth Kinetic Floating Text */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float-slow {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+
+        /* Pricing Horizontal Scroll Strip (Monochrome Industrial Style) */
+        .pricing-scroll-container {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 1.25rem;
+            padding-top: 1.25rem;
+        }
+        .pricing-scroll-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        .pricing-scroll-container::-webkit-scrollbar-track {
+            background: var(--grid-color);
+            border-radius: 999px;
+        }
+        .pricing-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--ink);
+            border-radius: 999px;
+        }
+        .pricing-card {
+            scroll-snap-align: center;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.4s ease,
+                        box-shadow 0.45s ease;
+        }
+        .pricing-card:hover {
+            transform: translateY(-4px);
+        }
+        .pricing-card-featured {
+            background: linear-gradient(180deg, rgba(17,17,17,0.08) 0%, rgba(17,17,17,0.02) 45%, var(--bg-surface) 100%);
+        }
+        html.dark .pricing-card-featured {
+            background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(140,140,140,0.06) 45%, #111111 100%);
+        }
+
+        /* -------------------------------------------------------
+         * Pricing Cards — dark tonal cards, elevated middle pick
+         * ------------------------------------------------------- */
+        .pricing-scroll-container {
+            padding-top: 2.4rem;
+            padding-bottom: 2.4rem;
+            align-items: stretch;
+        }
+        .pkg-card {
+            background: linear-gradient(180deg, #1D1D1D 0%, #131313 52%, #0C0C0C 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 26px;
+            color: #F4F4F2;
+            box-shadow: 0 26px 48px -28px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(255, 255, 255, 0.03) inset;
+        }
+        .pkg-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 34px 60px -28px rgba(0, 0, 0, 0.62), 0 2px 0 rgba(255, 255, 255, 0.05) inset;
+            border-color: rgba(255, 255, 255, 0.26);
+        }
+        .pkg-card-featured {
+            background: linear-gradient(180deg, #4C4C4C 0%, #2A2A2A 40%, #141414 100%);
+            border-color: rgba(255, 255, 255, 0.24);
+            box-shadow: 0 40px 74px -30px rgba(0, 0, 0, 0.62), 0 2px 0 rgba(255, 255, 255, 0.10) inset;
+            margin-top: -1.15rem;
+            margin-bottom: -1.15rem;
+        }
+        .pkg-card-featured:hover {
+            border-color: rgba(255, 255, 255, 0.32);
+            box-shadow: 0 48px 84px -30px rgba(0, 0, 0, 0.68), 0 2px 0 rgba(255, 255, 255, 0.14) inset;
+        }
+        html.dark .pkg-card {
+            background: linear-gradient(180deg, #1A1A1A 0%, #131313 52%, #0E0E0E 100%);
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 26px 48px -30px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(255, 255, 255, 0.04) inset;
+        }
+        html.dark .pkg-card-featured {
+            background: linear-gradient(180deg, #3C3C3C 0%, #232323 42%, #121212 100%);
+            border-color: rgba(255, 255, 255, 0.26);
+            box-shadow: 0 40px 74px -30px rgba(0, 0, 0, 0.95), 0 2px 0 rgba(255, 255, 255, 0.10) inset;
+        }
+        .pkg-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.32rem 0.7rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(244, 244, 242, 0.82);
+            white-space: nowrap;
+        }
+        .pkg-card-featured .pkg-badge {
+            background: #F4F4F2;
+            border-color: transparent;
+            color: #111111;
+        }
+        .pkg-icon {
+            width: 1.05rem;
+            height: 1.05rem;
+            flex: 0 0 auto;
+            margin-top: 0.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pkg-card-featured .pkg-icon {
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        .pkg-icon::after {
+            content: "";
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .pkg-cta {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            padding-block: 0.5rem;
+            padding-inline: 1.15rem 0.5rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            color: #F4F4F2;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            text-align: start;
+            cursor: pointer;
+            transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+        }
+        .pkg-cta:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .pkg-cta:active {
+            transform: scale(0.985);
+        }
+        .pkg-card-featured .pkg-cta {
+            background: #F4F4F2;
+            border-color: transparent;
+            color: #111111;
+        }
+        .pkg-card-featured .pkg-cta:hover {
+            background: #FFFFFF;
+        }
+        .pkg-cta-arrow {
+            width: 2rem;
+            height: 2rem;
+            flex: 0 0 auto;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F4F4F2;
+            color: #111111;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pkg-card-featured .pkg-cta-arrow {
+            background: #111111;
+            color: #F4F4F2;
+        }
+        .pkg-cta:hover .pkg-cta-arrow {
+            transform: translateX(3px);
+        }
+        html[dir="rtl"] .pkg-cta:hover .pkg-cta-arrow {
+            transform: translateX(-3px);
+        }
+
+        /* -------------------------------------------------------
+         * Package cards — chosen state (lift, brighter edge, one
+         * small confirming response on the price)
+         * ------------------------------------------------------- */
+        .pkg-card.is-selected {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.62);
+            box-shadow: 0 30px 58px -26px rgba(0, 0, 0, 0.60), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+        }
+        .pkg-card-featured.is-selected {
+            border-color: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 44px 78px -28px rgba(0, 0, 0, 0.66), 0 2px 0 rgba(255, 255, 255, 0.16) inset;
+        }
+        html.dark .pkg-card.is-selected {
+            border-color: rgba(255, 255, 255, 0.66);
+        }
+        html.dark .pkg-card-featured.is-selected {
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+        @keyframes pkgConfirm {
+            0%   { filter: none; }
+            40%  { filter: brightness(1.5); }
+            100% { filter: none; }
+        }
+        .pkg-card.is-selected [data-i18n$="Price"] {
+            animation: pkgConfirm 0.55s ease-out both;
+        }
+        /* -------------------------------------------------------
+         * Package cards — a slow highlight travelling along the
+         * border on hover. Border only: the ring is a masked
+         * pseudo-element, so the card body never brightens.
+         * ------------------------------------------------------- */
+        @property --pkg-sweep {
+            syntax: '<angle>';
+            inherits: false;
+            initial-value: 0deg;
+        }
+        .pkg-card {
+            position: relative;
+        }
+        .pkg-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: conic-gradient(from var(--pkg-sweep),
+                rgba(255, 250, 242, 0) 0deg,
+                rgba(255, 250, 242, 0) 214deg,
+                rgba(255, 250, 242, 0.10) 262deg,
+                rgba(255, 251, 246, 0.34) 300deg,
+                rgba(255, 252, 248, 0.78) 328deg,
+                rgba(255, 254, 252, 0.98) 344deg,
+                rgba(255, 252, 248, 0.55) 352deg,
+                rgba(255, 250, 242, 0.18) 357deg,
+                rgba(255, 250, 242, 0) 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+                    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                    mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes pkgSweep {
+            from { --pkg-sweep: 0deg; }
+            to   { --pkg-sweep: 360deg; }
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .pkg-card:hover::after {
+                opacity: 1;
+                animation: pkgSweep 3.6s linear infinite;
+            }
+        }
+        /* Code-request form: honeypot must be hidden but still submittable */
+        .code-honeypot {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pkg-card::after { display: none !important; }
+            .pkg-card:hover {
+                border-color: rgba(255, 255, 255, 0.42) !important;
+            }
+            .pkg-card.is-selected {
+                border-color: rgba(255, 255, 255, 0.72) !important;
+            }
+            .pkg-card.is-selected [data-i18n$="Price"] { animation: none !important; }
+        }
+
+        /* -------------------------------------------------------
+         * Campaign Band — full dark band with a faded wordmark
+         * ------------------------------------------------------- */
+        .pricing-band {
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+            background: radial-gradient(115% 120% at 82% -10%, #2C2C2C 0%, #161616 46%, #0B0B0B 100%);
+            color: #F4F4F2;
+            box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.6);
+        }
+        html.dark .pricing-band {
+            background: radial-gradient(115% 120% at 82% -10%, #2B2B2B 0%, #131313 46%, #070707 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 30px 60px -46px rgba(0, 0, 0, 0.9);
+        }
+        .pricing-band-watermark {
+            position: absolute;
+            top: 50%;
+            inset-inline-start: -7%;
+            transform: translateY(-50%);
+            font-size: clamp(15rem, 33vw, 30rem);
+            line-height: 0.72;
+            font-weight: 800;
+            letter-spacing: -0.07em;
+            color: rgba(255, 255, 255, 0.045);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+        .pricing-band-row {
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .pricing-band-row:last-child {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        /* -------------------------------------------------------
+         * 02 / How It Works — timeline that draws itself
+         * ------------------------------------------------------- */
+        .how-section {
+            --how-dot-border: rgba(17, 17, 17, 0.18);
+            --how-halo: rgba(17, 17, 17, 0.055);
+            --how-glow: rgba(17, 17, 17, 0.13);
+            --how-line: rgba(17, 17, 17, 0.34);
+        }
+        html.dark .how-section {
+            --how-dot-border: rgba(244, 244, 242, 0.22);
+            --how-halo: rgba(244, 244, 242, 0.06);
+            --how-glow: rgba(244, 244, 242, 0.16);
+            --how-line: rgba(244, 244, 242, 0.30);
+        }
+        .how-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0 24px;
+        }
+        .how-step {
+            position: relative;
+        }
+        .how-dot {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 9999px;
+            border: 1px solid var(--how-dot-border);
+            background: var(--bg-paper);
+            color: var(--muted);
+            transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.7s ease;
+        }
+        .how-num {
+            font-family: 'Space Mono', ui-monospace, monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            line-height: 1;
+        }
+        .how-pulse {
+            position: absolute;
+            inset: -1px;
+            border-radius: 9999px;
+            border: 1px solid var(--ink);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .how-step.is-lit .how-dot {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--bg-paper);
+            box-shadow: 0 0 0 7px var(--how-halo), 0 0 30px 9px var(--how-glow);
+        }
+        .how-step.is-lit .how-pulse {
+            animation: howPulse 0.95s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+        @keyframes howPulse {
+            0% { transform: scale(1); opacity: 0.40; }
+            100% { transform: scale(2.15); opacity: 0; }
+        }
+        .how-step-title {
+            margin-top: 22px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
+            color: var(--ink);
+        }
+        .how-step-desc {
+            margin-top: 8px;
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: var(--muted);
+            max-width: 32ch;
+        }
+        /* the connector segment: grows from this circle toward the next one */
+        .how-step::after {
+            content: '';
+            position: absolute;
+            z-index: 1;
+            top: 23px;
+            inset-inline-start: 23px;
+            width: 0;
+            height: 1px;
+            background: var(--how-line);
+            transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .how-step.is-lit::after {
+            width: calc(100% + 24px);
+        }
+        .how-step:last-child::after {
+            display: none;
+        }
+        @media (max-width: 767px) {
+            .how-timeline {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0;
+            }
+            .how-step {
+                padding-bottom: 34px;
+            }
+            .how-step:last-child {
+                padding-bottom: 0;
+            }
+            .how-step-title {
+                margin-top: 18px;
+            }
+            .how-step::after {
+                top: 46px;
+                inset-inline-start: 23px;
+                width: 1px;
+                height: 0;
+                transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .how-step.is-lit::after {
+                width: 1px;
+                height: calc(100% - 23px);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .how-step::after,
+            .how-dot {
+                transition: none;
+            }
+            .how-step::after {
+                width: calc(100% + 24px);
+            }
+            .how-step.is-lit .how-pulse {
+                animation: none;
+            }
+        }
+        @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+            .how-step::after {
+                width: 1px;
+                height: calc(100% - 23px);
+            }
+        }
+
+        /* Package booking modal (monochrome inline validation) */
+        .booking-error {
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+            letter-spacing: 0.01em;
+        }
+        .booking-error::before {
+            content: '▸ ';
+            opacity: 0.5;
+        }
+        .theme-input.is-invalid {
+            border-color: var(--ink);
+            box-shadow: inset 0 0 0 1px var(--ink);
+        }
+        .booking-summary {
+            border-top: 1px solid var(--grid-color);
+            border-bottom: 1px solid var(--grid-color);
+        }
+        /* Custom Modal Backdrop */
+        .modal-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* -------------------------------------------------------
+         * Intro Preloader (1-second blur fade-out)
+         * ------------------------------------------------------- */
+        #vexPreloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #0A0A0A;
+            color: #F4F4F2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            animation: vexIntroOut 800ms cubic-bezier(0.4, 0, 0.2, 1) 2000ms forwards;
+        }
+        #vexPreloader.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        @keyframes vexIntroOut {
+            from { opacity: 1; visibility: visible; }
+            to { opacity: 0; visibility: hidden; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #vexPreloader {
+                display: none !important;
+                animation: none !important;
+            }
+        }
+        @keyframes preloaderLogoIn {
+            0% {
+                opacity: 0;
+                filter: blur(8px);
+                transform: scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1);
+            }
+        }
+        .preloader-logo {
+            animation: preloaderLogoIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* -------------------------------------------------------
+         * Custom Magnetic Cursor (Desktop Pointer Devices Only)
+         * ------------------------------------------------------- */
+        @media (pointer: fine) {
+            body.has-custom-cursor,
+            body.has-custom-cursor a,
+            body.has-custom-cursor button,
+            body.has-custom-cursor input,
+            body.has-custom-cursor select {
+                cursor: none !important;
+            }
+            .vex-cursor-dot,
+            .vex-cursor-ring {
+                position: fixed;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                z-index: 10000;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                transition: opacity 0.25s ease,
+                            width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                            height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                            background-color 0.3s ease,
+                            border-color 0.3s ease;
+                will-change: transform, width, height;
+            }
+            .vex-cursor-dot {
+                width: 6px;
+                height: 6px;
+                background-color: var(--ink);
+            }
+            .vex-cursor-ring {
+                width: 34px;
+                height: 34px;
+                border: 1px solid var(--ink);
+                opacity: 0.45;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Space Mono', monospace;
+                font-size: 8px;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--paper);
+            }
+            .vex-cursor-ring.is-hovering {
+                width: 54px;
+                height: 54px;
+                background-color: rgba(17, 17, 17, 0.08);
+                border-color: var(--ink);
+            }
+            html.dark .vex-cursor-ring.is-hovering {
+                background-color: rgba(244, 244, 242, 0.12);
+            }
+            .vex-cursor-ring.is-reel {
+                width: 68px;
+                height: 68px;
+                background-color: var(--ink);
+                border-color: var(--ink);
+                opacity: 0.92;
+            }
+            .vex-cursor-dot.is-hidden {
+                opacity: 0 !important;
+            }
+        }
+    
+        /* Reels: poster frame and click-to-play stage */
+        .reel-poster { object-fit: cover; object-position: center; transition: opacity .35s ease; }
+        .reel-scrim { transition: opacity .35s ease; }
+        .reel-stage-card .reel-caption { transition: opacity .3s ease; }
+        .reel-stage-card.is-playing .reel-poster,
+        .reel-stage-card.is-playing .reel-scrim,
+        .reel-stage-card.is-playing .reel-caption,
+        .reel-stage-card.is-playing .reel-play { opacity: 0; pointer-events: none; }
+        #activeReelFrameSlot { position: absolute; inset: 0; z-index: 5; background: transparent; pointer-events: none; }
+        .reel-stage-card.is-playing #activeReelFrameSlot { pointer-events: auto; background: #000; }
+        #activeReelFrameSlot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        /* Touch devices have no hover: keep the headline sharp and drop the hint */
+        @media (hover: none), (pointer: coarse) {
+            .blur-focal-word {
+                filter: none !important;
+                opacity: 1 !important;
+            }
+            .hover-hint { display: none !important; }
+        }
+
+        /* Phone header: logo and nav each get their own row, nothing overlaps */
+        @media (max-width: 560px) {
+            .vex-header-inner {
+                height: auto !important;
+                flex-wrap: wrap;
+                row-gap: 0.55rem;
+                padding-top: 0.6rem;
+                padding-bottom: 0.6rem;
+            }
+            .vex-header-inner nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 1.1rem;
+            }
+            .vex-header-logo { flex-shrink: 0; }
+            .vex-header-tools { flex-shrink: 0; margin-inline-start: auto; }
+        }
+
+        /* Phone: the header Book a Call pill is desktop-only. This compact
+           icon pill keeps the call to action reachable below 640px without
+           crowding the logo or the AR/EN toggle, and without changing the
+           desktop header at all. */
+        .vex-header-cta-mobile { display: none; }
+        /* The footer phone number is the one thing a phone visitor can act on,
+           so it gets a real tap height instead of the 15px of the mono links. */
+        .footer-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            line-height: 1.2;
+        }
+        @media (max-width: 639px) {
+            .vex-header-cta-mobile {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
+                border-radius: 9999px;
+                flex-shrink: 0;
+            }
+            .vex-header-cta-mobile svg { width: 18px; height: 18px; }
+        }
+
+        /* Phone: the oversized decorative watermark can push the RTL layout sideways */
+        @media (max-width: 560px) {
+            .vex-watermark { display: none !important; }
+        }
+
+        /* Phone: the badge + status line stack instead of fighting for one row */
+        @media (max-width: 560px) {
+            .badge-row {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 0.5rem !important;
+            }
+            .badge-row > * { max-width: 100% !important; }
+        }
+
+        /* Phone: section badges wrap instead of running off the edge (RTL especially) */
+        @media (max-width: 560px) {
+            [data-i18n$="Badge"] {
+                letter-spacing: 0.05em;
+                max-width: 100%;
+                white-space: normal;
+                line-height: 1.5;
+            }
+        }
+
+        /* The middle card is deliberately taller (negative margins), which
+           pushed its price and button 18px below the other two. Giving it the
+           same extra space at the bottom keeps the elevation and lines the
+           three prices up. */
+        .pkg-card.pkg-card-featured { padding-bottom: calc(1.75rem + 1.15rem); }
+        @media (min-width: 640px) { .pkg-card.pkg-card-featured { padding-bottom: calc(2rem + 1.15rem); } }
+</style>
+<style id="tw-compiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Cairo,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Space Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-4{left:1rem}.right-4{right:1rem}.right-5{right:1.25rem}.right-\[-6vw\]{right:-6vw}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.top-4{top:1rem}.top-5{top:1.25rem}.top-\[14vh\]{top:14vh}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.mt-0{margin-top:0}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-\[9px\]{margin-top:9px}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-\[9\/16\]{aspect-ratio:9/16}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-\[2px\]{height:2px}.h-\[520px\]{height:520px}.h-auto{height:auto}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.min-h-\[260px\]{min-height:260px}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-1\.5{width:.375rem}.w-1\/4{width:25%}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[18px\]{width:18px}.w-\[190px\]{width:190px}.w-\[270px\]{width:270px}.w-\[320px\]{width:320px}.w-\[420px\]{width:420px}.w-full{width:100%}.min-w-\[290px\]{min-width:290px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-\[1500px\]{max-width:1500px}.max-w-\[1600px\]{max-width:1600px}.max-w-\[440px\]{max-width:440px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.translate-x-0{--tw-translate-x:0px}.translate-x-0,.translate-x-0\.5{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-0\.5{--tw-translate-x:0.125rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[24px\]{border-radius:24px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-gridline{border-color:var(--grid-color)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/45{background-color:rgba(0,0,0,.45)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-current{background-color:currentColor}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-ink{background-color:var(--ink)}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23/var(--tw-bg-opacity,1))}.bg-paper{background-color:var(--bg-paper)}.bg-paperDark{background-color:var(--bg-surface)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-black{--tw-gradient-from:#000 var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/60{--tw-gradient-from:rgba(0,0,0,.6) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/90{--tw-gradient-from:rgba(0,0,0,.9) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-neutral-800{--tw-gradient-from:#262626 var(--tw-gradient-from-position);--tw-gradient-to:rgba(38,38,38,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-black{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#000 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-black\/45{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.45) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-neutral-900{--tw-gradient-to:hsla(0,0%,9%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#171717 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),transparent var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-black{--tw-gradient-to:#000 var(--tw-gradient-to-position)}.to-black\/25{--tw-gradient-to:rgba(0,0,0,.25) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-16{padding-bottom:4rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pt-12{padding-top:3rem}.pt-14{padding-top:3.5rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-9{padding-top:2.25rem}.text-center{text-align:center}.text-start{text-align:start}.font-mono{font-family:Space Mono,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.02\]{line-height:1.02}.leading-\[1\.04\]{line-height:1.04}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.06\]{line-height:1.06}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.045em\]{letter-spacing:-.045em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-\[0\.22em\]{letter-spacing:.22em}.tracking-\[0\.28em\]{letter-spacing:.28em}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.34em\]{letter-spacing:.34em}.tracking-\[0\.35em\]{letter-spacing:.35em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-ink{color:var(--ink)}.text-muted{color:var(--muted)}.text-paper{color:var(--bg-paper)}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/40{color:hsla(0,0%,100%,.4)}.text-white\/45{color:hsla(0,0%,100%,.45)}.text-white\/50{color:hsla(0,0%,100%,.5)}.text-white\/55{color:hsla(0,0%,100%,.55)}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-60{opacity:.6}.opacity-\[0\.03\]{opacity:.03}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.\!ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)!important;--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)!important;box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)!important}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.duration-700{transition-duration:.7s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-ink ::-moz-selection{background-color:var(--ink)}.selection\:bg-ink ::selection{background-color:var(--ink)}.selection\:text-paper ::-moz-selection{color:var(--bg-paper)}.selection\:text-paper ::selection{color:var(--bg-paper)}.selection\:bg-ink::-moz-selection{background-color:var(--ink)}.selection\:bg-ink::selection{background-color:var(--ink)}.selection\:text-paper::-moz-selection{color:var(--bg-paper)}.selection\:text-paper::selection{color:var(--bg-paper)}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:bottom-0:after{content:var(--tw-content);bottom:0}.after\:left-0:after{content:var(--tw-content);left:0}.after\:h-\[1px\]:after{content:var(--tw-content);height:1px}.after\:w-0:after{content:var(--tw-content);width:0}.after\:bg-ink:after{content:var(--tw-content);background-color:var(--ink)}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:duration-300:after{content:var(--tw-content);transition-duration:.3s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-black\/70:hover{background-color:rgba(0,0,0,.7)}.hover\:bg-ink:hover{background-color:var(--ink)}.hover\:bg-paperDark:hover{background-color:var(--bg-surface)}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-ink:hover{color:var(--ink)}.hover\:text-paper:hover{color:var(--bg-paper)}.hover\:opacity-85:hover{opacity:.85}.hover\:after\:w-full:hover:after{content:var(--tw-content);width:100%}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9}.active\:scale-90:active,.active\:scale-95:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.98\]:active,.group:hover .group-hover\:translate-x-1{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.dark\:opacity-\[0\.04\]:is(.dark *){opacity:.04}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-7{grid-column:span 7/span 7}.sm\:-mx-8{margin-left:-2rem;margin-right:-2rem}.sm\:mb-10{margin-bottom:2.5rem}.sm\:mb-12{margin-bottom:3rem}.sm\:mb-16{margin-bottom:4rem}.sm\:mb-20{margin-bottom:5rem}.sm\:mb-24{margin-bottom:6rem}.sm\:mb-6{margin-bottom:1.5rem}.sm\:mb-7{margin-bottom:1.75rem}.sm\:mb-8{margin-bottom:2rem}.sm\:mt-16{margin-top:4rem}.sm\:mt-7{margin-top:1.75rem}.sm\:inline-flex{display:inline-flex}.sm\:h-12{height:3rem}.sm\:h-20{height:5rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[640px\]{height:640px}.sm\:w-12{width:3rem}.sm\:w-20{width:5rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[310px\]{width:310px}.sm\:w-\[460px\]{width:460px}.sm\:w-\[560px\]{width:560px}.sm\:min-w-\[330px\]{min-width:330px}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-3\.5{gap:.875rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-7{padding-left:1.75rem;padding-right:1.75rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:py-28{padding-top:7rem;padding-bottom:7rem}.sm\:py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.sm\:pb-14{padding-bottom:3.5rem}.sm\:pb-24{padding-bottom:6rem}.sm\:pt-16{padding-top:4rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[56px\]{font-size:56px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:tracking-\[0\.14em\]{letter-spacing:.14em}}@media (min-width:768px){.md\:inline-block{display:inline-block}.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:-mx-12{margin-left:-3rem;margin-right:-3rem}.lg\:block{display:block}.lg\:w-\[220px\]{width:220px}.lg\:w-\[330px\]{width:330px}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:border-l{border-left-width:1px}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:py-20{padding-top:5rem;padding-bottom:5rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:pl-12{padding-left:3rem}.lg\:pl-14{padding-left:3.5rem}.lg\:text-7xl{font-size:4.5rem;line-height:1}.lg\:text-\[70px\]{font-size:70px}.lg\:text-\[74px\]{font-size:74px}.lg\:text-\[76px\]{font-size:76px}.lg\:text-\[78px\]{font-size:78px}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}.rtl\:left-5:where([dir=rtl],[dir=rtl] *){left:1.25rem}.rtl\:right-auto:where([dir=rtl],[dir=rtl] *){right:auto}.rtl\:rotate-180:where([dir=rtl],[dir=rtl] *){--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .rtl\:group-hover\:-translate-x-1:where([dir=rtl],[dir=rtl] *){--tw-translate-x:-0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:1024px){.rtl\:lg\:border-l-0:where([dir=rtl],[dir=rtl] *){border-left-width:0}.rtl\:lg\:border-r:where([dir=rtl],[dir=rtl] *){border-right-width:1px}.rtl\:lg\:pl-0:where([dir=rtl],[dir=rtl] *){padding-left:0}.rtl\:lg\:pr-12:where([dir=rtl],[dir=rtl] *){padding-right:3rem}.rtl\:lg\:pr-14:where([dir=rtl],[dir=rtl] *){padding-right:3.5rem}}</style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-ink selection:text-paper">
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-ink selection:text-paper">
+
+    <!-- Scroll progress hairline (fills as you move down the page) -->
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Intro Preloader (1 second blur fade-out) -->
+    <div id="vexPreloader" aria-hidden="true">
+        <div class="preloader-logo flex flex-col items-center gap-3 text-white">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 120 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 14C24.5 14 26.8 25 35 44C42.2 60.5 49.5 68 57 68C66.5 68 79 56 89 45C90.5 43.3 89.8 41.2 87.5 42.2C77.5 46.8 66.5 55.5 56.5 56.2C47.5 56.8 39 45 31.5 29C27.2 19.5 24 14 22 14Z"/>
+                <path d="M62 56.5L88.5 18C90.5 15 93.8 14.5 96.2 16.5C98.8 18.8 99.5 24.5 98.2 31C97.2 35.8 95.5 40 94.2 42.5C93.5 43.8 92.2 43.2 92.6 41.6C94.2 35 95.5 27.5 94 23.2C93 20.5 91.2 20.2 89.2 23.2L66.5 57.2L62 56.5Z"/>
+            </svg>
+            <span class="font-bold text-xl tracking-[0.34em]">VEX</span>
+            <span data-i18n="introWelcome" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-white/55">Welcome to VEX</span>
+        </div>
+    </div>
+    <noscript><style>#vexPreloader{display:none !important}</style></noscript>
+
+    <!-- Custom Cursor Elements (Desktop) -->
+    <div id="vexCursorDot" class="vex-cursor-dot hidden" aria-hidden="true"></div>
+    <div id="vexCursorRing" class="vex-cursor-ring hidden" aria-hidden="true"></div>
+
+    <!-- Analog Film Grain Texture -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Minimalist Architectural Grid Lines -->
+    <div class="swiss-grid-lines" aria-hidden="true">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div class="hidden lg:block"></div>
+        <div class="hidden lg:block"></div>
+    </div>
+
+    <!-- Interactive Halftone / Dithered Abstract Background Canvas -->
+    <canvas id="halftoneCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Organic Blurred Monochrome Silhouette (Inspired by reference poster shadows) -->
+    <div id="silhouetteBlob" class="organic-silhouette fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[520px] sm:w-[460px] sm:h-[640px] rounded-full pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- Subtle Oversized Official VEX Mark Watermark -->
+    <div class="fixed right-[-6vw] top-[14vh] w-[420px] sm:w-[560px] opacity-[0.03] dark:opacity-[0.04] pointer-events-none z-0 select-none text-ink" aria-hidden="true">
+        <svg viewBox="0 0 120 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+            <path d="M22 14C24.5 14 26.8 25 35 44C42.2 60.5 49.5 68 57 68C66.5 68 79 56 89 45C90.5 43.3 89.8 41.2 87.5 42.2C77.5 46.8 66.5 55.5 56.5 56.2C47.5 56.8 39 45 31.5 29C27.2 19.5 24 14 22 14Z"/>
+            <path d="M62 56.5L88.5 18C90.5 15 93.8 14.5 96.2 16.5C98.8 18.8 99.5 24.5 98.2 31C97.2 35.8 95.5 40 94.2 42.5C93.5 43.8 92.2 43.2 92.6 41.6C94.2 35 95.5 27.5 94 23.2C93 20.5 91.2 20.2 89.2 23.2L66.5 57.2L62 56.5Z"/>
+        </svg>
+    </div>
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="relative z-30 w-full border-b border-gridline theme-header backdrop-blur-md sticky top-0">
+        <div class="vex-header-inner max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- Left: Official VEX Logo (Inline SVG) -->
+            <button type="button" id="nav-home" onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-ink cursor-pointer" aria-label="VEX Home">
+                <svg class="w-8 h-8 sm:w-9 sm:h-9 text-ink transition-transform duration-500 ease-out group-hover:scale-105" viewBox="0 0 120 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 14C24.5 14 26.8 25 35 44C42.2 60.5 49.5 68 57 68C66.5 68 79 56 89 45C90.5 43.3 89.8 41.2 87.5 42.2C77.5 46.8 66.5 55.5 56.5 56.2C47.5 56.8 39 45 31.5 29C27.2 19.5 24 14 22 14Z"/>
+                    <path d="M62 56.5L88.5 18C90.5 15 93.8 14.5 96.2 16.5C98.8 18.8 99.5 24.5 98.2 31C97.2 35.8 95.5 40 94.2 42.5C93.5 43.8 92.2 43.2 92.6 41.6C94.2 35 95.5 27.5 94 23.2C93 20.5 91.2 20.2 89.2 23.2L66.5 57.2L62 56.5Z"/>
+                </svg>
+                <span class="text-lg sm:text-xl font-bold tracking-[0.28em] text-ink leading-none">
+                    VEX
+                </span>
+            </button>
+            <nav class="flex items-center gap-2 sm:gap-8 font-mono text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.14em]">
+            </nav>
+
+            <!-- Right: Dark/Light Toggle, Language Toggle & CTA -->
+            <div class="vex-header-tools flex items-center gap-2.5 sm:gap-3.5">
+                <!-- Dark / Light Mode Toggle -->
+                <button id="themeToggle" type="button" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-gridline bg-paperDark/60 hover:bg-paperDark text-ink transition-all duration-300 flex items-center justify-center cursor-pointer" aria-label="Toggle Dark Mode" title="Toggle Dark / Light Mode">
+                    <!-- Sun Icon (shown in Dark Mode) -->
+                    <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    </svg>
+                    <!-- Moon Icon (shown in Light Mode) -->
+                    <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+
+                <!-- EN / AR Switcher -->
+                <button id="langToggle" type="button" class="px-3 py-1.5 rounded-full border border-gridline bg-paperDark/60 hover:bg-paperDark text-[11px] font-mono font-bold tracking-wider text-ink transition-all duration-300 flex items-center gap-1.5 cursor-pointer" aria-label="Toggle Language">
+                    <span id="langLabel">AR</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
+                </button>
+
+                <!-- Book a Call Pill -->
+                <a href="https://wa.me/201507006930?text=Hello%20VEX%2C%20I%27d%20like%20to%20talk%20about%20a%20medical%20video%20package." target="_blank" rel="noopener noreferrer" data-i18n="navBook" class="hidden sm:inline-flex px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-ink text-paper text-xs sm:text-[13px] font-medium tracking-tight hover:opacity-85 transition-all duration-300 active:scale-95 shadow-sm cursor-pointer">
+                    Book a Call
+                </a>
+
+                <!-- Book a Call: compact icon pill, phones only (the full pill above is desktop only) -->
+                <a href="https://wa.me/201507006930?text=Hello%20VEX%2C%20I%27d%20like%20to%20talk%20about%20a%20medical%20video%20package." target="_blank" rel="noopener noreferrer" data-i18n-aria="navBook" aria-label="Book a Call" class="vex-header-cta-mobile bg-ink text-paper hover:opacity-90 transition-opacity">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================
+         VIEW 4: PRICING / PACKAGES (Monochrome PDF Offer + Horizontal Scroll)
+         =================================================== -->
+    <div id="view-pricing" class="page-view flex flex-col justify-between relative z-20">
+        <main id="pricingProtectedContent" class="w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+
+            <!-- Pricing Page Header -->
+            <div class="border-b border-gridline pb-10 sm:pb-14 mb-12 sm:mb-16">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+                    <span data-i18n="priceBadge" class="inline-flex items-center px-3 py-1 rounded-sm border border-gridline bg-paperDark/70 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink">
+                        [ PRICING ]
+                    </span>
+                    <span data-i18n="priceCurrency" class="font-mono text-[10px] sm:text-[11px] tracking-widest text-muted uppercase">
+                        ALL PRICES IN EGP
+                    </span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-[70px] font-bold tracking-[-0.035em] leading-[1.06] text-ink max-w-4xl mb-6 sm:mb-8 select-none">
+                    <span data-i18n="priceHero1">Clinic video that brings</span> <span data-i18n="priceHeroBlur" class="blur-focal-word">bookings</span><span data-i18n="priceHero2">, not just views.</span>
+                </h1>
+                <p data-i18n="priceHeroSub" class="text-sm sm:text-base lg:text-lg text-muted max-w-2xl leading-relaxed">
+                    We write, shoot, and edit the reels, and we run the ad campaign. Three monthly packages — each builds on the previous one.
+                </p>
+            </div>
+
+            <!-- 02 / How It Works — the consultative path, drawn as a timeline -->
+            <div class="how-section mb-16 sm:mb-24 border-t border-gridline pt-12 sm:pt-16">
+                <div class="max-w-3xl mb-12 sm:mb-16">
+                    <span data-i18n="howBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">
+                        [ 01 — HOW IT WORKS ]
+                    </span>
+                    <h2 data-i18n="howTitle" class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.05] text-ink">
+                        How It Works
+                    </h2>
+                    <p data-i18n="howSub" class="text-sm sm:text-base text-muted mt-4 max-w-xl leading-relaxed">
+                        From the first message to the first result.
+                    </p>
+                </div>
+
+                <div class="how-timeline">
+                    <div class="how-step">
+                        <span class="how-dot" aria-hidden="true">
+                            <span class="how-pulse"></span>
+                            <span class="how-num" dir="ltr">01</span>
+                        </span>
+                        <h3 data-i18n="how1T" class="how-step-title">Message or call.</h3>
+                        <p data-i18n="how1D" class="how-step-desc">Send a message or call us. We reply the same day.</p>
+                    </div>
+                    <div class="how-step">
+                        <span class="how-dot" aria-hidden="true">
+                            <span class="how-pulse"></span>
+                            <span class="how-num" dir="ltr">02</span>
+                        </span>
+                        <h3 data-i18n="how2T" class="how-step-title">A call or WhatsApp.</h3>
+                        <p data-i18n="how2D" class="how-step-desc">We agree on everything: the clinic, the specialty, and what it needs.</p>
+                    </div>
+                    <div class="how-step">
+                        <span class="how-dot" aria-hidden="true">
+                            <span class="how-pulse"></span>
+                            <span class="how-num" dir="ltr">03</span>
+                        </span>
+                        <h3 data-i18n="how3T" class="how-step-title">We set the visit date.</h3>
+                        <p data-i18n="how3D" class="how-step-desc">A time that suits you and the clinic's location.</p>
+                    </div>
+                    <div class="how-step">
+                        <span class="how-dot" aria-hidden="true">
+                            <span class="how-pulse"></span>
+                            <span class="how-num" dir="ltr">04</span>
+                        </span>
+                        <h3 data-i18n="how4T" class="how-step-title">A rep at your clinic.</h3>
+                        <p data-i18n="how4D" class="how-step-desc">They present the services, and together you pick the package and the ad budget.</p>
+                        <p data-i18n="how4Close" class="how-step-desc mt-2">The button only sends a message. You choose the package with the rep, at your clinic.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 / Packages — dark tonal cards on a horizontal scroll strip -->
+            <div class="mb-16 sm:mb-24">
+                <span data-i18n="pkgBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">
+                    [ 02 — PACKAGES ]
+                </span>
+                <div class="flex items-center justify-between gap-4 mb-1">
+                    <span data-i18n="priceScrollHint" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted">
+                        You approve every reel before it goes out. We reply the same day. Swipe for all three packages ⇄
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="scrollPricing(-1)" aria-label="Previous package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
+                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="scrollPricing(1)" aria-label="Next package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
+                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="pricingScrollTrack" class="pricing-scroll-container items-stretch">
+
+                    <!-- Package 01 — 2 Reels -->
+                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-7">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">01 /</span>
+                        </div>
+                        <h2 data-i18n="pkg1Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">6 Videos</h2>
+                        <span data-i18n="pkg1Tag" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mt-3">
+                            For Starting Out
+                        </span>
+                        <p data-i18n="pkg1Desc" class="text-xs sm:text-[13px] text-white/55 leading-relaxed mt-5">If you want to start and see how video works for your clinic without committing to a large package.</p>
+
+                        <ul class="mt-7 space-y-3.5">
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg1F1" class="text-xs sm:text-[13px] text-white/80 leading-snug">6 written scripts</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg1F2" class="text-xs sm:text-[13px] text-white/80 leading-snug">Full editing for every video</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg1F3" class="text-xs sm:text-[13px] text-white/80 leading-snug">A clear plan and publishing schedule</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg1F4" class="text-xs sm:text-[13px] text-white/80 leading-snug">One shoot day at your clinic</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg1F5" class="text-xs sm:text-[13px] text-white/80 leading-snug">End-of-month report</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-9">
+                            <div class="border-t border-white/10 pt-6">
+                                <div class="h-[18px] mb-1"></div>
+                                <div class="flex items-end gap-2 mt-0">
+                                    <span data-i18n="pkg1Price" class="text-5xl sm:text-[56px] font-bold tracking-[-0.045em] leading-none text-white" dir="ltr">6,000</span>
+                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openBooking('pkg1')" class="pkg-cta mt-6">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <span class="pkg-cta-arrow" aria-hidden="true">
+                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Package 02 — 4 Reels (the pick) -->
+                    <article class="pricing-card pkg-card pkg-card-featured flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-7">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">02 /</span>
+                            <span class="pkg-badge">
+                                <span data-i18n="pkg2Badge">Recommended</span>
+                            </span>
+                        </div>
+                        <h2 data-i18n="pkg2Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">10 Videos</h2>
+                        <span data-i18n="pkg2Tag" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 mt-3">
+                            For Consistency
+                        </span>
+                        <p data-i18n="pkg2Desc" class="text-xs sm:text-[13px] text-white/60 leading-relaxed mt-5">
+                            If you publish regularly and want a system that runs smoothly without asking 'what are we filming?' every month.
+                        </p>
+
+                        <ul class="mt-7 space-y-3.5">
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg2F1" class="text-xs sm:text-[13px] text-white/85 leading-snug">Everything in the 6-video package</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg2F2" class="text-xs sm:text-[13px] text-white/85 leading-snug">10 written scripts</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg2F3" class="text-xs sm:text-[13px] text-white/85 leading-snug">Monthly plan and publishing schedule</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg2F4" class="text-xs sm:text-[13px] text-white/85 leading-snug">One shoot day at your clinic</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg2F5" class="text-xs sm:text-[13px] text-white/85 leading-snug">End-of-month report</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-9">
+                            <div class="border-t border-white/15 pt-6">
+                                <div class="h-[18px] mb-1"></div>
+                                <div class="flex items-end gap-2 mt-0">
+                                    <span data-i18n="pkg2Price" class="text-5xl sm:text-[56px] font-bold tracking-[-0.045em] leading-none text-white" dir="ltr">8,000</span>
+                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60 pb-1.5">EGP</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openBooking('pkg2')" class="pkg-cta mt-6">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <span class="pkg-cta-arrow" aria-hidden="true">
+                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Package 03 — 6 Reels -->
+                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-7">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">03 /</span>
+                        </div>
+                        <h2 data-i18n="pkg3Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">15 Videos</h2>
+                        <span data-i18n="pkg3Tag" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mt-3">
+                            For Scale &amp; Data
+                        </span>
+                        <p data-i18n="pkg3Desc" class="text-xs sm:text-[13px] text-white/55 leading-relaxed mt-5">If you want the full month covered, and budget to push the strongest videos with ads.</p>
+
+                        <ul class="mt-7 space-y-3.5">
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg3F1" class="text-xs sm:text-[13px] text-white/80 leading-snug">Everything in the 10-video package</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg3F2" class="text-xs sm:text-[13px] text-white/80 leading-snug">15 written scripts</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg3F3" class="text-xs sm:text-[13px] text-white/80 leading-snug">Two shoot days for all fifteen videos</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg3F4" class="text-xs sm:text-[13px] text-white/80 leading-snug">Monthly plan and publishing schedule</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg3F5" class="text-xs sm:text-[13px] text-white/80 leading-snug">Ad-ready 9:16 cuts</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg3F6" class="text-xs sm:text-[13px] text-white/80 leading-snug">End-of-month report: spend and performance</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span data-i18n="pkg3F7" class="text-xs sm:text-[13px] text-white/80 leading-snug">Picking the best videos for paid ads</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-9">
+                            <div class="border-t border-white/10 pt-6">
+                                <div class="flex items-center justify-between gap-2 h-[18px] mb-1">
+                                    <span data-i18n="pkg3PriceWas" class="text-base font-bold tracking-[-0.02em] leading-none text-white/35 line-through decoration-white/40" dir="ltr">12,000</span>
+                                    <span data-i18n="pkg3Discount" class="inline-flex items-center px-2 py-[2px] rounded-sm bg-white/15 font-mono text-[9px] uppercase tracking-[0.12em] leading-none text-white">DISCOUNTED</span>
+                                </div>
+                                <div class="flex items-end gap-2 mt-0">
+                                    <span data-i18n="pkg3Price" class="text-5xl sm:text-[56px] font-bold tracking-[-0.045em] leading-none text-white" dir="ltr">11,500</span>
+                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openBooking('pkg3')" class="pkg-cta mt-6">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <span class="pkg-cta-arrow" aria-hidden="true">
+                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p data-i18n="pkgScopeNote" class="mt-8 sm:mt-10 max-w-2xl text-xs sm:text-sm text-muted leading-relaxed">
+                    The packages above are video only — design, page management and ads are separate services.
+                </p>
+
+                <!-- Ask block: one tap to WhatsApp, straight under the prices -->
+                <div class="mt-10 sm:mt-12 rounded-2xl border border-gridline bg-paperDark/50 px-5 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-8">
+                    <p data-i18n="askLine" class="max-w-2xl text-sm sm:text-base text-ink/85 leading-relaxed">
+                        Not sure which one fits? Send one message with your specialty and we'll tell you. We reply the same day.
+                    </p>
+                    <a id="pricingAskWaTop" data-i18n="askBtn" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20know%20which%20package%20fits%20my%20clinic." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:opacity-85 transition-opacity">
+                        Ask about a package
+                    </a>
+                </div>
+            </div>
+
+            <!-- 03 / How the Month Runs -->
+            <div class="mb-16 sm:mb-24 border-t border-gridline pt-12 sm:pt-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+                    <div>
+                        <span data-i18n="monthBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">
+                            [ 03 — HOW THE MONTH RUNS ]
+                        </span>
+                        <h2 data-i18n="monthTitle" class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                            Three steps every month.
+                        </h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-gridline">
+                    <div class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40">
+                        <span class="font-mono text-[10px] text-muted block mb-4">STEP 01 /</span>
+                        <h3 data-i18n="m1T" class="text-base sm:text-lg font-bold tracking-tight text-ink mb-2">Select 3–4 reels for paid ads.</h3>
+                        <p data-i18n="m1D" class="text-xs sm:text-sm text-muted leading-relaxed">From the published reels, we pick the strongest ones and launch them as ads.</p>
+                    </div>
+                    <div class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40">
+                        <span class="font-mono text-[10px] text-muted block mb-4">STEP 02 /</span>
+                        <h3 data-i18n="m2T" class="text-base sm:text-lg font-bold tracking-tight text-ink mb-2">Pause the weak, scale the strong.</h3>
+                        <p data-i18n="m2D" class="text-xs sm:text-sm text-muted leading-relaxed">Winning videos get more budget. Underperformers are paused and their budget shifts to the winners.</p>
+                    </div>
+                    <div class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40">
+                        <span class="font-mono text-[10px] text-muted block mb-4">STEP 03 /</span>
+                        <h3 data-i18n="m3T" class="text-base sm:text-lg font-bold tracking-tight text-ink mb-2">One-page report.</h3>
+                        <p data-i18n="m3D" class="text-xs sm:text-sm text-muted leading-relaxed">How much was spent, what ran, which reel performed best, and what we change next month — one page, not 20.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 / Tracking Bookings -->
+            <div class="mb-16 sm:mb-24 border-t border-gridline pt-12 sm:pt-16">
+                <div class="max-w-3xl mb-10 sm:mb-12">
+                    <span data-i18n="trackBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">
+                        [ 04 — THE REPORT ]
+                    </span>
+                    <h2 data-i18n="trackTitle" class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-4">
+                        One page at the end of the month.
+                    </h2>
+                    <p data-i18n="trackDesc" class="text-sm sm:text-base text-muted leading-relaxed">
+                        What we spent, what ran, which reel performed best, and what we change next month. The numbers come straight from the ad platforms — no guesswork.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 border-t border-l border-gridline">
+                    <div class="p-5 sm:p-6 border-r border-b border-gridline bg-paper/40 flex items-center justify-between gap-3">
+                        <span data-i18n="flow1" class="text-xs sm:text-sm font-medium text-ink">Reel</span>
+                        <span class="font-mono text-[10px] text-muted">01</span>
+                    </div>
+                    <div class="p-5 sm:p-6 border-r border-b border-gridline bg-paper/40 flex items-center justify-between gap-3">
+                        <span data-i18n="flow2" class="text-xs sm:text-sm font-medium text-ink">Ad campaign</span>
+                        <span class="font-mono text-[10px] text-muted">02</span>
+                    </div>
+                    <div class="p-5 sm:p-6 border-r border-b border-gridline bg-paper/40 flex items-center justify-between gap-3">
+                        <span data-i18n="flow3" class="text-xs sm:text-sm font-medium text-ink">Your clinic page</span>
+                        <span class="font-mono text-[10px] text-muted">03</span>
+                    </div>
+                    <div class="p-5 sm:p-6 border-r border-b border-gridline bg-paper/40 flex items-center justify-between gap-3">
+                        <span data-i18n="flow4" class="text-xs sm:text-sm font-medium text-ink">Patient message</span>
+                        <span class="font-mono text-[10px] text-muted">04</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03 / The Campaign — full dark band -->
+            <div class="pricing-band -mx-5 sm:-mx-8 lg:-mx-12 px-5 sm:px-8 lg:px-12 py-14 sm:py-20 mb-16 sm:mb-24">
+                <span class="pricing-band-watermark" aria-hidden="true">VEX</span>
+                <div class="relative z-10 max-w-[1500px] mx-auto">
+
+                    <div class="max-w-3xl">
+                        <span data-i18n="campBadge" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/45 block mb-5">
+                            [ 05 — CAMPAIGN MANAGEMENT & AD BUDGET ]
+                        </span>
+                        <h2 data-i18n="campTitle" class="text-4xl sm:text-6xl lg:text-[76px] font-bold tracking-[-0.04em] leading-[1.02] text-white">
+                            Ad spend isn't our money.
+                        </h2>
+                        <p data-i18n="campSub" class="text-sm sm:text-base text-white/55 leading-relaxed mt-6">
+                            The videos have their price, and the campaign has its own separate calculation. Three separate lines on the invoice — and one of them never even reaches us.
+                        </p>
+                    </div>
+
+                    <div class="mt-12 sm:mt-16">
+                        <div class="pricing-band-row grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 py-6 sm:py-7">
+                            <span class="sm:col-span-1 font-mono text-[11px] tracking-[0.18em] text-white/40">01</span>
+                            <h3 data-i18n="campItem1T" class="sm:col-span-4 text-lg sm:text-2xl font-bold tracking-tight text-white">Video production</h3>
+                            <p data-i18n="campItem1D" class="sm:col-span-7 text-xs sm:text-sm text-white/55 leading-relaxed">The package price above. Paid to VEX.</p>
+                        </div>
+                        <div class="pricing-band-row grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 py-6 sm:py-7">
+                            <span class="sm:col-span-1 font-mono text-[11px] tracking-[0.18em] text-white/40">02</span>
+                            <h3 data-i18n="campItem2T" class="sm:col-span-4 text-lg sm:text-2xl font-bold tracking-tight text-white">Campaign Management</h3>
+                            <p data-i18n="campItem2D" class="sm:col-span-7 text-xs sm:text-sm text-white/55 leading-relaxed">3,000 EGP/month up to 20,000 EGP spend. Above 20,000 EGP, we charge 15% on the excess only. Paid to VEX.</p>
+                        </div>
+                        <div class="pricing-band-row grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 py-6 sm:py-7">
+                            <span class="sm:col-span-1 font-mono text-[11px] tracking-[0.18em] text-white/40">03</span>
+                            <h3 data-i18n="campItem3T" class="sm:col-span-4 text-lg sm:text-2xl font-bold tracking-tight text-white">Ad Budget</h3>
+                            <p data-i18n="campItem3D" class="sm:col-span-7 text-xs sm:text-sm text-white/55 leading-relaxed">Paid directly to the ad account with the clinic's card. Never passes through us.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 mt-12 sm:mt-16">
+                        <div class="lg:col-span-7">
+                            <span data-i18n="campTableTitle" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mb-5">
+                                Example — Management Fee by Spend
+                            </span>
+                            <table class="w-full font-mono text-xs sm:text-[13px]">
+                                <thead>
+                                    <tr class="border-b border-white/20">
+                                        <th scope="col" data-i18n="colSpend" class="text-start pb-3 font-mono font-normal text-[10px] uppercase tracking-[0.18em] text-white/45">
+                                            Monthly Ad Spend
+                                        </th>
+                                        <th scope="col" data-i18n="colFee" class="text-start pb-3 font-mono font-normal text-[10px] uppercase tracking-[0.18em] text-white/45">
+                                            Campaign Management
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-white/85">
+                                    <tr class="border-b border-white/10">
+                                        <td class="py-3" dir="ltr">6,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                        <td class="py-3" dir="ltr">3,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/10">
+                                        <td class="py-3" dir="ltr">10,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                        <td class="py-3" dir="ltr">3,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/10">
+                                        <td class="py-3" dir="ltr">20,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                        <td class="py-3" dir="ltr">3,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/10">
+                                        <td class="py-3" dir="ltr">30,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                        <td class="py-3" dir="ltr">4,500 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3" dir="ltr">50,000 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                        <td class="py-3" dir="ltr">7,500 <span data-i18n="egpUnit" class="text-white/40">EGP</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="lg:col-span-5 lg:border-l rtl:lg:border-l-0 rtl:lg:border-r border-white/10 lg:pl-14 rtl:lg:pl-0 rtl:lg:pr-14">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 block mb-4">[ MINIMUM ]</span>
+                            <p data-i18n="campMinNote" class="text-xs sm:text-sm text-white/70 leading-relaxed">
+                                Minimum accepted ad budget is 6,000 EGP/month. Below that, there isn't enough data to tell which video works and which one wastes budget.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- 05 / Terms -->
+            <div class="border-t border-gridline pt-12 sm:pt-16">
+                <span data-i18n="termsBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">
+                    [ 06 — TERMS ]
+                </span>
+                <h2 data-i18n="termsTitle" class="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-8 sm:mb-10">
+                    The terms, clear from the start.
+                </h2>
+
+                <div class="max-w-3xl">
+                    <div class="border-t border-gridline pt-5 sm:pt-6">
+                        <h3 data-i18n="payNoteTitle" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-muted mb-4">
+                            A note on payment
+                        </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-ink mt-[9px] shrink-0"></span>
+                                <span data-i18n="term1" class="text-sm text-ink/85 leading-relaxed">50% up front before shooting, and the other 50% once the reels are delivered and approved, before we schedule publishing.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-ink mt-[9px] shrink-0"></span>
+                                <span data-i18n="term2" class="text-sm text-ink/85 leading-relaxed">All prices are in Egyptian pounds.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-gridline mt-7 pt-5 sm:mt-8 sm:pt-6">
+                        <h3 data-i18n="startNoteTitle" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-muted mb-4">
+                            To get started
+                        </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-ink mt-[9px] shrink-0"></span>
+                                <span data-i18n="term3" class="text-sm text-ink/85 leading-relaxed">The clinic name and specialty, the address, the doctors appearing in the reels, and a shooting date that suits the clinic.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing ask: the last thing on the page can be acted on -->
+            <div class="border-t border-gridline pt-10 sm:pt-14 mt-2">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-8">
+                    <p data-i18n="closeLine" class="max-w-xl text-sm sm:text-base text-ink/85 leading-relaxed">
+                        Still deciding? Send one message. We reply the same day.
+                    </p>
+                    <a id="pricingAskWaEnd" data-i18n="askBtn" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20know%20which%20package%20fits%20my%20clinic." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:opacity-85 transition-opacity">
+                        Ask about a package
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Kinetic Bottom Strip -->
+        <div id="pricingKineticStrip" class="hidden w-full border-t border-gridline overflow-hidden py-3 bg-paperDark/40 backdrop-blur-sm select-none">
+            <div class="kinetic-track font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-muted flex items-center gap-10">
+                <span>VEX MEDICAL PRICING</span><span>•</span>
+                <span>EGYPT — SAUDI ARABIA — IRAQ</span><span>•</span>
+                <span>6 / 10 / 15 VIDEOS</span><span>•</span>
+                <span>BOOKINGS, NOT JUST VIEWS</span><span>•</span>
+                <span>VEX MEDICAL PRICING</span><span>•</span>
+                <span>EGYPT — SAUDI ARABIA — IRAQ</span><span>•</span>
+                <span>6 / 10 / 15 VIDEOS</span><span>•</span>
+                <span>BOOKINGS, NOT JUST VIEWS</span><span>•</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="relative z-20 w-full border-t border-gridline">
+        <div class="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 flex flex-col sm:flex-row sm:items-center sm:justify-between items-center gap-6 sm:gap-8">
+            <div class="flex flex-col items-center sm:items-start gap-3">
+            <div class="flex items-center gap-3 text-ink">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 120 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M22 14C24.5 14 26.8 25 35 44C42.2 60.5 49.5 68 57 68C66.5 68 79 56 89 45C90.5 43.3 89.8 41.2 87.5 42.2C77.5 46.8 66.5 55.5 56.5 56.2C47.5 56.8 39 45 31.5 29C27.2 19.5 24 14 22 14Z"/>
+                    <path d="M62 56.5L88.5 18C90.5 15 93.8 14.5 96.2 16.5C98.8 18.8 99.5 24.5 98.2 31C97.2 35.8 95.5 40 94.2 42.5C93.5 43.8 92.2 43.2 92.6 41.6C94.2 35 95.5 27.5 94 23.2C93 20.5 91.2 20.2 89.2 23.2L66.5 57.2L62 56.5Z"/>
+                </svg>
+                <span class="text-base sm:text-lg font-bold tracking-[0.28em] leading-none">VEX</span>
+            </div>
+            <span data-i18n="footerNameMeaning" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted">VISUAL EXCELLENCE</span>
+            </div>
+
+            <!-- Contact: site, email, WhatsApp -->
+            <div class="flex flex-col items-center sm:items-end gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-muted">
+                <a href="https://vexvisuals.com" class="hover:text-ink transition-colors">vexvisuals.com</a>
+                <a href="mailto:vexvisuals.ag@gmail.com" class="hover:text-ink transition-colors normal-case tracking-normal" dir="ltr">vexvisuals.ag@gmail.com</a>
+                <a href="tel:+201507006930" class="footer-call text-ink hover:text-muted transition-colors" dir="ltr" aria-label="Call +20 15 0700 6930">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span dir="ltr">+20 15 0700 6930</span>
+                </a>
+            </div>
+
+            <!-- Social links: Instagram / Facebook / WhatsApp -->
+            <div class="flex items-center gap-5">
+                <a href="https://www.instagram.com/vexvisuals.ag/" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/vexvisuals.ag" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/201507006930" target="_blank" rel="noopener" aria-label="WhatsApp" class="footer-social">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.6A11 11 0 1 0 20.5 3.5z"/>
+                        <path d="M8.4 8.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.5.9 1.5 1.9 2.6 2.4.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.4-.7 1.8-.5.5-1.3.7-2.1.5-1.6-.4-3.2-1.4-4.5-2.7-1.2-1.2-2.2-2.7-2.5-4-.2-.9 0-1.6.4-2.1z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Book a package (details go straight to WhatsApp) -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 modal-backdrop">
+        <div class="bg-paper border border-gridline w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('bookingModal')" aria-label="Close" class="absolute top-5 right-5 rtl:right-auto rtl:left-5 w-8 h-8 rounded-full border border-gridline flex items-center justify-center text-muted hover:text-ink hover:bg-paperDark transition-colors cursor-pointer">
+                ✕
+            </button>
+            <span data-i18n="bookingBadge" class="font-mono text-[10px] uppercase tracking-widest text-muted">[ BOOKING ]</span>
+            <h2 data-i18n="bookingTitle" class="text-2xl font-bold tracking-tight text-ink mt-2 mb-1">Book your package</h2>
+            <p data-i18n="bookingSub" class="text-sm text-muted mb-5">Leave your details and we continue on WhatsApp.</p>
+
+            <div class="booking-summary flex items-baseline justify-between gap-4 py-4 mb-5">
+                <span id="bookingPkgName" class="text-base sm:text-lg font-bold tracking-tight text-ink">10 Videos</span>
+                <span class="font-mono text-xs text-muted whitespace-nowrap">
+                    <span id="bookingPkgPrice" class="text-ink font-bold text-base" dir="ltr">8,000</span>
+                    <span id="bookingPkgUnit" data-i18n="egpUnit">EGP</span>
+                </span>
+            </div>
+
+            <form id="bookingForm" class="space-y-4" novalidate>
+                <div>
+                    <label for="bookingName" data-i18n="bName" class="block text-xs font-medium text-ink mb-1.5">Name</label>
+                    <input id="bookingName" name="name" type="text" autocomplete="name" class="theme-input w-full px-4 py-2.5 rounded-lg border outline-none text-sm transition-colors">
+                    <p id="bookingNameErr" data-i18n="bErrName" class="booking-error hidden">Please enter your name.</p>
+                </div>
+                <div>
+                    <label for="bookingClinic" data-i18n="bClinic" class="block text-xs font-medium text-ink mb-1.5">Clinic name</label>
+                    <input id="bookingClinic" name="clinic" type="text" autocomplete="organization" class="theme-input w-full px-4 py-2.5 rounded-lg border outline-none text-sm transition-colors">
+                    <p id="bookingClinicErr" data-i18n="bErrClinic" class="booking-error hidden">Please enter the clinic name.</p>
+                </div>
+                <div>
+                    <label for="bookingSpecialty" class="block text-xs font-medium text-ink mb-1.5">
+                        <span data-i18n="bSpecialty">Specialty</span>
+                        <span data-i18n="bOptional" class="text-muted font-normal">(optional)</span>
+                    </label>
+                    <input id="bookingSpecialty" name="specialty" type="text" class="theme-input w-full px-4 py-2.5 rounded-lg border outline-none text-sm transition-colors">
+                </div>
+                <div>
+                    <label for="bookingPhone" data-i18n="bPhone" class="block text-xs font-medium text-ink mb-1.5">Mobile number</label>
+                    <input id="bookingPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX" class="theme-input w-full px-4 py-2.5 rounded-lg border outline-none text-sm transition-colors">
+                    <p id="bookingPhoneErr" data-i18n="bErrPhone" class="booking-error hidden">Please enter a valid mobile number.</p>
+                </div>
+                <button type="submit" data-i18n="bSubmit" class="w-full py-3 rounded-full bg-ink text-paper text-sm font-medium hover:opacity-85 transition-opacity active:scale-[0.98] cursor-pointer">
+                    Continue on WhatsApp
+                </button>
+            </form>
+
+            <div id="bookingDone" class="hidden mt-2">
+                <div class="rounded-lg border border-gridline p-5 text-center">
+                    <p data-i18n="bDone" class="text-sm font-bold tracking-tight text-ink">Done. Continue with us on WhatsApp.</p>
+                    <p data-i18n="bDoneSub" class="text-xs text-muted mt-2 leading-relaxed">If WhatsApp did not open by itself, use the button below.</p>
+                    <a id="bookingWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="bOpenWa" class="mt-4 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-ink text-paper text-xs font-medium hover:opacity-85 transition-opacity">
+                        Open WhatsApp
+                    </a>
+                </div>
+                <button type="button" onclick="closeModal('bookingModal')" data-i18n="bClose" class="w-full mt-3 py-2.5 rounded-full border border-gridline text-ink text-xs font-medium hover:bg-paperDark transition-colors cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const translations = {
+            en: {
+                introWelcome: "Welcome to VEX",
+                pkg3Discount: "DISCOUNTED",
+                pkg3PriceWas: "12,000",
+                navBook: "Book a Call",
+                footerNameMeaning: "VISUAL EXCELLENCE",
+                // Reels Page
+                // About Page
+                // Start Page
+                // Pricing Page
+                priceBadge: "[ PRICING ]",
+                priceCurrency: "ALL PRICES IN EGP",
+                priceHero1: "Medical production that puts your clinic on screen… and turns views into",
+                priceHeroBlur: "bookings",
+                priceHero2: ".",
+                priceHeroSub: "We write the scripts, shoot inside your clinic without disrupting your day, and edit to a professional standard; ad campaign management is a separate option, depending on your plan.",
+                priceScrollHint: "You approve every reel before it goes out. We reply the same day. Swipe for all three packages ⇄",
+                egpUnit: "EGP",
+                bookingBadge: "[ BOOKING ]",
+                bookingTitle: "Book your package",
+                bookingSub: "Leave your details and we continue on WhatsApp.",
+                bName: "Name",
+                bClinic: "Clinic name",
+                bSpecialty: "Specialty",
+                bOptional: "(optional)",
+                bPhone: "Mobile number",
+                bSubmit: "Continue on WhatsApp",
+                bErrName: "Please enter your name.",
+                bErrClinic: "Please enter the clinic name.",
+                bErrPhone: "Please enter a valid mobile number.",
+                bDone: "Done. Continue with us on WhatsApp.",
+                bDoneSub: "If WhatsApp did not open by itself, use the button below.",
+                bOpenWa: "Open WhatsApp",
+                bClose: "Close",
+                pkgBtn: "Ask about this package",
+                pkgScopeNote: "The packages cover video production only; design, page management and ad campaigns are separate packages.",
+                pkg1Name: "6 Videos",
+                pkg1Tag: "A CALM START",
+                pkg1Price: "6,000",
+                pkg1Desc: "For trying out what video does for patient flow, without a large commitment.",
+                pkg1F1: "6 written scripts",
+                pkg1F2: "Full editing for every video",
+                pkg1F3: "A clear plan and publishing schedule",
+                pkg1F4: "One shoot day at your clinic",
+                pkg1F5: "End-of-month report",
+                pkg2Badge: "Recommended",
+                pkg2Name: "10 Videos",
+                pkg2Tag: "COMFORTABLE CONTINUITY",
+                pkg2Price: "8,000",
+                pkg2Desc: "A steady monthly system that ends the question of what to film this month.",
+                pkg2F1: "Everything in the 6-video package",
+                pkg2F2: "10 written scripts",
+                pkg2F3: "Monthly plan and publishing schedule",
+                pkg2F4: "One shoot day at your clinic",
+                pkg2F5: "End-of-month report",
+                pkg3Name: "15 Videos",
+                pkg3Tag: "GROWTH AND DATA",
+                pkg3Price: "11,500",
+                pkg3Desc: "Full coverage for the month, with versions ready to test which ads perform best.",
+                pkg3F1: "Everything in the 10-video package",
+                pkg3F2: "15 written scripts",
+                pkg3F3: "Two shoot days for all fifteen videos",
+                pkg3F4: "Monthly plan and publishing schedule",
+                pkg3F5: "Ad-ready 9:16 cuts",
+                pkg3F6: "End-of-month report: spend and performance",
+                pkg3F7: "Picking the best videos for paid ads",
+                campBadge: "[ 05 — CAMPAIGN MANAGEMENT & AD BUDGET ]",
+                howBadge: "[ 01 — WHAT HAPPENS AFTER YOUR MESSAGE ]",
+                howTitle: "Clear, comfortable steps from the first contact",
+                howSub: "",
+                how1T: "A message or a call",
+                how1D: "We start with a short conversation and reply the same day.",
+                how2T: "A call or WhatsApp",
+                how2D: "We take the time to understand your specialty and your clinic's message.",
+                how3T: "Setting a visit time",
+                how3D: "We arrange a time that suits your schedule and the location of the clinic.",
+                how4T: "Our representative visits",
+                how4D: "He walks you through the details briefly, and together you choose what suits the clinic, with no commitment up front.",
+                campTitle: "The ad budget belongs to your clinic alone.",
+                campSub: "We keep video production, management fees and the ad budget separate, so every invoice stays clear and reassuring.",
+                campItem1T: "Video production",
+                campItem1D: "The package price above. Paid to VEX.",
+                campItem2T: "Campaign management",
+                campItem2D: "3,000 EGP a month up to 20,000 EGP of ad spend; above that, 15% on the excess only. Paid to VEX.",
+                campItem3T: "Ad budget",
+                campItem3D: "Paid directly from the clinic's card inside the ad account. It never passes through us.",
+                campTableTitle: "Example — Management Fee by Spend",
+                colSpend: "Monthly Ad Spend",
+                colFee: "Campaign Management",
+                campMinNote: "The minimum accepted ad budget is 6,000 EGP a month. Below that, there is not enough data to identify the best-performing video.",
+                monthBadge: "[ 03 — THE MONTHLY WORKFLOW ]",
+                monthTitle: "Three calm steps every month",
+                m1T: "",
+                m1D: "We pick the strongest 3–4 reels to turn into ad campaigns.",
+                m2T: "",
+                m2D: "We stop the weakest, and move budget to the videos that perform best.",
+                m3T: "",
+                m3D: "A short one-page report showing what was spent, what worked, and what we will develop next month.",
+                trackBadge: "[ 04 — THE REPORT ]",
+                trackTitle: "One page at the end of the month.",
+                trackDesc: "What was spent, what worked, which reel brought the best result, and what we will develop next month — numbers taken straight from the ad platforms, not guesses.",
+                flow1: "Reel",
+                flow2: "Ad campaign",
+                flow3: "Your clinic page",
+                flow4: "Patient message",
+                termsBadge: "[ 06 — TERMS & CLOSING ]",
+                termsTitle: "Clear terms from the start — peace of mind is part of the partnership.",
+                payNoteTitle: "A note on payment",
+                term1: "50% up front before shooting, and the other 50% once the reels are delivered and approved, before we schedule publishing.",
+                term2: "All prices are in Egyptian pounds.",
+                startNoteTitle: "To get started",
+                term3: "The clinic name and specialty, the address, the doctors appearing in the reels, and a shooting date that suits the clinic.",
+                // Modal
+                langBtn: "AR",
+                how4Close: "",
+                askLine: "Not sure which package fits your specialty? One message is enough, and we will recommend the best fit, openly.",
+                askBtn: "Ask about a package",
+                waAsk: "Hi VEX, I'd like to know which package fits my clinic.",
+                closeLine: "Still weighing the options? We are glad to hear your question at any time.",
+                pkgBadge: "[ 02 — PACKAGES ]"
+            },
+            ar: {
+                introWelcome: "أهلاً بيك في VEX",
+                pkg3Discount: "خصم",
+                pkg3PriceWas: "12,000",
+                navBook: "احجز مكالمة",
+                footerNameMeaning: "التميز البصري",
+                // Reels Page
+                // About Page
+                // Start Page
+                // Pricing Page
+                priceBadge: "[ الأسعار ]",
+                priceCurrency: "الأسعار بالجنيه المصري",
+                priceHero1: "إنتاج طبي يفرض حضور العيادة… ويحوّل",
+                priceHeroBlur: "المشاهدات",
+                priceHero2: " لحجوزات.",
+                priceHeroSub: "نكتب السكربتات، نصوّر داخل عيادتك دون تعطيل يومك، وننفّذ مونتاجاً بمعايير مؤسسية؛ وإدارة الحملات الإعلانية خيار منفصل حسب خطتك.",
+                priceScrollHint: "تعتمد كل فيديو قبل نشره — ونرد عليك في نفس اليوم. اسحب لتشوف الثلاث باقات ⇄",
+                egpUnit: "جنيه",
+                bookingBadge: "[ الحجز ]",
+                bookingTitle: "احجز الباقة",
+                bookingSub: "سيب بياناتك ونكمل معاك على واتساب.",
+                bName: "الاسم",
+                bClinic: "اسم العيادة",
+                bSpecialty: "التخصص",
+                bOptional: "(اختياري)",
+                bPhone: "رقم الموبايل",
+                bSubmit: "كمّل على واتساب",
+                bErrName: "اكتب اسمك.",
+                bErrClinic: "اكتب اسم العيادة.",
+                bErrPhone: "اكتب رقم موبايل صح.",
+                bDone: "تمام، كمّل معانا على واتساب.",
+                bDoneSub: "لو واتساب مفتحش لوحده، دوس الزرار اللي تحت.",
+                bOpenWa: "افتح واتساب",
+                bClose: "إغلاق",
+                pkgBtn: "اسأل عن الباقة دي",
+                pkgScopeNote: "الباقات مخصّصة لإنتاج الفيديو فقط؛ أما التصميم، وإدارة الصفحات، والحملات الإعلانية فلها باقات مستقلة.",
+                pkg1Name: "6 فيديوهات",
+                pkg1Tag: "بداية هادئة",
+                pkg1Price: "6,000",
+                pkg1Desc: "مناسبة لتجربة أثر الفيديو على المرضى دون التزام كبير.",
+                pkg1F1: "6 سكربتات مكتوبة",
+                pkg1F2: "مونتاج كامل لكل فيديو",
+                pkg1F3: "خطة واضحة وجدول نشر",
+                pkg1F4: "يوم تصوير واحد عندك في العيادة",
+                pkg1F5: "تقرير في آخر الشهر",
+                pkg2Badge: "المقترح",
+                pkg2Name: "10 فيديوهات",
+                pkg2Tag: "استمرارية مريحة",
+                pkg2Price: "8,000",
+                pkg2Desc: "نظام شهري ثابت يريحك من حيرة «هنصوّر إيه الشهر ده؟».",
+                pkg2F1: "كل حاجة في باقة الـ 6",
+                pkg2F2: "10 سكربتات مكتوبة",
+                pkg2F3: "خطة شهرية وجدول نشر",
+                pkg2F4: "يوم تصوير واحد عندك في العيادة",
+                pkg2F5: "تقرير في آخر الشهر",
+                pkg3Name: "15 فيديو",
+                pkg3Tag: "توسّع وبيانات",
+                pkg3Price: "11,500",
+                pkg3Desc: "تغطية شاملة للشهر مع نسخ جاهزة لاختبار أفضل المواد إعلانياً.",
+                pkg3F1: "كل حاجة في باقة الـ 10",
+                pkg3F2: "15 سكربت مكتوب",
+                pkg3F3: "يومين تصوير للخمستاشر فيديو",
+                pkg3F4: "خطة شهرية وجدول نشر",
+                pkg3F5: "نسخ 9:16 جاهزة للإعلان",
+                pkg3F6: "تقرير آخر الشهر: الصرف والأداء",
+                pkg3F7: "اختيار أفضل الفيديوهات للإعلانات المدفوعة",
+                campBadge: "[ 05 — إدارة الحملات والميزانية ]",
+                howBadge: "[ 01 — خطوات ما بعد الرسالة ]",
+                howTitle: "خطوات واضحة ومريحة من أول تواصل",
+                howSub: "",
+                how1T: "رسالة أو مكالمة",
+                how1D: "نبدأ بحوار مختصر ونرد عليك في نفس اليوم.",
+                how2T: "مكالمة أو واتساب",
+                how2D: "نفهم طبيعة تخصصك ورسالة العيادة بهدوء.",
+                how3T: "تحديد موعد الزيارة",
+                how3D: "ننسّق وقتاً يناسب جدولك ومكان العيادة.",
+                how4T: "زيارة مندوبنا",
+                how4D: "يعرض التفاصيل باختصار، وتختاروا معاً ما يناسب العيادة من غير أي التزام مسبق.",
+                campTitle: "ميزانية الإعلان ملك لعيادتك وحدها.",
+                campSub: "نفصل بين إنتاج الفيديو، وأتعاب الإدارة، وميزانية الإعلان؛ حتى تبقى كل فاتورة واضحة ومطمئنة.",
+                campItem1T: "إنتاج الفيديو",
+                campItem1D: "سعر الباقة أعلاه، ويُدفع لـ VEX.",
+                campItem2T: "إدارة الكامبين",
+                campItem2D: "‏3,000 جنيه شهرياً حتى صرف 20,000 جنيه، وما فوق ذلك 15% على الزيادة فقط، وتُدفع لـ VEX.",
+                campItem3T: "ميزانية الإعلان",
+                campItem3D: "تُدفع مباشرة من بطاقة العيادة داخل الحساب الإعلاني، ولا تمرّ عبرنا أبداً.",
+                campTableTitle: "مثال — إدارة الكامبين على صرف الإعلان",
+                colSpend: "صرف الإعلان في الشهر",
+                colFee: "إدارة الكامبين",
+                campMinNote: "‏أقل ميزانية إعلان مقبولة هي 6,000 جنيه شهرياً؛ وأقل من ذلك لا تكفي البيانات لتحديد الفيديو الأفضل أداءً.",
+                monthBadge: "[ 03 — سير العمل الشهري ]",
+                monthTitle: "ثلاث خطوات هادئة كل شهر",
+                m1T: "",
+                m1D: "نختار أقوى 3–4 ريلز لتتحول إلى حملات إعلانية.",
+                m2T: "",
+                m2D: "نوقف الأضعف، ونوسّع ميزانية الفيديوهات الأقوى أداءً.",
+                m3T: "",
+                m3D: "تقرير مختصر في صفحة واحدة، يوضّح ما تم إنفاقه، وما نجح، وما سنطوّره الشهر القادم.",
+                trackBadge: "[ 04 — التقرير ]",
+                trackTitle: "صفحة واحدة في آخر الشهر.",
+                trackDesc: "كم تم إنفاقه، ما الذي عمل، أي ريل حقق أفضل نتيجة، وما الذي سنطوّره الشهر القادم — أرقام مباشرة من منصات الإعلان دون تخمين.",
+                flow1: "ريل",
+                flow2: "كامبين إعلاني",
+                flow3: "صفحة العيادة",
+                flow4: "رسالة من مريض",
+                termsBadge: "[ 06 — الشروط والختام ]",
+                termsTitle: "الشروط واضحة من البداية — راحة البال جزء من الشراكة.",
+                payNoteTitle: "تنويه بعمليات الدفع",
+                term1: "50% مقدمًا قبل التصوير، والـ 50% التانية بعد تسليم الحلقات والموافقة عليها وقبل جدولة النشر.",
+                term2: "الأسعار كلها بالجنيه المصري.",
+                startNoteTitle: "عشان نبدأ",
+                term3: "اسم العيادة والتخصص، العنوان، الأطباء اللي هيظهروا في الحلقات، وميعاد تصوير يناسب العيادة.",
+                // Modal
+                langBtn: "EN",
+                how4Close: "",
+                askLine: "محتار أي باقة أنسب لتخصصك؟ رسالة واحدة تكفي وسنرشّح لك الأنسب بكل شفافية.",
+                askBtn: "اسأل عن باقة",
+                waAsk: "مرحباً VEX، عايز أعرف أنهي باقة تناسب العيادة.",
+                closeLine: "ما زلت توازن بين الخيارات؟ يسعدنا سماع سؤالك في أي وقت.",
+                pkgBadge: "[ 02 — الباقات ]"
+            }
+        };
+
+        let currentLang = 'en';
+        // Writes a translation into an element without destroying its icon or bullet children
+        function setTranslatedText(el, text) {
+            const directTextNodes = Array.prototype.filter.call(
+                el.childNodes,
+                (node) => node.nodeType === 3 && node.textContent.trim() !== ''
+            );
+
+            if (directTextNodes.length) {
+                directTextNodes[0].textContent = text;
+                directTextNodes.slice(1).forEach((node) => node.remove());
+                return;
+            }
+
+            const holders = Array.prototype.filter.call(
+                el.children,
+                (child) => child.tagName.toLowerCase() !== 'svg'
+            );
+
+            if (holders.length) {
+                setTranslatedText(holders[holders.length - 1], text);
+                return;
+            }
+
+            el.textContent = text;
+        }
+
+        function applyTranslations(lang) {
+            const dict = translations[lang] || translations.en;
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                    setTranslatedText(el, dict[key]);
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                    el.setAttribute('aria-label', dict[key]);
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            const label = document.getElementById('langLabel');
+            if (label) label.textContent = dict.langBtn || 'AR';
+
+            /* the ask buttons carry a prefilled WhatsApp message, so the text has to follow the page language */
+            ['pricingAskWaTop', 'pricingAskWaEnd'].forEach(function (id) {
+                const a = document.getElementById(id);
+                if (a && dict.waAsk) a.href = 'https://wa.me/201507006930?text=' + encodeURIComponent(dict.waAsk);
+            });
+
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            currentLang = lang;
+
+            if (typeof renderBookingSummary === 'function') {
+                renderBookingSummary();
+            }
+        }
+
+        const langToggleBtn = document.getElementById('langToggle');
+        if (langToggleBtn) {
+            langToggleBtn.addEventListener('click', () => {
+                applyTranslations(currentLang === 'ar' ? 'en' : 'ar');
+            });
+        }
+
+
+        /* -------------------------------------------------------
+         * 3. Modal Layer (Book a Call / Campaign Brief)
+         * ------------------------------------------------------- */
+        let modalReturnFocus = null;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modalReturnFocus = document.activeElement;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            const firstField = modal.querySelector('input, select, button');
+            if (firstField) {
+                setTimeout(() => firstField.focus(), 60);
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+                modalReturnFocus.focus();
+                modalReturnFocus = null;
+            }
+        }
+
+        // Close on backdrop click
+        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) closeModal(backdrop.id);
+            });
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            document.querySelectorAll('.modal-backdrop').forEach((modal) => {
+                if (!modal.classList.contains('hidden')) closeModal(modal.id);
+            });
+        });
+
+
+        const THEME_STORAGE_KEY = 'vex-theme';
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            const sun = document.getElementById('sunIcon');
+            const moon = document.getElementById('moonIcon');
+            if (sun) sun.classList.toggle('hidden', !isDark);
+            if (moon) moon.classList.toggle('hidden', isDark);
+            const toggle = document.getElementById('themeToggle');
+            if (toggle) toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                applyTheme(next);
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, next);
+                } catch (err) {}
+            });
+        }
+
+        (function initTheme() {
+            let saved = null;
+            try {
+                saved = localStorage.getItem(THEME_STORAGE_KEY);
+            } catch (err) {}
+            applyTheme(saved === 'dark' ? 'dark' : 'light');
+        })();
+
+        /* -------------------------------------------------------
+         * 5. Bilingual Switch Engine (EN ⇄ AR)
+         * ------------------------------------------------------- */
+
+        /* -------------------------------------------------------
+         * 8. Package booking → WhatsApp
+         *    Change the number in this one line.
+         * ------------------------------------------------------- */
+        const BOOKING_WHATSAPP = '201507006930'; // VEX sales WhatsApp (international format, no +)
+
+        const PACKAGE_CATALOG = {
+            pkg1: { name: 'pkg1Name', price: 'pkg1Price' },
+            pkg2: { name: 'pkg2Name', price: 'pkg2Price' },
+            pkg3: { name: 'pkg3Name', price: 'pkg3Price' }
+        };
+
+        let selectedPackage = 'pkg2';
+        let lastBookingUrl = '';
+
+        function bookingDict() {
+            return translations[currentLang] || translations.en;
+        }
+
+        function renderBookingSummary() {
+            const nameEl = document.getElementById('bookingPkgName');
+            const priceEl = document.getElementById('bookingPkgPrice');
+            const pkg = PACKAGE_CATALOG[selectedPackage];
+            if (!pkg) return;
+            const dict = bookingDict();
+            if (nameEl) nameEl.textContent = dict[pkg.name] || '';
+            if (priceEl) priceEl.textContent = dict[pkg.price] || '';
+        }
+
+        function clearBookingErrors() {
+            ['bookingName', 'bookingClinic', 'bookingPhone'].forEach((id) => {
+                const input = document.getElementById(id);
+                const err = document.getElementById(id + 'Err');
+                if (input) {
+                    input.classList.remove('is-invalid');
+                    input.removeAttribute('aria-invalid');
+                }
+                if (err) err.classList.add('hidden');
+            });
+        }
+
+        function showBookingError(inputId) {
+            const input = document.getElementById(inputId);
+            const err = document.getElementById(inputId + 'Err');
+            if (input) {
+                input.classList.add('is-invalid');
+                input.setAttribute('aria-invalid', 'true');
+            }
+            if (err) err.classList.remove('hidden');
+        }
+
+        function openBooking(packageKey) {
+            selectedPackage = PACKAGE_CATALOG[packageKey] ? packageKey : 'pkg2';
+            lastBookingUrl = '';
+
+            const form = document.getElementById('bookingForm');
+            const done = document.getElementById('bookingDone');
+            if (form) {
+                form.reset();
+                form.classList.remove('hidden');
+            }
+            if (done) done.classList.add('hidden');
+            clearBookingErrors();
+            renderBookingSummary();
+
+            openModal('bookingModal');
+        }
+
+        function normalisePhone(raw) {
+            const digits = (raw || '').replace(/[^\d]/g, '');
+            if (/^20\d{10}$/.test(digits)) return digits.slice(2);
+            if (/^0\d{10}$/.test(digits)) return digits.slice(1);
+            return digits;
+        }
+
+        function isValidEgyptPhone(raw) {
+            const local = normalisePhone(raw);
+            return /^1[0125]\d{8}$/.test(local);
+        }
+
+        function buildBookingMessage(details) {
+            const dict = translations.ar || bookingDict();
+            const pkg = PACKAGE_CATALOG[selectedPackage] || {};
+            const pkgName = dict[pkg.name] || '';
+            const price = dict[pkg.price] || '';
+            const unit = dict.egpUnit || 'جنيه';
+
+            const clinicPrefix = /^(عيادة|عياده|clinic)\s/i.test(details.clinic) ? '' : 'عيادة ';
+            let message = 'أنا ' + details.name + ' من ' + clinicPrefix + details.clinic + '.';
+            if (details.specialty) message += ' التخصص: ' + details.specialty + '.';
+            message += ' مهتم بباقة ' + pkgName + ' (' + price + ' ' + unit + ').';
+            message += ' رقمي: ' + details.phone + '.';
+            return message;
+        }
+
+        function submitBooking(event) {
+            if (event) event.preventDefault();
+
+            clearBookingErrors();
+
+            const nameInput = document.getElementById('bookingName');
+            const clinicInput = document.getElementById('bookingClinic');
+            const specialtyInput = document.getElementById('bookingSpecialty');
+            const phoneInput = document.getElementById('bookingPhone');
+
+            const details = {
+                name: (nameInput ? nameInput.value : '').trim(),
+                clinic: (clinicInput ? clinicInput.value : '').trim(),
+                specialty: (specialtyInput ? specialtyInput.value : '').trim(),
+                phone: (phoneInput ? phoneInput.value : '').trim()
+            };
+
+            let firstInvalid = null;
+            if (!details.name) { showBookingError('bookingName'); firstInvalid = firstInvalid || nameInput; }
+            if (!details.clinic) { showBookingError('bookingClinic'); firstInvalid = firstInvalid || clinicInput; }
+            if (!isValidEgyptPhone(details.phone)) { showBookingError('bookingPhone'); firstInvalid = firstInvalid || phoneInput; }
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return;
+            }
+
+            lastBookingUrl = 'https://wa.me/' + BOOKING_WHATSAPP + '?text=' + encodeURIComponent(buildBookingMessage(details));
+
+            window.open(lastBookingUrl, '_blank');
+
+            const form = document.getElementById('bookingForm');
+            const done = document.getElementById('bookingDone');
+            const link = document.getElementById('bookingWaLink');
+            if (link) link.setAttribute('href', lastBookingUrl);
+            if (form) form.classList.add('hidden');
+            if (done) done.classList.remove('hidden');
+        }
+
+        (function initBooking() {
+            const form = document.getElementById('bookingForm');
+            if (form) form.addEventListener('submit', submitBooking);
+
+            ['bookingName', 'bookingClinic', 'bookingPhone'].forEach((id) => {
+                const input = document.getElementById(id);
+                if (!input) return;
+                input.addEventListener('input', () => {
+                    input.classList.remove('is-invalid');
+                    input.removeAttribute('aria-invalid');
+                    const err = document.getElementById(id + 'Err');
+                    if (err) err.classList.add('hidden');
+                });
+            });
+        })();
+
+
+        /* -------------------------------------------------------
+         * 2.6 Horizontal Scroll Helper for Pricing Cards
+         * ------------------------------------------------------- */
+        function scrollPricing(direction) {
+            const track = document.getElementById('pricingScrollTrack');
+            if (!track) return;
+            const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+            const scrollAmount = Math.min(track.clientWidth * 0.85, 420);
+            track.scrollBy({
+                left: (isRTL ? -direction : direction) * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+
+        /* -------------------------------------------------------
+         * 2.8 Intro splash — the CSS animation does the work, so the
+         * page is never held hostage by JS. This only cleans up the node.
+         * ------------------------------------------------------- */
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('vexPreloader');
+            if (!preloader) return;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce) { preloader.remove(); return; }
+            setTimeout(() => { preloader.classList.add('is-done'); }, 2050);
+            setTimeout(() => { if (preloader.parentNode) preloader.remove(); }, 2950);
+        });
+
+
+        /* -------------------------------------------------------
+         * 7. How It Works — line draws, circles light in sequence
+         * The pricing markup is cached and re-injected on unlock, so
+         * this runs again each time the protected content is restored.
+         * ------------------------------------------------------- */
+        function initHowTimeline() {
+            const timeline = document.querySelector('.how-timeline');
+            if (!timeline || timeline.dataset.howInit === '1') return;
+            timeline.dataset.howInit = '1';
+
+            const steps = Array.prototype.slice.call(timeline.querySelectorAll('.how-step'));
+            if (!steps.length) return;
+
+            const reduceMotion = window.matchMedia
+                && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (reduceMotion) {
+                steps.forEach((step) => step.classList.add('is-lit'));
+                return;
+            }
+
+            const STEP_DELAY = 550; // ms between one circle lighting and the next
+
+            function play() {
+                steps.forEach((step, index) => {
+                    window.setTimeout(() => step.classList.add('is-lit'), index * STEP_DELAY);
+                });
+            }
+
+            if (!('IntersectionObserver' in window)) {
+                play();
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    observer.disconnect();
+                    play();
+                });
+            }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+
+            observer.observe(timeline);
+        }
+
+        initHowTimeline();
+
+
+
+        applyTranslations(currentLang);
+    </script>
+</body>
+</html>
