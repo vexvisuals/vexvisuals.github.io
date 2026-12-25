@@ -2426,15 +2426,16 @@
       transition:transform .58s cubic-bezier(.3,.7,.2,1),width .3s ease,height .3s ease,opacity .5s ease;
       will-change:transform}
     #vxd.on{opacity:1}
-    #vxd .vxb{display:block;width:100%;height:100%;animation:vxfloat 4.6s ease-in-out infinite;
+    #vxd .vxb{display:block;width:100%;height:100%;animation:vxbob 2.6s cubic-bezier(.45,0,.55,1) infinite;
       transition:transform .55s cubic-bezier(.3,.7,.2,1)}
-    #vxd.fly .vxb{animation:none;transform:rotate(-8deg)}
+    #vxd.fly .vxb{animation:none;transform:rotate(-9deg)}
     #vxd svg{display:block;width:100%;height:100%;overflow:visible}
-    #vxd .vxeye{transform-box:fill-box;transform-origin:center;animation:vxblink 6.9s infinite}
-    #vxd .vxdrift{transform-box:fill-box;transform-origin:center;animation:vxdrift 9.5s ease-in-out infinite}
-    @keyframes vxfloat{0%,100%{transform:translateY(-1px)}50%{transform:translateY(1.6px)}}
-    @keyframes vxblink{0%,90%,100%{transform:scaleY(1)}93.5%{transform:scaleY(.1)}}
-    @keyframes vxdrift{0%,100%{transform:translateX(-.7px)}50%{transform:translateX(.7px)}}
+    #vxd .vxeye{transform-box:fill-box;transform-origin:center;animation:vxblink 3.4s infinite}
+    #vxd .vxdrift{transform-box:fill-box;transform-origin:center;animation:vxdrift 3.2s ease-in-out infinite}
+    @keyframes vxbob{0%,100%{transform:translateY(-3px) scale(1.02,.97) rotate(-2.2deg)}
+      50%{transform:translateY(3px) scale(1.06,.93) rotate(2.2deg)}}
+    @keyframes vxblink{0%,84%,100%{transform:scaleY(1)}88%,92%{transform:scaleY(.06)}}
+    @keyframes vxdrift{0%,100%{transform:translateX(-1.8px)}50%{transform:translateX(1.8px)}}
     #vxs{position:fixed;left:0;top:0;z-index:59;pointer-events:none;opacity:0;
       max-width:min(228px,calc(100vw - 56px));background:var(--bg-paper,#F4F4F2);color:var(--ink,#111);
       border:1px solid var(--ink,#111);border-radius:22px 24px 22px 6px/20px 24px 20px 8px;
@@ -2505,7 +2506,7 @@
         }
         return min;
       }
-      function say(name){
+      function say(name,keepDart){
         var txt=L[name]; if(!txt) return false;
         words(txt);
         var z=size(), vw=window.innerWidth, vh=window.innerHeight;
@@ -2540,7 +2541,8 @@
         if(sx+s.offsetWidth>vw-4) sx=vw-4-s.offsetWidth;
         if(sy<4) sy=4;
         d.style.width=z+'px'; d.style.height=z+'px';
-        at(d,dx,dy); at(s,sx,sy);
+        if(!keepDart) at(d,dx,dy);
+        at(s,sx,sy);
         s.classList.add('on');
         return true;
       }
@@ -2549,7 +2551,7 @@
           if(same>5||++n>110) cb(); else requestAnimationFrame(step); })(); }
       function go(name){
         clearTimeout(flyT); clearTimeout(holdT); busy=true; s.classList.remove('on');
-        if(rm){ rest(); say(name); holdT=setTimeout(function(){ s.classList.remove('on'); busy=false; },4600); return; }
+        if(rm){ rest(); settle(function(){ say(name,true); }); holdT=setTimeout(function(){ s.classList.remove('on'); busy=false; },5200); return; }
         d.classList.add('fly');
         flyT=setTimeout(function(){ settle(function(){
           if(say(name)){ d.classList.remove('fly'); holdT=setTimeout(function(){ s.classList.remove('on'); rest(); busy=false; },3400); }
