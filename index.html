@@ -2322,7 +2322,15 @@
       transition:transform .58s cubic-bezier(.3,.7,.2,1),width .3s ease,height .3s ease,opacity .5s ease;
       will-change:transform}
     #vxd.on{opacity:1}
-    #vxd svg{display:block;width:100%;height:100%}
+    #vxd .vxb{display:block;width:100%;height:100%;animation:vxfloat 4.6s ease-in-out infinite;
+      transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+    #vxd.fly .vxb{animation:none;transform:rotate(-8deg)}
+    #vxd svg{display:block;width:100%;height:100%;overflow:visible}
+    #vxd .vxeye{transform-box:fill-box;transform-origin:center;animation:vxblink 6.9s infinite}
+    #vxd .vxdrift{transform-box:fill-box;transform-origin:center;animation:vxdrift 9.5s ease-in-out infinite}
+    @keyframes vxfloat{0%,100%{transform:translateY(-1px)}50%{transform:translateY(1.6px)}}
+    @keyframes vxblink{0%,90%,100%{transform:scaleY(1)}93.5%{transform:scaleY(.1)}}
+    @keyframes vxdrift{0%,100%{transform:translateX(-.7px)}50%{transform:translateX(.7px)}}
     #vxs{position:fixed;left:0;top:0;z-index:59;pointer-events:none;opacity:0;
       max-width:min(228px,calc(100vw - 56px));background:var(--bg-paper,#F4F4F2);color:var(--ink,#111);
       border:1px solid var(--ink,#111);border-radius:22px 24px 22px 6px/20px 24px 20px 8px;
@@ -2330,13 +2338,21 @@
       font-size:12.5px;line-height:1.42;text-align:right;transition:opacity .26s ease,transform .58s cubic-bezier(.3,.7,.2,1);
       will-change:transform,opacity}
     #vxs.on{opacity:1}
+    #vxs span{display:inline-block;opacity:0;transform:translateY(5px);
+      animation:vxw .34s cubic-bezier(.2,.7,.2,1) forwards}
+    @keyframes vxw{to{opacity:1;transform:translateY(0)}}
     #vxs i{position:absolute;display:block;background:var(--bg-paper,#F4F4F2);border:1px solid var(--ink,#111);border-radius:50%}
     #vxs i:nth-child(1){width:4px;height:4px;left:-13px;top:26px}
     #vxs i:nth-child(2){width:6px;height:6px;left:-19px;top:16px}
     #vxs i:nth-child(3){width:8px;height:8px;left:-25px;top:6px}
-    @media (prefers-reduced-motion:reduce){#vxd,#vxs{transition:opacity .3s ease}}
+    @media (prefers-reduced-motion:reduce){
+      #vxd,#vxs{transition:opacity .3s ease}
+      #vxd .vxb,#vxd .vxeye,#vxd .vxdrift{animation:none}
+      #vxd.fly .vxb{transform:none}
+      #vxs span{animation:none;opacity:1;transform:none}
+    }
     </style>
-    <div id="vxd" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper,#F4F4F2)"/></svg></div>
+    <div id="vxd" aria-hidden="true"><span class="vxb"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><g class="vxdrift"><g class="vxeye"><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/></g><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper,#F4F4F2)"/></g></svg></span></div>
     <div id="vxs" dir="rtl" lang="ar" aria-live="polite"><i></i><i></i><i></i><span id="vxst"></span></div>
     <script>(function(){
       var d=document.getElementById('vxd'), s=document.getElementById('vxs'), t=document.getElementById('vxst');
@@ -2348,12 +2364,24 @@
       var busy=false, flyT=null, holdT=null, rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function size(){ return window.innerWidth>=641?26:20; }
       function at(el,x,y){ el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'; }
+      function words(txt){
+        t.textContent='';
+        var ws=txt.split(/\s+/).filter(Boolean);
+        for(var i=0;i<ws.length;i++){
+          var sp=document.createElement('span');
+          sp.textContent=ws[i];
+          sp.style.animationDelay=(i*68)+'ms';
+          t.appendChild(sp);
+          if(i<ws.length-1) t.appendChild(document.createTextNode(' '));
+        }
+      }
       function rest(){
         var logo=document.getElementById('nav-home'), r=logo?logo.getBoundingClientRect():null, z=size();
         var x=r&&r.width?r.right+9:26, y=r&&r.height?r.top+r.height/2-z/2:22;
         if(x+z>window.innerWidth-8) x=window.innerWidth-8-z;
         d.style.width=z+'px'; d.style.height=z+'px';
         at(d,x,y);
+        d.classList.remove('fly');
         return {x:x,y:y,z:z};
       }
       function topTextTop(sec, from){
@@ -2372,7 +2400,7 @@
       }
       function say(name){
         var txt=L[name]; if(!txt) return false;
-        t.textContent=txt;
+        words(txt);
         var z=size(), vw=window.innerWidth, vh=window.innerHeight;
         var sec=document.getElementById('view-'+name), hl=sec?sec.querySelector('h1'):null;
         var hdr=document.querySelector('header'), hb=hdr?hdr.getBoundingClientRect().bottom:84;
@@ -2402,7 +2430,7 @@
           }
         }
         if(dx<4) dx=4; if(dy<4) dy=4;
-        if(sx+ (s.offsetWidth) > vw-4) sx=vw-4-s.offsetWidth;
+        if(sx+s.offsetWidth>vw-4) sx=vw-4-s.offsetWidth;
         if(sy<4) sy=4;
         d.style.width=z+'px'; d.style.height=z+'px';
         at(d,dx,dy); at(s,sx,sy);
@@ -2414,10 +2442,11 @@
           if(same>5||++n>110) cb(); else requestAnimationFrame(step); })(); }
       function go(name){
         clearTimeout(flyT); clearTimeout(holdT); busy=true; s.classList.remove('on');
-        if(rm){ rest(); say(name); holdT=setTimeout(function(){ s.classList.remove('on'); busy=false; },4200); return; }
+        if(rm){ rest(); say(name); holdT=setTimeout(function(){ s.classList.remove('on'); busy=false; },4600); return; }
+        d.classList.add('fly');
         flyT=setTimeout(function(){ settle(function(){
-          if(say(name)) holdT=setTimeout(function(){ s.classList.remove('on'); rest(); busy=false; },3400);
-          else busy=false;
+          if(say(name)){ d.classList.remove('fly'); holdT=setTimeout(function(){ s.classList.remove('on'); rest(); busy=false; },3400); }
+          else { d.classList.remove('fly'); busy=false; }
         }); },260);
       }
       function boot(){ rest(); d.classList.add('on'); }
