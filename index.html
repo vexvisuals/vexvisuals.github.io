@@ -750,7 +750,126 @@
                     Hover headline to sharpen focus ↗
                 </p>
             </div>
-        </main>
+            <!-- A pause: the disc, made in the browser as it plays. Nothing to download. -->
+    <style id="vxm-css">
+    #vxm{margin-top:44px;padding-top:26px;border-top:1px solid var(--grid-color,rgba(0,0,0,.06))}
+    #vxm .row{display:flex;align-items:center;gap:22px}
+    #vxm .stage{position:relative;width:104px;height:104px;flex:0 0 auto}
+    #vxm .disc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+    #vxm .disc svg{display:block;width:100%;height:100%}
+    #vxm .disc:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    #vxm .disc .db{fill:var(--ink)}
+    #vxm .disc .dg{fill:none;stroke:var(--muted,#6E6E6E);stroke-width:.9}
+    #vxm .disc .dc{fill:var(--bg-paper,#F4F4F2)}
+    #vxm .arm{position:absolute;top:-3px;left:82px;width:20px;height:44px;pointer-events:none;
+      transform-origin:50% 3px;transform:rotate(-35deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+    #vxm .arm rect,#vxm .arm circle{fill:var(--ink)}
+    #vxm .arm.on{transform:rotate(25deg)}
+    #vxm .lbl{font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--muted,#6E6E6E);display:block}
+    #vxm .line{margin:7px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink);max-width:30ch}
+    #vxm .btn{margin-top:10px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);
+      font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+      border-bottom:1px solid var(--grid-color,rgba(0,0,0,.14));padding-bottom:2px}
+    #vxm .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    #vxm .sw{margin-top:12px;display:flex;align-items:center;gap:8px}
+    #vxm .sw .s{padding:0;border:0;background:none;cursor:pointer;color:var(--muted,#6E6E6E);
+      font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+    #vxm .sw .s.on{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+    #vxm .sw .s:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    #vxm .sw .sep{color:var(--muted,#6E6E6E);font-family:'Space Mono',ui-monospace,monospace;font-size:10px;opacity:.6}
+    @media (prefers-reduced-motion:reduce){#vxm .arm,#vxm .arm.on{transition:none}}
+    </style>
+    <div id="vxm">
+      <div class="row">
+        <div class="stage" style="margin-left:14px">
+          <button class="disc" id="vxmp" type="button" aria-label="Play the tone" aria-pressed="false">
+            <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83"/><circle class="dg" cx="84" cy="84" r="30"/><circle class="dg" cx="84" cy="84" r="37"/><circle class="dg" cx="84" cy="84" r="44"/><circle class="dg" cx="84" cy="84" r="51"/><circle class="dg" cx="84" cy="84" r="58"/><circle class="dg" cx="84" cy="84" r="65"/><circle class="dg" cx="84" cy="84" r="72"/><circle class="dg" cx="84" cy="84" r="79"/><circle class="dc" cx="84" cy="84" r="17"/></svg>
+          </button>
+          <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="3" r="3.4"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
+        </div>
+        <div>
+          <span class="lbl">[ A pause ]</span>
+          <p class="line">A tone the browser makes, or one of two tracks. Nothing loads until you press play.</p>
+          <button class="btn" id="vxmb" type="button">Play</button>
+          <div class="sw" id="vxsw" role="group" aria-label="Sound source">
+            <button class="s on" type="button" data-src="tone">Tone</button><span class="sep">/</span><button class="s" type="button" data-src="1">01</button><span class="sep">/</span><button class="s" type="button" data-src="2">02</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>(function(){
+      var p=document.getElementById('vxmp'), a=document.getElementById('vxma'), b=document.getElementById('vxmb');
+      var sw=document.getElementById('vxsw');
+      if(!p||!a||!b||!sw) return;
+      var AC=null, on=false, nd=null, au=null, src='tone';
+      var FILES={1:'assets/vex-tone-1.mp3',2:'assets/vex-tone-2.mp3'};
+      function tone(){
+        var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+        AC=AC||new C(); if(AC.state==='suspended') AC.resume();
+        var g=AC.createGain(), f=AC.createBiquadFilter(), os=[], i;
+        g.gain.value=0; f.type='lowpass'; f.frequency.value=820; f.connect(g); g.connect(AC.destination);
+        var fr=[110,164.81,220,329.63];
+        for(i=0;i<fr.length;i++){
+          var o=AC.createOscillator(), og=AC.createGain();
+          o.type='sine'; o.frequency.value=fr[i]; og.gain.value=i?0.08:0.2;
+          o.connect(og); og.connect(f); o.start(); os.push(o);
+        }
+        var l=AC.createOscillator(), lg=AC.createGain();
+        l.frequency.value=0.16; lg.gain.value=0.3; l.connect(lg); lg.connect(g.gain); l.start();
+        g.gain.setTargetAtTime(0.42,AC.currentTime,0.9);
+        nd={g:g,os:os,l:l};
+      }
+      function hush(){
+        if(!nd||!AC) return; var n=nd; nd=null;
+        n.g.gain.setTargetAtTime(0,AC.currentTime,0.22);
+        setTimeout(function(){ for(var i=0;i<n.os.length;i++){try{n.os[i].stop()}catch(e){}} try{n.l.stop()}catch(e){} },800);
+      }
+      function track(){
+        if(!au){ au=document.createElement('audio'); au.loop=true; au.preload='none'; document.body.appendChild(au); }
+        if(au.getAttribute('src')!==FILES[src]) au.setAttribute('src',FILES[src]);
+        au.volume=0;
+        var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){});
+        var t0=Date.now();
+        (function up(){ var v=Math.min(0.9,(Date.now()-t0)/600*0.9); try{au.volume=v}catch(e){} if(v<0.9) setTimeout(up,60); })();
+      }
+      function stopTrack(){
+        if(!au) return;
+        var t0=Date.now(), v0=au.volume||0.9;
+        (function dn(){ var v=Math.max(0,v0*(1-(Date.now()-t0)/350)); try{au.volume=v}catch(e){} if(v>0) setTimeout(dn,50); else { try{au.pause()}catch(e){} } })();
+      }
+      function start(){ if(src==='tone') tone(); else track(); }
+      function stop(){ if(src==='tone') hush(); else stopTrack(); }
+      var hb=null;
+      function stopBtn(){
+        if(hb) return hb;
+        var moon=document.querySelector('[aria-label="Toggle Dark Mode"]');
+        if(!moon||!moon.parentNode) return null;
+        hb=document.createElement('button');
+        hb.id='vxstop'; hb.type='button'; hb.setAttribute('aria-label','Stop the sound');
+        hb.style.cssText='display:none;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);opacity:.7;flex:0 0 auto';
+        hb.innerHTML='<span aria-hidden="true" style="display:block;width:9px;height:9px;background:currentColor"></span>';
+        moon.parentNode.insertBefore(hb,moon);
+        hb.addEventListener('click',function(){ if(on){ on=false; stop(); paint(); } });
+        return hb;
+      }
+      function paint(){ a.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'Stop':'Play';
+        var st=stopBtn(); if(st) st.style.display=on?'inline-flex':'none'; }
+      function flip(){ on=!on; if(on) start(); else stop(); paint(); }
+      p.addEventListener('click',flip);
+      b.addEventListener('click',flip);
+      sw.addEventListener('click',function(e){
+        var el=e.target&&e.target.closest?e.target.closest('.s'):null; if(!el) return;
+        var v=el.getAttribute('data-src'); if(v===src&&on) return;
+        if(on){ stop(); }
+        src=v;
+        var kids=sw.querySelectorAll('.s');
+        for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on',kids[i]===el);
+        on=true; start(); paint();
+      });
+    })();</script>
+
+</main>
 
         <!-- Kinetic Running Text Strip (Global Typography Motion) -->
         <div class="w-full border-t border-gridline overflow-hidden py-3 bg-paperDark/40 backdrop-blur-sm select-none">
@@ -1124,112 +1243,7 @@
                     Back to home
                 </button>
             </div>
-            <!-- A pause: the disc, made in the browser as it plays. Nothing to download. -->
-    <style id="vxm-css">
-    #vxm{margin-top:44px;padding-top:26px;border-top:1px solid var(--grid-color,rgba(0,0,0,.06))}
-    #vxm .row{display:flex;align-items:center;gap:22px}
-    #vxm .stage{position:relative;width:104px;height:104px;flex:0 0 auto}
-    #vxm .disc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
-    #vxm .disc svg{display:block;width:100%;height:100%}
-    #vxm .disc:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-    #vxm .disc .db{fill:var(--ink)}
-    #vxm .disc .dg{fill:none;stroke:var(--muted,#6E6E6E);stroke-width:.9}
-    #vxm .disc .dc{fill:var(--bg-paper,#F4F4F2)}
-    #vxm .arm{position:absolute;top:-3px;left:82px;width:20px;height:44px;pointer-events:none;
-      transform-origin:50% 3px;transform:rotate(-35deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-    #vxm .arm rect,#vxm .arm circle{fill:var(--ink)}
-    #vxm .arm.on{transform:rotate(25deg)}
-    #vxm .lbl{font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;
-      text-transform:uppercase;color:var(--muted,#6E6E6E);display:block}
-    #vxm .line{margin:7px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink);max-width:30ch}
-    #vxm .btn{margin-top:10px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);
-      font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-      border-bottom:1px solid var(--grid-color,rgba(0,0,0,.14));padding-bottom:2px}
-    #vxm .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-    #vxm .sw{margin-top:12px;display:flex;align-items:center;gap:8px}
-    #vxm .sw .s{padding:0;border:0;background:none;cursor:pointer;color:var(--muted,#6E6E6E);
-      font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-    #vxm .sw .s.on{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
-    #vxm .sw .s:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-    #vxm .sw .sep{color:var(--muted,#6E6E6E);font-family:'Space Mono',ui-monospace,monospace;font-size:10px;opacity:.6}
-    @media (prefers-reduced-motion:reduce){#vxm .arm,#vxm .arm.on{transition:none}}
-    </style>
-    <div id="vxm">
-      <div class="row">
-        <div class="stage" style="margin-left:14px">
-          <button class="disc" id="vxmp" type="button" aria-label="Play the tone" aria-pressed="false">
-            <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83"/><circle class="dg" cx="84" cy="84" r="30"/><circle class="dg" cx="84" cy="84" r="37"/><circle class="dg" cx="84" cy="84" r="44"/><circle class="dg" cx="84" cy="84" r="51"/><circle class="dg" cx="84" cy="84" r="58"/><circle class="dg" cx="84" cy="84" r="65"/><circle class="dg" cx="84" cy="84" r="72"/><circle class="dg" cx="84" cy="84" r="79"/><circle class="dc" cx="84" cy="84" r="17"/></svg>
-          </button>
-          <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="3" r="3.4"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
-        </div>
-        <div>
-          <span class="lbl">[ A pause ]</span>
-          <p class="line">A tone the browser makes, or one of two tracks. Nothing loads until you press play.</p>
-          <button class="btn" id="vxmb" type="button">Play</button>
-          <div class="sw" id="vxsw" role="group" aria-label="Sound source">
-            <button class="s on" type="button" data-src="tone">Tone</button><span class="sep">/</span><button class="s" type="button" data-src="1">01</button><span class="sep">/</span><button class="s" type="button" data-src="2">02</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <script>(function(){
-      var p=document.getElementById('vxmp'), a=document.getElementById('vxma'), b=document.getElementById('vxmb');
-      var sw=document.getElementById('vxsw');
-      if(!p||!a||!b||!sw) return;
-      var AC=null, on=false, nd=null, au=null, src='tone';
-      var FILES={1:'assets/vex-tone-1.mp3',2:'assets/vex-tone-2.mp3'};
-      function tone(){
-        var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
-        AC=AC||new C(); if(AC.state==='suspended') AC.resume();
-        var g=AC.createGain(), f=AC.createBiquadFilter(), os=[], i;
-        g.gain.value=0; f.type='lowpass'; f.frequency.value=820; f.connect(g); g.connect(AC.destination);
-        var fr=[110,164.81,220,329.63];
-        for(i=0;i<fr.length;i++){
-          var o=AC.createOscillator(), og=AC.createGain();
-          o.type='sine'; o.frequency.value=fr[i]; og.gain.value=i?0.08:0.2;
-          o.connect(og); og.connect(f); o.start(); os.push(o);
-        }
-        var l=AC.createOscillator(), lg=AC.createGain();
-        l.frequency.value=0.16; lg.gain.value=0.3; l.connect(lg); lg.connect(g.gain); l.start();
-        g.gain.setTargetAtTime(0.42,AC.currentTime,0.9);
-        nd={g:g,os:os,l:l};
-      }
-      function hush(){
-        if(!nd||!AC) return; var n=nd; nd=null;
-        n.g.gain.setTargetAtTime(0,AC.currentTime,0.22);
-        setTimeout(function(){ for(var i=0;i<n.os.length;i++){try{n.os[i].stop()}catch(e){}} try{n.l.stop()}catch(e){} },800);
-      }
-      function track(){
-        if(!au){ au=document.createElement('audio'); au.loop=true; au.preload='none'; document.body.appendChild(au); }
-        if(au.getAttribute('src')!==FILES[src]) au.setAttribute('src',FILES[src]);
-        au.volume=0;
-        var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){});
-        var t0=Date.now();
-        (function up(){ var v=Math.min(0.9,(Date.now()-t0)/600*0.9); try{au.volume=v}catch(e){} if(v<0.9) setTimeout(up,60); })();
-      }
-      function stopTrack(){
-        if(!au) return;
-        var t0=Date.now(), v0=au.volume||0.9;
-        (function dn(){ var v=Math.max(0,v0*(1-(Date.now()-t0)/350)); try{au.volume=v}catch(e){} if(v>0) setTimeout(dn,50); else { try{au.pause()}catch(e){} } })();
-      }
-      function start(){ if(src==='tone') tone(); else track(); }
-      function stop(){ if(src==='tone') hush(); else stopTrack(); }
-      function paint(){ a.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'Stop':'Play'; }
-      function flip(){ on=!on; if(on) start(); else stop(); paint(); }
-      p.addEventListener('click',flip);
-      b.addEventListener('click',flip);
-      sw.addEventListener('click',function(e){
-        var el=e.target&&e.target.closest?e.target.closest('.s'):null; if(!el) return;
-        var v=el.getAttribute('data-src'); if(v===src&&on) return;
-        if(on){ stop(); }
-        src=v;
-        var kids=sw.querySelectorAll('.s');
-        for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on',kids[i]===el);
-        on=true; start(); paint();
-      });
-    })();</script>
-
-</main>
+        </main>
 
         <!-- Kinetic Bottom Strip -->
         <div class="w-full border-t border-gridline overflow-hidden py-3 bg-paperDark/40 backdrop-blur-sm select-none">
@@ -2421,173 +2435,63 @@
             }, true);
         })();
     </script>
-    <!-- The Dart: a guide in document coordinates. It sits above each section's label, speaks its line, and flies ahead when you pass it. -->
+    <!-- The Dart: lives small in the header beside VEX. Bob and blink only, no travel, no line. -->
     <style id="vxd-css">
-    #vxl{position:fixed;left:0;top:0;width:0;height:0;z-index:58;pointer-events:none}
-    #vxd{position:absolute;left:0;top:0;width:26px;height:26px;color:var(--ink);pointer-events:none;
-      opacity:0;transform:translate3d(0,0,0);will-change:transform;
-      transition:transform .62s cubic-bezier(.32,.72,.24,1),width .3s ease,height .3s ease,opacity .5s ease}
+    #vxd{position:fixed;left:0;top:0;z-index:60;width:26px;height:26px;color:var(--ink);
+      pointer-events:none;opacity:0;transform:translate3d(24px,20px,0);
+      transition:transform .58s cubic-bezier(.3,.7,.2,1),width .3s ease,height .3s ease,opacity .5s ease;
+      will-change:transform}
     #vxd.on{opacity:1}
-    #vxd .vxb{display:block;width:100%;height:100%;animation:vxbob 2.6s cubic-bezier(.45,0,.55,1) infinite;
-      transition:transform .55s cubic-bezier(.3,.7,.2,1)}
-    #vxd.fly .vxb{animation:none;transform:rotate(-9deg)}
+    #vxd .vxb{display:block;width:100%;height:100%;animation:vxbob 2.6s cubic-bezier(.45,0,.55,1) infinite}
     #vxd svg{display:block;width:100%;height:100%;overflow:visible}
     #vxd .vxeye{transform-box:fill-box;transform-origin:center;animation:vxblink 3.4s infinite}
-    #vxd .vxdrift{transform-box:fill-box;transform-origin:center;animation:vxdrift 3.2s ease-in-out infinite}
     @keyframes vxbob{0%,100%{transform:translateY(-3px) scale(1.02,.97) rotate(-2.2deg)}
       50%{transform:translateY(3px) scale(1.06,.93) rotate(2.2deg)}}
     @keyframes vxbobSmall{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(1.5px)}}
     @keyframes vxblink{0%,84%,100%{transform:scaleY(1)}88%,92%{transform:scaleY(.06)}}
-    @keyframes vxdrift{0%,100%{transform:translateX(-1.8px)}50%{transform:translateX(1.8px)}}
-    #vxs{position:absolute;left:0;top:0;z-index:57;pointer-events:none;opacity:0;
-      max-width:min(228px,calc(100vw - 56px));background:var(--bg-paper,#F4F4F2);color:var(--ink,#111);
-      border:1px solid var(--ink,#111);border-radius:22px 24px 22px 6px/20px 24px 20px 8px;
-      padding:8px 11px 9px;font-family:'Geeza Pro','Noto Naskh Arabic',Tahoma,system-ui,sans-serif;
-      font-size:12.5px;line-height:1.42;text-align:right;
-      transition:opacity .26s ease,transform .62s cubic-bezier(.32,.72,.24,1);will-change:transform,opacity}
-    #vxs.on{opacity:1}
-    #vxst{display:inline-block;opacity:1;transform:none}
-    #vxst>span{display:inline-block;opacity:0;transform:translateY(5px);
-      transition:opacity .34s cubic-bezier(.2,.7,.2,1),transform .34s cubic-bezier(.2,.7,.2,1)}
-    #vxst>span.in{opacity:1;transform:translateY(0)}
-    #vxs i{position:absolute;display:block;background:var(--bg-paper,#F4F4F2);border:1px solid var(--ink,#111);border-radius:50%}
-    #vxs i:nth-child(1){width:4px;height:4px;left:-13px;top:26px}
-    #vxs i:nth-child(2){width:6px;height:6px;left:-19px;top:16px}
-    #vxs i:nth-child(3){width:8px;height:8px;left:-25px;top:6px}
     @media (prefers-reduced-motion:reduce){
       #vxd{transition:opacity .3s ease}
       #vxd .vxb{animation:vxbobSmall 4.2s ease-in-out infinite}
       #vxd .vxeye{animation:vxblink 4.2s infinite}
-      #vxd .vxdrift{animation:none}
-      #vxd.fly .vxb{transform:none}
-      #vxs{transition:opacity .3s ease}
-      #vxst>span{transition:none;opacity:1;transform:none}
     }
     </style>
-    <div id="vxl" aria-hidden="true">
-      <div id="vxd"><span class="vxb"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><g class="vxdrift"><g class="vxeye"><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/></g><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper,#F4F4F2)"/></g></svg></span></div>
-      <div id="vxs" dir="rtl" lang="ar" aria-live="polite"><i></i><i></i><i></i><span id="vxst"></span></div>
-    </div>
+    <div id="vxd" aria-hidden="true"><span class="vxb"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><g class="vxeye"><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/></g><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper,#F4F4F2)"/></svg></span></div>
     <script>(function(){
-      var d=document.getElementById('vxd'), s=document.getElementById('vxs'), t=document.getElementById('vxst');
-      if(!d||!s||!t) return;
-      var SEC=['home','about','reels','start'];
-      var L={home:'أنا ⁦VEX⁩‏. الشغل هنا بيتكلم بدل الكلام.',
-             about:'واحد، و معاه فريق بيتجمّع على قد اليوم.',
-             reels:'دوس على أي ريل، و شوف الكادر و الإيقاع.',
-             start:'و لو عايز تبدأ، يوم واحد يكفي.'};
-      var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var A=[], cur=-1, holdT=null, wordTs=[], started=false, tick=null;
-
+      var d=document.getElementById('vxd');
+      if(!d) return;
       function size(){ return window.innerWidth>=641?26:20; }
-      function headerBottom(){ var h=document.querySelector('header'); return h?h.getBoundingClientRect().bottom:84; }
-      function textTop(sec){
-        var els=sec.querySelectorAll('h1,h2,h3,p,span,a,button,li,label'), min=1e5;
+      function rowLimit(top,bottom,from){
+        var els=document.querySelectorAll('header a,header button,header [role="button"]'), min=1e5;
         for(var i=0;i<els.length;i++){
-          var el=els[i];
-          if(el.querySelector('h1,h2,h3,p,span,a,button,li,label')) continue;
-          if(!(el.textContent||'').trim()) continue;
-          var r=el.getBoundingClientRect();
-          if(r.height<4||r.width<4) continue;
-          if(r.top < 2) continue;
-          if(r.top < min) min=r.top;
+          var r=els[i].getBoundingClientRect();
+          if(r.width<8||r.height<8) continue;
+          var mid=r.top+r.height/2;
+          if(mid<top-2||mid>bottom+2) continue;
+          if(r.left<from) continue;
+          if(r.left<min) min=r.left;
         }
         return min;
       }
-      function secTop(i){
-        var sec=document.getElementById('view-'+SEC[i]); if(!sec) return null;
-        return sec.getBoundingClientRect().top+window.scrollY;
-      }
-      function anchorY(i){
-        var sec=document.getElementById('view-'+SEC[i]); if(!sec) return null;
-        var tt=textTop(sec);
-        var y=(tt<1e5? tt : sec.getBoundingClientRect().top+80) - size() - 8;
-        return y;
-      }
-      function words(txt){
-        for(var k=0;k<wordTs.length;k++) clearTimeout(wordTs[k]);
-        wordTs=[]; t.textContent='';
-        var ws=txt.split(/\s+/).filter(Boolean), made=[];
-        for(var i=0;i<ws.length;i++){
-          var sp=document.createElement('span'); sp.textContent=ws[i]; t.appendChild(sp); made.push(sp);
-          if(i<ws.length-1) t.appendChild(document.createTextNode(' '));
-        }
-        if(rm){ for(var j=0;j<made.length;j++) made[j].classList.add('in'); return; }
-        made.forEach(function(el,idx){ wordTs.push(setTimeout(function(){ el.classList.add('in'); }, 40+idx*68)); });
-      }
-      function place(i){
-        var z=size(), vw=window.innerWidth, y;
-        if(rm){ y=headerBottom()+6; }
-        else { y=anchorY(i); if(y===null) return false; }
-        var hb0=headerBottom();
-        if(y < hb0+6) y = hb0+6;
-        if(y+z > window.innerHeight-8) y = window.innerHeight-8-z;
-        if(vw<641){ s.style.whiteSpace='nowrap'; s.style.maxWidth=(vw-32)+'px'; s.style.fontSize='12px'; s.style.padding='6px 10px 7px'; }
-        else { s.style.whiteSpace='normal'; s.style.maxWidth='min(228px,calc(100vw - 56px))'; s.style.fontSize='12.5px'; s.style.padding='8px 11px 9px'; }
-        var w0=s.offsetWidth;
-        var x=vw-16-w0-10-z; if(x<6) x=6;
+      function place(){
+        var logo=document.getElementById('nav-home'), z=size();
+        var r=logo?logo.getBoundingClientRect():null;
+        var x=r&&r.width?r.right+9:26;
+        var y=r&&r.height?r.top+r.height/2-z/2:22;
+        var lim=rowLimit(y+2,y+z-2,r&&r.width?r.right+2:0);
+        if(lim<1e5 && x+z>lim-8) x=lim-8-z;
+        if(x+z>window.innerWidth-8) x=window.innerWidth-8-z;
+        if(x<4) x=4;
+        if(y<4) y=4;
         d.style.width=z+'px'; d.style.height=z+'px';
         d.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
-        var w=s.offsetWidth, h=s.offsetHeight;
-        var sx=vw-16-w; if(sx<6) sx=6;
-        s.style.transform='translate3d('+sx.toFixed(1)+'px,'+(y+(z-h)/2).toFixed(1)+'px,0)';
-        return true;
+        return {x:x,y:y,z:z};
       }
-      function speak(i){
-        var txt=L[SEC[i]]; if(!txt) return;
-        words(txt);
-      }
-      function show(){
-        s.classList.add('on');
-        clearTimeout(holdT);
-        holdT=setTimeout(function(){ s.classList.remove('on'); },3400);
-      }
-      function go(i){
-        if(i<0||i>=SEC.length) return;
-        if(i===cur) return;
-        cur=i;
-        if(!rm){ d.classList.add('fly'); setTimeout(function(){ d.classList.remove('fly'); },700); }
-        speak(i);
-        place(i);
-        show();
-      }
-      function active(){
-        var line=window.scrollY+headerBottom()+40, k=0;
-        for(var i=0;i<SEC.length;i++){ var t=secTop(i); if(t!==null && t <= line) k=i; }
-        return k;
-      }
-      var endT=null, lastY=(window.scrollY||0);
-      function settleCheck(){
-        var k=active();
-        if(k!==cur) go(k);
-        else if(rm) place(cur<0?0:cur);
-      }
-      function onScroll(){
-        var y=window.scrollY||0; lastY=y;
-        place(cur<0?0:cur);
-        clearTimeout(endT);
-        endT=setTimeout(settleCheck,190);
-      }
-      function boot(){
-        d.classList.add('on');
-        cur=-1;
-        go(active());
-        started=true;
-        setTimeout(function(){ place(cur<0?0:cur); },1400);
-      }
-      if(document.readyState==='complete') setTimeout(boot,3400);
-      else window.addEventListener('load',function(){ setTimeout(boot,3400); });
-      window.addEventListener('scroll',function(){
-        if(!started) return;
-        if(tick) return;
-        tick=requestAnimationFrame(function(){ tick=null; onScroll(); });
-      },{passive:true});
+      function boot(){ place(); d.classList.add('on'); }
+      if(document.readyState==='complete') setTimeout(boot,3300);
+      else window.addEventListener('load',function(){ setTimeout(boot,3300); });
       var rt=null;
-      window.addEventListener('resize',function(){
-        clearTimeout(rt);
-        rt=setTimeout(function(){ if(!started) return; place(cur<0?0:cur); },150);
-      });
-      window.addEventListener('hashchange',function(){ if(started) setTimeout(onScroll,400); });
+      window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(place,120); });
+      window.addEventListener('scroll',function(){ if(window.scrollY<2) place(); },{passive:true});
     })();</script>
 
 </body>
