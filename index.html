@@ -599,6 +599,7 @@
     @media (prefers-reduced-motion:reduce){#vexPreloader .pre-dart{animation:none}}
     </style>
     <div class="pre-dart" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><circle class="vxd-e" cx="44" cy="54" r="12.5"/><circle class="vxd-e" cx="76" cy="54" r="12.5"/><rect class="vxd-e" x="49" y="73" width="22" height="6" rx="1.5"/></svg></div>
+
         </div>
     </div>
 
@@ -1227,6 +1228,7 @@
         on=true; start(); paint();
       });
     })();</script>
+
 </main>
 
         <!-- Kinetic Bottom Strip -->
@@ -2443,9 +2445,10 @@
       font-size:12.5px;line-height:1.42;text-align:right;transition:opacity .26s ease,transform .58s cubic-bezier(.3,.7,.2,1);
       will-change:transform,opacity}
     #vxs.on{opacity:1}
-    #vxs span{display:inline-block;opacity:0;transform:translateY(5px);
+    #vxst{display:inline-block;opacity:1;transform:none}
+    #vxst>span{display:inline-block;opacity:0;transform:translateY(5px);
       transition:opacity .34s cubic-bezier(.2,.7,.2,1),transform .34s cubic-bezier(.2,.7,.2,1)}
-    #vxs span.in{opacity:1;transform:translateY(0)}
+    #vxst>span.in{opacity:1;transform:translateY(0)}
     #vxs i{position:absolute;display:block;background:var(--bg-paper,#F4F4F2);border:1px solid var(--ink,#111);border-radius:50%}
     #vxs i:nth-child(1){width:4px;height:4px;left:-13px;top:26px}
     #vxs i:nth-child(2){width:6px;height:6px;left:-19px;top:16px}
@@ -2454,7 +2457,7 @@
       #vxd,#vxs{transition:opacity .3s ease}
       #vxd .vxb,#vxd .vxeye,#vxd .vxdrift{animation:none}
       #vxd.fly .vxb{transform:none}
-      #vxs span{transition:none;opacity:1;transform:none}
+      #vxst>span{transition:none;opacity:1;transform:none}
     }
     </style>
     <div id="vxd" aria-hidden="true"><span class="vxb"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><g class="vxdrift"><g class="vxeye"><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/></g><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper,#F4F4F2)"/></g></svg></span></div>
@@ -2574,5 +2577,6 @@
       window.addEventListener('scroll',function(){ if(!busy){ s.classList.remove('on'); rest(); } },{passive:true});
       window.addEventListener('resize',function(){ if(!busy){ s.classList.remove('on'); rest(); } });
     })();</script>
+
 </body>
 </html>
