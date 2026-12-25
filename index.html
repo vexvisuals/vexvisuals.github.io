@@ -1134,10 +1134,10 @@
     #vxm .disc .db{fill:var(--ink)}
     #vxm .disc .dg{fill:none;stroke:var(--muted,#6E6E6E);stroke-width:.9}
     #vxm .disc .dc{fill:var(--bg-paper,#F4F4F2)}
-    #vxm .arm{position:absolute;top:-7px;left:-13px;width:40px;height:98px;pointer-events:none;
-      transform-origin:50% 10%;transform:rotate(26deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    #vxm .arm{position:absolute;top:-3px;left:82px;width:20px;height:44px;pointer-events:none;
+      transform-origin:50% 3px;transform:rotate(-35deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
     #vxm .arm rect,#vxm .arm circle{fill:var(--ink)}
-    #vxm .arm.on{transform:rotate(-7deg);transition:transform 44s linear}
+    #vxm .arm.on{transform:rotate(25deg)}
     #vxm .lbl{font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;
       text-transform:uppercase;color:var(--muted,#6E6E6E);display:block}
     #vxm .line{margin:7px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink);max-width:30ch}
@@ -1159,7 +1159,7 @@
           <button class="disc" id="vxmp" type="button" aria-label="Play the tone" aria-pressed="false">
             <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83"/><circle class="dg" cx="84" cy="84" r="30"/><circle class="dg" cx="84" cy="84" r="37"/><circle class="dg" cx="84" cy="84" r="44"/><circle class="dg" cx="84" cy="84" r="51"/><circle class="dg" cx="84" cy="84" r="58"/><circle class="dg" cx="84" cy="84" r="65"/><circle class="dg" cx="84" cy="84" r="72"/><circle class="dg" cx="84" cy="84" r="79"/><circle class="dc" cx="84" cy="84" r="17"/></svg>
           </button>
-          <svg class="arm" id="vxma" viewBox="0 0 46 112" aria-hidden="true"><circle cx="23" cy="9" r="6"/><rect x="21.5" y="12" width="3" height="82"/><rect x="14" y="92" width="18" height="12"/></svg>
+          <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="3" r="3.4"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
         </div>
         <div>
           <span class="lbl">[ A pause ]</span>
@@ -1219,13 +1219,12 @@
       b.addEventListener('click',flip);
       sw.addEventListener('click',function(e){
         var el=e.target&&e.target.closest?e.target.closest('.s'):null; if(!el) return;
-        var v=el.getAttribute('data-src'); if(v===src) return;
+        var v=el.getAttribute('data-src'); if(v===src&&on) return;
         if(on){ stop(); }
         src=v;
         var kids=sw.querySelectorAll('.s');
         for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on',kids[i]===el);
-        if(on){ start(); }
-        paint();
+        on=true; start(); paint();
       });
     })();</script>
 </main>
