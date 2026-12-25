@@ -2518,6 +2518,8 @@
         var z=size(), vw=window.innerWidth, y;
         if(rm){ y=(window.scrollY||0)+headerBottom()+6; }
         else { y=anchorY(i); if(y===null) return false; }
+        if(vw<641){ s.style.whiteSpace='nowrap'; s.style.maxWidth=(vw-32)+'px'; s.style.fontSize='12px'; s.style.padding='6px 10px 7px'; }
+        else { s.style.whiteSpace='normal'; s.style.maxWidth='min(228px,calc(100vw - 56px))'; s.style.fontSize='12.5px'; s.style.padding='8px 11px 9px'; }
         var w0=s.offsetWidth;
         var x=vw-16-w0-10-z; if(x<6) x=6;
         d.style.width=z+'px'; d.style.height=z+'px';
