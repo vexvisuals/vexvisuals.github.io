@@ -2518,7 +2518,8 @@
         var z=size(), vw=window.innerWidth, y;
         if(rm){ y=(window.scrollY||0)+headerBottom()+6; }
         else { y=anchorY(i); if(y===null) return false; }
-        var x=vw-(vw>=641?28:20)-z;
+        var w0=s.offsetWidth;
+        var x=vw-16-w0-10-z; if(x<6) x=6;
         d.style.width=z+'px'; d.style.height=z+'px';
         d.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
         var w=s.offsetWidth, h=s.offsetHeight;
@@ -2529,6 +2530,8 @@
       function speak(i){
         var txt=L[SEC[i]]; if(!txt) return;
         words(txt);
+      }
+      function show(){
         s.classList.add('on');
         clearTimeout(holdT);
         holdT=setTimeout(function(){ s.classList.remove('on'); },3400);
@@ -2538,8 +2541,9 @@
         if(i===cur) return;
         cur=i;
         if(!rm){ d.classList.add('fly'); setTimeout(function(){ d.classList.remove('fly'); },700); }
-        place(i);
         speak(i);
+        place(i);
+        show();
       }
       function active(){
         var line=window.scrollY+headerBottom()+40, k=0;
