@@ -1145,6 +1145,12 @@
       font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
       border-bottom:1px solid var(--grid-color,rgba(0,0,0,.14));padding-bottom:2px}
     #vxm .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    #vxm .sw{margin-top:12px;display:flex;align-items:center;gap:8px}
+    #vxm .sw .s{padding:0;border:0;background:none;cursor:pointer;color:var(--muted,#6E6E6E);
+      font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+    #vxm .sw .s.on{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+    #vxm .sw .s:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    #vxm .sw .sep{color:var(--muted,#6E6E6E);font-family:'Space Mono',ui-monospace,monospace;font-size:10px;opacity:.6}
     @media (prefers-reduced-motion:reduce){#vxm .arm,#vxm .arm.on{transition:none}}
     </style>
     <div id="vxm">
@@ -1157,15 +1163,20 @@
         </div>
         <div>
           <span class="lbl">[ A pause ]</span>
-          <p class="line">A tone, not a track. Made in the browser as it plays, so there is nothing to download.</p>
+          <p class="line">A tone the browser makes, or one of two tracks. Nothing loads until you press play.</p>
           <button class="btn" id="vxmb" type="button">Play</button>
+          <div class="sw" id="vxsw" role="group" aria-label="Sound source">
+            <button class="s on" type="button" data-src="tone">Tone</button><span class="sep">/</span><button class="s" type="button" data-src="1">01</button><span class="sep">/</span><button class="s" type="button" data-src="2">02</button>
+          </div>
         </div>
       </div>
     </div>
     <script>(function(){
       var p=document.getElementById('vxmp'), a=document.getElementById('vxma'), b=document.getElementById('vxmb');
-      if(!p||!a||!b) return;
-      var AC=null, on=false, nd=null;
+      var sw=document.getElementById('vxsw');
+      if(!p||!a||!b||!sw) return;
+      var AC=null, on=false, nd=null, au=null, src='tone';
+      var FILES={1:'assets/vex-tone-1.mp3',2:'assets/vex-tone-2.mp3'};
       function tone(){
         var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
         AC=AC||new C(); if(AC.state==='suspended') AC.resume();
@@ -1187,15 +1198,35 @@
         n.g.gain.setTargetAtTime(0,AC.currentTime,0.22);
         setTimeout(function(){ for(var i=0;i<n.os.length;i++){try{n.os[i].stop()}catch(e){}} try{n.l.stop()}catch(e){} },800);
       }
-      function flip(){
-        on=!on;
-        if(on) tone(); else hush();
-        a.classList.toggle('on',on);
-        p.setAttribute('aria-pressed',on?'true':'false');
-        b.textContent=on?'Stop':'Play';
+      function track(){
+        if(!au){ au=document.createElement('audio'); au.loop=true; au.preload='none'; document.body.appendChild(au); }
+        if(au.getAttribute('src')!==FILES[src]) au.setAttribute('src',FILES[src]);
+        au.volume=0;
+        var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){});
+        var t0=Date.now();
+        (function up(){ var v=Math.min(0.9,(Date.now()-t0)/600*0.9); try{au.volume=v}catch(e){} if(v<0.9) setTimeout(up,60); })();
       }
+      function stopTrack(){
+        if(!au) return;
+        var t0=Date.now(), v0=au.volume||0.9;
+        (function dn(){ var v=Math.max(0,v0*(1-(Date.now()-t0)/350)); try{au.volume=v}catch(e){} if(v>0) setTimeout(dn,50); else { try{au.pause()}catch(e){} } })();
+      }
+      function start(){ if(src==='tone') tone(); else track(); }
+      function stop(){ if(src==='tone') hush(); else stopTrack(); }
+      function paint(){ a.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'Stop':'Play'; }
+      function flip(){ on=!on; if(on) start(); else stop(); paint(); }
       p.addEventListener('click',flip);
       b.addEventListener('click',flip);
+      sw.addEventListener('click',function(e){
+        var el=e.target&&e.target.closest?e.target.closest('.s'):null; if(!el) return;
+        var v=el.getAttribute('data-src'); if(v===src) return;
+        if(on){ stop(); }
+        src=v;
+        var kids=sw.querySelectorAll('.s');
+        for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on',kids[i]===el);
+        if(on){ start(); }
+        paint();
+      });
     })();</script>
 </main>
 
