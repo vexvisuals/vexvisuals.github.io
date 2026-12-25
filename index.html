@@ -2554,6 +2554,7 @@
       }
       function onScroll(){
         var y=window.scrollY||0; lastY=y;
+        if(rm){ place(cur<0?0:cur); }
         clearTimeout(endT);
         endT=setTimeout(settleCheck,190);
       }
