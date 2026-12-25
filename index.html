@@ -2303,5 +2303,29 @@
             }, true);
         })();
     </script>
+<!-- VEX intro: the Dart beside the welcome line for 3s, then it flies off. Additive only. -->
+<style id="vxi-css">
+#vxi{position:fixed;inset:0;z-index:2147483000;background:var(--bg-paper,#F4F4F2);color:var(--ink,#111111);
+display:flex;align-items:center;justify-content:center;gap:18px;padding:24px;opacity:1;
+transition:opacity .32s ease;-webkit-tap-highlight-color:transparent}
+#vxi .d{width:54px;height:54px;flex:0 0 auto;transition:transform .46s cubic-bezier(.55,0,.9,.25),opacity .46s ease}
+#vxi .d svg{display:block;width:100%;height:100%}
+#vxi .w{font-family:Inter,Cairo,sans-serif;font-size:clamp(19px,5.6vw,27px);font-weight:600;
+letter-spacing:-.021em;line-height:1.12;max-width:250px;transition:opacity .22s ease}
+#vxi.go .d{transform:translate3d(160px,-110px,0) rotate(-16deg);opacity:0}
+#vxi.go .w{opacity:0}
+#vxi.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#vxi .d{transition:opacity .3s ease}#vxi.go .d{transform:none}}
+</style>
+<div id="vxi" role="presentation">
+<div class="d"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper,#F4F4F2)"/></svg></div>
+<span class="w">Welcome to VEX Visuals</span>
+</div>
+<script>(function(){var n=document.getElementById('vxi');if(!n)return;var t,done=false;
+function end(){if(done)return;done=true;clearTimeout(t);n.classList.add('go');
+setTimeout(function(){n.classList.add('out')},140);setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},620);}
+t=setTimeout(end,3000);
+['pointerdown','wheel','keydown','touchstart'].forEach(function(e){window.addEventListener(e,end,{passive:true,capture:true})});
+})();</script>
 </body>
 </html>
