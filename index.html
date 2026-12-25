@@ -1123,7 +1123,81 @@
                     Back to home
                 </button>
             </div>
-        </main>
+            <!-- A pause: the disc, made in the browser as it plays. Nothing to download. -->
+    <style id="vxm-css">
+    #vxm{margin-top:44px;padding-top:26px;border-top:1px solid var(--grid-color,rgba(0,0,0,.06))}
+    #vxm .row{display:flex;align-items:center;gap:22px}
+    #vxm .stage{position:relative;width:104px;height:104px;flex:0 0 auto}
+    #vxm .disc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+    #vxm .disc svg{display:block;width:100%;height:100%}
+    #vxm .disc:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    #vxm .disc .db{fill:var(--ink)}
+    #vxm .disc .dg{fill:none;stroke:var(--muted,#6E6E6E);stroke-width:.9}
+    #vxm .disc .dc{fill:var(--bg-paper,#F4F4F2)}
+    #vxm .arm{position:absolute;top:-7px;left:-13px;width:40px;height:98px;pointer-events:none;
+      transform-origin:50% 10%;transform:rotate(26deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    #vxm .arm rect,#vxm .arm circle{fill:var(--ink)}
+    #vxm .arm.on{transform:rotate(-7deg);transition:transform 44s linear}
+    #vxm .lbl{font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--muted,#6E6E6E);display:block}
+    #vxm .line{margin:7px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink);max-width:30ch}
+    #vxm .btn{margin-top:10px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);
+      font-family:'Space Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+      border-bottom:1px solid var(--grid-color,rgba(0,0,0,.14));padding-bottom:2px}
+    #vxm .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){#vxm .arm,#vxm .arm.on{transition:none}}
+    </style>
+    <div id="vxm">
+      <div class="row">
+        <div class="stage" style="margin-left:14px">
+          <button class="disc" id="vxmp" type="button" aria-label="Play the tone" aria-pressed="false">
+            <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83"/><circle class="dg" cx="84" cy="84" r="30"/><circle class="dg" cx="84" cy="84" r="37"/><circle class="dg" cx="84" cy="84" r="44"/><circle class="dg" cx="84" cy="84" r="51"/><circle class="dg" cx="84" cy="84" r="58"/><circle class="dg" cx="84" cy="84" r="65"/><circle class="dg" cx="84" cy="84" r="72"/><circle class="dg" cx="84" cy="84" r="79"/><circle class="dc" cx="84" cy="84" r="17"/></svg>
+          </button>
+          <svg class="arm" id="vxma" viewBox="0 0 46 112" aria-hidden="true"><circle cx="23" cy="9" r="6"/><rect x="21.5" y="12" width="3" height="82"/><rect x="14" y="92" width="18" height="12"/></svg>
+        </div>
+        <div>
+          <span class="lbl">[ A pause ]</span>
+          <p class="line">A tone, not a track. Made in the browser as it plays, so there is nothing to download.</p>
+          <button class="btn" id="vxmb" type="button">Play</button>
+        </div>
+      </div>
+    </div>
+    <script>(function(){
+      var p=document.getElementById('vxmp'), a=document.getElementById('vxma'), b=document.getElementById('vxmb');
+      if(!p||!a||!b) return;
+      var AC=null, on=false, nd=null;
+      function tone(){
+        var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+        AC=AC||new C(); if(AC.state==='suspended') AC.resume();
+        var g=AC.createGain(), f=AC.createBiquadFilter(), os=[], i;
+        g.gain.value=0; f.type='lowpass'; f.frequency.value=820; f.connect(g); g.connect(AC.destination);
+        var fr=[110,164.81,220,329.63];
+        for(i=0;i<fr.length;i++){
+          var o=AC.createOscillator(), og=AC.createGain();
+          o.type='sine'; o.frequency.value=fr[i]; og.gain.value=i?0.08:0.2;
+          o.connect(og); og.connect(f); o.start(); os.push(o);
+        }
+        var l=AC.createOscillator(), lg=AC.createGain();
+        l.frequency.value=0.16; lg.gain.value=0.3; l.connect(lg); lg.connect(g.gain); l.start();
+        g.gain.setTargetAtTime(0.42,AC.currentTime,0.9);
+        nd={g:g,os:os,l:l};
+      }
+      function hush(){
+        if(!nd||!AC) return; var n=nd; nd=null;
+        n.g.gain.setTargetAtTime(0,AC.currentTime,0.22);
+        setTimeout(function(){ for(var i=0;i<n.os.length;i++){try{n.os[i].stop()}catch(e){}} try{n.l.stop()}catch(e){} },800);
+      }
+      function flip(){
+        on=!on;
+        if(on) tone(); else hush();
+        a.classList.toggle('on',on);
+        p.setAttribute('aria-pressed',on?'true':'false');
+        b.textContent=on?'Stop':'Play';
+      }
+      p.addEventListener('click',flip);
+      b.addEventListener('click',flip);
+    })();</script>
+</main>
 
         <!-- Kinetic Bottom Strip -->
         <div class="w-full border-t border-gridline overflow-hidden py-3 bg-paperDark/40 backdrop-blur-sm select-none">
