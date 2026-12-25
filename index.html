@@ -2339,8 +2339,8 @@
       will-change:transform,opacity}
     #vxs.on{opacity:1}
     #vxs span{display:inline-block;opacity:0;transform:translateY(5px);
-      animation:vxw .34s cubic-bezier(.2,.7,.2,1) forwards}
-    @keyframes vxw{to{opacity:1;transform:translateY(0)}}
+      transition:opacity .34s cubic-bezier(.2,.7,.2,1),transform .34s cubic-bezier(.2,.7,.2,1)}
+    #vxs span.in{opacity:1;transform:translateY(0)}
     #vxs i{position:absolute;display:block;background:var(--bg-paper,#F4F4F2);border:1px solid var(--ink,#111);border-radius:50%}
     #vxs i:nth-child(1){width:4px;height:4px;left:-13px;top:26px}
     #vxs i:nth-child(2){width:6px;height:6px;left:-19px;top:16px}
@@ -2349,7 +2349,7 @@
       #vxd,#vxs{transition:opacity .3s ease}
       #vxd .vxb,#vxd .vxeye,#vxd .vxdrift{animation:none}
       #vxd.fly .vxb{transform:none}
-      #vxs span{animation:none;opacity:1;transform:none}
+      #vxs span{transition:none;opacity:1;transform:none}
     }
     </style>
     <div id="vxd" aria-hidden="true"><span class="vxb"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><g class="vxdrift"><g class="vxeye"><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper,#F4F4F2)"/></g><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper,#F4F4F2)"/></g></svg></span></div>
@@ -2361,19 +2361,22 @@
              about:'واحد، و معاه فريق بيتجمّع على قد اليوم.',
              reels:'دوس على أي ريل، و شوف الكادر و الإيقاع.',
              start:'و لو عايز تبدأ، يوم واحد يكفي.'};
-      var busy=false, flyT=null, holdT=null, rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var busy=false, flyT=null, holdT=null, wordTs=[], rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function size(){ return window.innerWidth>=641?26:20; }
       function at(el,x,y){ el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'; }
       function words(txt){
+        for(var k=0;k<wordTs.length;k++) clearTimeout(wordTs[k]);
+        wordTs=[];
         t.textContent='';
-        var ws=txt.split(/\s+/).filter(Boolean);
+        var ws=txt.split(/\s+/).filter(Boolean), made=[];
         for(var i=0;i<ws.length;i++){
           var sp=document.createElement('span');
           sp.textContent=ws[i];
-          sp.style.animationDelay=(i*68)+'ms';
-          t.appendChild(sp);
+          t.appendChild(sp); made.push(sp);
           if(i<ws.length-1) t.appendChild(document.createTextNode(' '));
         }
+        if(rm){ for(var j=0;j<made.length;j++) made[j].classList.add('in'); return; }
+        made.forEach(function(el,idx){ wordTs.push(setTimeout(function(){ el.classList.add('in'); }, 40+idx*68)); });
       }
       function rest(){
         var logo=document.getElementById('nav-home'), r=logo?logo.getBoundingClientRect():null, z=size();
