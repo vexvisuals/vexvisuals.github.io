@@ -1303,6 +1303,16 @@
             color: #F4F4F2;
         }
         html[dir="rtl"] .ad-note { font-size: 0.86rem; line-height: 1.85; }
+        .ad-note-soft { color: rgba(255, 255, 255, 0.55); }
+        .ad-claim {
+            margin-top: 1.5rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.84rem;
+            line-height: 1.65;
+            color: #F4F4F2;
+        }
+        html[dir="rtl"] .ad-claim { font-size: 0.88rem; line-height: 1.9; }
         .ad-split {
             display: grid;
             gap: 1rem;
@@ -1500,14 +1510,10 @@
         }
         html[dir="rtl"] .web-cta svg { transform: scaleX(-1); }
         .web-foot {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
             margin-top: 1.4rem;
             padding-top: 1.1rem;
             border-top: 1px solid var(--web-rule);
         }
-        @media (min-width: 640px) { .web-foot { grid-template-columns: 1fr 1fr; gap: 1.75rem; } }
         .web-foot-label {
             display: block;
             margin-bottom: 0.45rem;
@@ -2079,7 +2085,7 @@
                                 </div>
                                 <div class="ad-fact">
                                     <span class="ad-fact-label" data-i18n="adPatientsLabel">NEW PATIENTS</span>
-                                    <span class="ad-fact-val" data-i18n="adPatientsBody">Estimated per clinic: the specialty and the area decide the number.</span>
+                                    <span class="ad-fact-val" data-i18n="adP1Body">About 30 – 50 a month</span>
                                 </div>
                                 <div class="ad-fact">
                                     <span class="ad-fact-label" data-i18n="adReportLabel">REPORT</span>
@@ -2101,7 +2107,7 @@
                                 </div>
                                 <div class="ad-fact">
                                     <span class="ad-fact-label" data-i18n="adPatientsLabel">NEW PATIENTS</span>
-                                    <span class="ad-fact-val" data-i18n="adPatientsBody">Estimated per clinic: the specialty and the area decide the number.</span>
+                                    <span class="ad-fact-val" data-i18n="adP2Body">About 30 – 50 a month</span>
                                 </div>
                                 <div class="ad-fact">
                                     <span class="ad-fact-label" data-i18n="adReportLabel">REPORT</span>
@@ -2123,7 +2129,7 @@
                                 </div>
                                 <div class="ad-fact">
                                     <span class="ad-fact-label" data-i18n="adPatientsLabel">NEW PATIENTS</span>
-                                    <span class="ad-fact-val" data-i18n="adPatientsBody">Estimated per clinic: the specialty and the area decide the number.</span>
+                                    <span class="ad-fact-val" data-i18n="adP3Body">About 30 – 50 a month</span>
                                 </div>
                                 <div class="ad-fact">
                                     <span class="ad-fact-label" data-i18n="adReportLabel">REPORT</span>
@@ -2134,6 +2140,9 @@
                     </div>
 
                     <p class="ad-note" data-i18n="adRangeNote">You pick any figure inside the range, not only the two ends.</p>
+                    <p class="ad-note ad-note-soft" data-i18n="adEstimateNote">Those patient numbers are estimates from real Egyptian clinic ad accounts, not guarantees: the specialty and how fast the clinic answers move them.</p>
+
+                    <p class="ad-claim" data-i18n="adReplyNote">The ad brings the conversation; the reply speed decides whether it becomes a patient. A clinic that answers within five minutes books about 13.7% of its conversations. One that takes over two hours books about 6.7%.</p>
 
                     <div class="ad-split">
                         <div>
@@ -2308,10 +2317,6 @@
                         <div>
                             <span class="web-foot-label" data-i18n="webMaintLabel">AFTER LAUNCH</span>
                             <p data-i18n="webMaintBody">Maintenance is 1,500 EGP per month: hosting, updates and edits.</p>
-                        </div>
-                        <div>
-                            <span class="web-foot-label" data-i18n="webHonestLabel">WHAT WE DON'T SELL</span>
-                            <p data-i18n="webHonestBody">Ranking on Google. The site is built to open fast and read right in both languages. We make no promise about where it appears in search.</p>
                         </div>
                     </div>
                 </div>
@@ -2610,7 +2615,11 @@
                 adFeeLabel: "MANAGEMENT",
                 adFeeSuffix: "/ month",
                 adPatientsLabel: "NEW PATIENTS",
-                adPatientsBody: "Estimated per clinic: the specialty and the area decide the number.",
+                adP1Body: "About 30 – 50 a month",
+                adP2Body: "About 50 – 100 a month",
+                adP3Body: "About 100 – 200 a month",
+                adEstimateNote: "Those patient numbers are estimates from real Egyptian clinic ad accounts, not guarantees: the specialty and how fast the clinic answers move them.",
+                adReplyNote: "The ad brings the conversation; the reply speed decides whether it becomes a patient. A clinic that answers within five minutes books about 13.7% of its conversations. One that takes over two hours books about 6.7%.",
                 adReportLabel: "REPORT",
                 adReportBody: "One page at the end of the month.",
                 adRangeNote: "You pick any figure inside the range, not only the two ends.",
@@ -2669,9 +2678,7 @@
                 webB3Cta: "Ask about Top",
                 webB3Wa: "Hi VEX, I'd like to ask about the Top website package (20,000 EGP).",
                 webMaintLabel: "AFTER LAUNCH",
-                webMaintBody: "Maintenance is 1,500 EGP per month: hosting, updates and edits.",
-                webHonestLabel: "WHAT WE DON'T SELL",
-                webHonestBody: "Ranking on Google. The site is built to open fast and read right in both languages. We make no promise about where it appears in search."
+                webMaintBody: "Maintenance is 1,500 EGP per month: hosting, updates and edits."
             },
             ar: {
                 introWelcome: "أهلاً بيك في VEX",
@@ -2816,7 +2823,11 @@
                 adFeeLabel: "الإدارة",
                 adFeeSuffix: "شهرياً",
                 adPatientsLabel: "مرضى جدد",
-                adPatientsBody: "تقدير لكل عيادة: التخصص والمنطقة هما اللي بيحددوا الرقم.",
+                adP1Body: "حوالي 30 – 50 في الشهر",
+                adP2Body: "حوالي 50 – 100 في الشهر",
+                adP3Body: "حوالي 100 – 200 في الشهر",
+                adEstimateNote: "أرقام المرضى دي تقديرات من حسابات إعلانات عيادات مصرية حقيقية، مش وعود: التخصص وسرعة رد العيادة هما اللي بيحركوها.",
+                adReplyNote: "الإعلان بيجيب المحادثة، وسرعة الرد هي اللي بتحدد إذا كانت هتبقى مريض. العيادة اللي بترد في خمس دقايق بتحجز حوالي 13.7% من محادثاتها، واللي بتاخد أكتر من ساعتين بتحجز حوالي 6.7%.",
                 adReportLabel: "التقرير",
                 adReportBody: "صفحة واحدة آخر الشهر.",
                 adRangeNote: "انت تختار أي رقم جوه النطاق، مش بس الأول والآخر.",
@@ -2875,9 +2886,7 @@
                 webB3Cta: "اسأل عن المتقدمة",
                 webB3Wa: "مرحباً VEX، عايز أسأل عن باقة الموقع المتقدمة (20,000 جنيه).",
                 webMaintLabel: "بعد التسليم",
-                webMaintBody: "الصيانة 1,500 جنيه شهرياً: استضافة، تحديثات، وتعديلات.",
-                webHonestLabel: "اللي مش بنبيعه",
-                webHonestBody: "ترتيب على جوجل. الموقع مبني يفتح بسرعة ويتقري صح باللغتين، ومش بنوعد بمكان ظهوره في البحث."
+                webMaintBody: "الصيانة 1,500 جنيه شهرياً: استضافة، تحديثات، وتعديلات."
             }
         };
 
