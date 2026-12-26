@@ -172,6 +172,17 @@
             opacity: 1;
         }
 
+        /* Touch devices have no hover, so the focal word stays sharp there. */
+        @media (hover: none), (pointer: coarse) {
+            .blur-focal-word,
+            .blur-focal-word:hover,
+            .hero-headline:hover .blur-focal-word {
+                filter: none !important;
+                opacity: 1 !important;
+                transition: none !important;
+            }
+        }
+
         /* Subtle vertical frosted glass strip mimicking Vitrium Opus poster */
         .glass-ribbon {
             background: linear-gradient(90deg, var(--ribbon-a) 0%, var(--ribbon-b) 50%, var(--ribbon-c) 100%);
@@ -778,6 +789,12 @@
     #vxm .sw .s.on{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
     #vxm .sw .s:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
     #vxm .sw .sep{color:var(--muted,#6E6E6E);font-family:'Space Mono',ui-monospace,monospace;font-size:10px;opacity:.6}
+    html[dir="rtl"] #vxm .lbl,html[dir="rtl"] #vxm .line,html[dir="rtl"] #vxm .btn,
+    html[dir="rtl"] #vxm .sw .s,html[dir="rtl"] #vxm .sw .sep{letter-spacing:0}
+    html[dir="rtl"] #vxm .line{max-width:34ch}
+    html[dir="rtl"] #vxm .stage{margin-left:0!important;margin-right:14px}
+    html[dir="rtl"] #vxm .arm{left:auto;right:82px;transform:rotate(35deg)}
+    html[dir="rtl"] #vxm .arm.on{transform:rotate(-25deg)}
     @media (prefers-reduced-motion:reduce){#vxm .arm,#vxm .arm.on{transition:none}}
     </style>
     <div id="vxm">
@@ -804,6 +821,24 @@
       if(!p||!a||!b||!sw) return;
       var AC=null, on=false, nd=null, au=null, src='tone';
       var FILES={1:'assets/vex-radiance.mp3',2:'assets/vex-never-give-up.mp3'};
+      var STR={
+        en:{lbl:'[ A pause ]',line:'A tone the browser makes, or one of two tracks. Nothing loads until you press play.',
+            play:'Play',stop:'Stop',tone:'Tone',discPlay:'Play the tone',discStop:'Stop the sound',group:'Sound source'},
+        ar:{lbl:'[ وقفة ]',line:'نغمة بيعملها المتصفح، أو واحد من تراكين. مفيش حاجة بتتحمل غير لما تدوس تشغيل.',
+            play:'شغّل',stop:'وقّف',tone:'نغمة',discPlay:'شغّل النغمة',discStop:'وقّف الصوت',group:'مصدر الصوت'}
+      };
+      var lblEl=document.querySelector('#vxm .lbl'), lineEl=document.querySelector('#vxm .line'),
+          toneEl=sw.querySelector('[data-src="tone"]');
+      function L(k){var d=STR[document.documentElement.lang==='ar'?'ar':'en'];return d[k]||STR.en[k];}
+      function syncLang(){
+        if(lblEl) lblEl.textContent=L('lbl');
+        if(lineEl) lineEl.textContent=L('line');
+        if(toneEl) toneEl.textContent=L('tone');
+        if(b) b.textContent=on?L('stop'):L('play');
+        if(p) p.setAttribute('aria-label',on?L('discStop'):L('discPlay'));
+        if(sw) sw.setAttribute('aria-label',L('group'));
+        var st=document.getElementById('vxstop'); if(st) st.setAttribute('aria-label',L('discStop'));
+      }
       function tone(){
         var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
         AC=AC||new C(); if(AC.state==='suspended') AC.resume();
@@ -853,7 +888,7 @@
         hb.addEventListener('click',function(){ if(on){ on=false; stop(); paint(); } });
         return hb;
       }
-      function paint(){ a.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'Stop':'Play';
+      function paint(){ a.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?L('stop'):L('play'); p.setAttribute('aria-label',on?L('discStop'):L('discPlay'));
         var st=stopBtn(); if(st) st.style.display=on?'inline-flex':'none'; }
       function flip(){ on=!on; if(on) start(); else stop(); paint(); }
       p.addEventListener('click',flip);
@@ -867,6 +902,8 @@
         for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on',kids[i]===el);
         on=true; start(); paint();
       });
+      new MutationObserver(syncLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+      syncLang();
     })();</script>
 
 </main>
