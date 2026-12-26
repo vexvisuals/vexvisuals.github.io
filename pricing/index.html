@@ -1842,7 +1842,8 @@
         html[dir="rtl"] .flow-name { line-height: 1.5; }
         .flow-arrow { display: flex; align-items: center; justify-content: center; height: 20px; color: var(--muted); }
         .flow-arrow svg { width: 14px; height: 14px; transform: rotate(90deg); }
-        html[dir="rtl"] .flow-arrow svg { transform: rotate(90deg) scaleX(-1); }
+        /* Arabic stacks top to bottom too, so the arrow keeps pointing down */
+        html[dir="rtl"] .flow-arrow svg { transform: rotate(90deg); }
         @media (min-width: 768px) {
             .flow-bar { flex-direction: row; align-items: stretch; }
             .flow-node { flex: 1 1 0; }
