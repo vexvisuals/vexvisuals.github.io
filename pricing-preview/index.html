@@ -1373,6 +1373,43 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* ---- 10. the promise that covers all three video packages ---- */
+        #view-pricing .pkg-promise {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin: 0 0 1.25rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--grid-color);
+            border-inline-start: 2px solid var(--ink);
+            border-radius: 0.6rem;
+            background: var(--bg-surface);
+            color: var(--ink);
+        }
+        #view-pricing .pkg-promise-mark {
+            width: 1.15rem;
+            height: 1.15rem;
+            flex: 0 0 auto;
+            display: flex;
+            color: var(--ink);
+            opacity: 0.75;
+        }
+        #view-pricing .pkg-promise-mark svg { width: 100%; height: 100%; display: block; }
+        #view-pricing .pkg-promise-text {
+            margin: 0;
+            font-size: 0.8125rem;
+            line-height: 1.45;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            text-align: start;
+            color: var(--ink);
+        }
+        html[dir="rtl"] #view-pricing .pkg-promise-text { letter-spacing: 0; line-height: 1.65; }
+        @media (min-width: 640px) {
+            #view-pricing .pkg-promise { padding: 0.95rem 1.15rem; gap: 1rem; }
+            #view-pricing .pkg-promise-text { font-size: 0.9375rem; }
+        }
+
     
         /* ===============================================================
          * PRICING PAGE — FOUR STEPS
@@ -2457,6 +2494,11 @@
                     </div>
                 </div>
 
+                <div class="pkg-promise">
+                    <span class="pkg-promise-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg></span>
+                    <p class="pkg-promise-text" data-i18n="pkgPromise">Every raw video is delivered on your own link, yours to use anytime.</p>
+                </div>
+
                 <div id="pricingScrollTrack" class="pricing-scroll-container items-stretch">
 
                     <!-- Package 01 — 2 Reels -->
@@ -3306,6 +3348,7 @@
                 pkg1F4: "One shoot day at your clinic",
                 pkg1F5: "End-of-month report",
                 storyLine: "stories, {len} seconds each",
+                pkgPromise: "Every raw video is delivered on your own link, yours to use anytime.",
                 pkg2Badge: "Recommended",
                 pkg2Name: "10 Videos",
                 pkg2Tag: "COMFORTABLE CONTINUITY",
@@ -3539,6 +3582,7 @@
                 pkg1F4: "يوم تصوير واحد عندك في العيادة",
                 pkg1F5: "تقرير في آخر الشهر",
                 storyLine: "ستوري، كل واحدة ⁦{len}⁩ ثانية",
+                pkgPromise: "كل الفيديوهات الخام بتتسلم على لينك ليك، تستخدمها في أي وقت.",
                 pkg2Badge: "المقترح",
                 pkg2Name: "10 فيديوهات",
                 pkg2Tag: "استمرارية مريحة",
