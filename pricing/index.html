@@ -1384,9 +1384,70 @@
             color: var(--muted);
             white-space: nowrap;
         }
-        .web-tiers { margin-top: 0.9rem; border-top: 1px solid var(--web-rule); }
-        .web-tier { padding: 1.2rem 0 1.4rem; border-bottom: 1px solid var(--web-rule); }
-        .web-tier:last-child { border-bottom: 0; padding-bottom: 0.9rem; }
+        .web-tiers {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        @media (min-width: 1024px) { .web-tiers { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; } }
+
+        /* each tier is a piece of a website: browser bar, ruler, page thumbnail */
+        .web-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--web-rule);
+            background: var(--bg-paper);
+        }
+        .web-browser {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.42rem 0.55rem;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--web-rule);
+        }
+        .web-browser-dots { display: flex; gap: 3px; flex: 0 0 auto; }
+        .web-browser-dots i {
+            display: block;
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: var(--web-rule);
+        }
+        .web-browser-url {
+            flex: 1 1 auto;
+            min-width: 0;
+            padding: 0.14rem 0.4rem;
+            border: 1px solid var(--web-rule);
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .web-ruler {
+            height: 7px;
+            border-bottom: 1px solid var(--web-rule-soft);
+            background-image: repeating-linear-gradient(90deg, var(--web-rule) 0 1px, transparent 1px 11px);
+        }
+        .web-thumb {
+            padding: 0.7rem 0.7rem 0.75rem;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--web-rule);
+        }
+        .web-thumb svg { display: block; width: 100%; height: auto; color: var(--muted); }
+        .web-card-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            padding: 0.9rem 0.95rem 1.05rem;
+        }
+
+        .web-tier { padding: 0; border-bottom: 0; }
         .web-tier-head {
             display: flex;
             align-items: flex-start;
@@ -2183,15 +2244,17 @@
                     </div>
 
                     <div class="web-tiers">
-                        <article class="web-tier">
-                            <div class="web-tier-head">
-                                <div>
-                                    <span class="web-tier-index" dir="ltr">W / 01</span>
-                                    <h3 class="web-tier-name" data-i18n="webB1Name">Basic</h3>
-                                    <p class="web-tier-tag" data-i18n="webB1Tag">One page, built from zero.</p>
-                                </div>
-                                <svg class="web-diagram" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="4.5" y="6.5" width="31" height="27"/><path d="M4.5 12.5h31"/><path d="M9 17.5h12M9 21.5h20M9 25.5h15"/></svg>
+                        <article class="web-tier web-card">
+                            <div class="web-browser" aria-hidden="true">
+                                <span class="web-browser-dots"><i></i><i></i><i></i></span>
+                                <span class="web-browser-url" dir="ltr">clinic.com</span>
                             </div>
+                            <div class="web-ruler" aria-hidden="true"></div>
+                            <div class="web-thumb" aria-hidden="true"><svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="1" y="1" width="118" height="64"/><path d="M1 10h118"/><rect x="8" y="18" width="58" height="8"/><path d="M8 32h46M8 37h34"/><rect x="8" y="46" width="26" height="9"/><rect x="76" y="18" width="36" height="37"/></svg></div>
+                            <div class="web-card-body">
+                                <span class="web-tier-index" dir="ltr">W / 01</span>
+                                <h3 class="web-tier-name" data-i18n="webB1Name">Basic</h3>
+                                <p class="web-tier-tag" data-i18n="webB1Tag">One page, built from zero.</p>
                             <div class="web-price">
                                 <span class="web-price-num" dir="ltr">10,000 – 12,000</span>
                                 <span class="web-price-unit" data-i18n="egpUnit">EGP</span>
@@ -2222,16 +2285,19 @@
                                 <span data-i18n="webB1Cta">Ask about Basic</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </a>
-                        </article>
-                        <article class="web-tier">
-                            <div class="web-tier-head">
-                                <div>
-                                    <span class="web-tier-index" dir="ltr">W / 02</span>
-                                    <h3 class="web-tier-name" data-i18n="webB2Name">Mid</h3>
-                                    <p class="web-tier-tag" data-i18n="webB2Tag">A page for every service.</p>
-                                </div>
-                                <svg class="web-diagram" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="13" y="4.5" width="14" height="9"/><rect x="3.5" y="26.5" width="10" height="9"/><rect x="15" y="26.5" width="10" height="9"/><rect x="26.5" y="26.5" width="10" height="9"/><path d="M20 13.5v6M8.5 26.5v-7h23v7"/></svg>
                             </div>
+                        </article>
+                        <article class="web-tier web-card">
+                            <div class="web-browser" aria-hidden="true">
+                                <span class="web-browser-dots"><i></i><i></i><i></i></span>
+                                <span class="web-browser-url" dir="ltr">clinic.com/services</span>
+                            </div>
+                            <div class="web-ruler" aria-hidden="true"></div>
+                            <div class="web-thumb" aria-hidden="true"><svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="1" y="1" width="118" height="64"/><path d="M1 10h118"/><rect x="8" y="16" width="30" height="40"/><rect x="44" y="16" width="30" height="40"/><rect x="80" y="16" width="30" height="40"/><path d="M12 22h20M12 27h14M48 22h20M48 27h14M84 22h20M84 27h14"/></svg></div>
+                            <div class="web-card-body">
+                                <span class="web-tier-index" dir="ltr">W / 02</span>
+                                <h3 class="web-tier-name" data-i18n="webB2Name">Mid</h3>
+                                <p class="web-tier-tag" data-i18n="webB2Tag">A page for every service.</p>
                             <div class="web-price">
                                 <span class="web-price-num" dir="ltr">15,000 – 16,000</span>
                                 <span class="web-price-unit" data-i18n="egpUnit">EGP</span>
@@ -2262,16 +2328,19 @@
                                 <span data-i18n="webB2Cta">Ask about Mid</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </a>
-                        </article>
-                        <article class="web-tier">
-                            <div class="web-tier-head">
-                                <div>
-                                    <span class="web-tier-index" dir="ltr">W / 03</span>
-                                    <h3 class="web-tier-name" data-i18n="webB3Name">Top</h3>
-                                    <p class="web-tier-tag" data-i18n="webB3Tag">Your clinic takes its own bookings.</p>
-                                </div>
-                                <svg class="web-diagram" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="4.5" y="8.5" width="31" height="27"/><path d="M4.5 15.5h31M12 4.5v6M28 4.5v6"/><path d="M9.5 21h5M17.5 21h5M9.5 28h5M17.5 28h5"/><circle cx="27.5" cy="28" r="2.4" fill="currentColor" stroke="none"/></svg>
                             </div>
+                        </article>
+                        <article class="web-tier web-card">
+                            <div class="web-browser" aria-hidden="true">
+                                <span class="web-browser-dots"><i></i><i></i><i></i></span>
+                                <span class="web-browser-url" dir="ltr">clinic.com/booking</span>
+                            </div>
+                            <div class="web-ruler" aria-hidden="true"></div>
+                            <div class="web-thumb" aria-hidden="true"><svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="1" y="1" width="118" height="64"/><path d="M1 10h118"/><path d="M8 16h104M8 16v40M112 16v40M8 56h104"/><path d="M8 29h104M8 42h104M43 16v40M78 16v40"/><rect x="45" y="31" width="30" height="9" fill="currentColor" stroke="none"/></svg></div>
+                            <div class="web-card-body">
+                                <span class="web-tier-index" dir="ltr">W / 03</span>
+                                <h3 class="web-tier-name" data-i18n="webB3Name">Top</h3>
+                                <p class="web-tier-tag" data-i18n="webB3Tag">Your clinic takes its own bookings.</p>
                             <div class="web-price">
                                 <span class="web-price-num" dir="ltr">20,000</span>
                                 <span class="web-price-unit" data-i18n="egpUnit">EGP</span>
@@ -2310,6 +2379,7 @@
                                 <span data-i18n="webB3Cta">Ask about Top</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </a>
+                            </div>
                         </article>
                     </div>
 
