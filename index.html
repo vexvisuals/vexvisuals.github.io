@@ -2494,5 +2494,151 @@
       window.addEventListener('scroll',function(){ if(window.scrollY<2) place(); },{passive:true});
     })();</script>
 
+<!-- ===== VEX Motion Layer (no libraries). Delete this block to remove every added effect. ===== -->
+<style id="vm-style">
+.vm-on .kinetic-reveal{animation:none}
+.vm-hide{opacity:0!important}
+.vm-card{position:relative;isolation:isolate}
+.vm-glow,.vm-line{position:absolute;pointer-events:none}
+.vm-glow{inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ink) 9%,transparent),transparent 70%)}
+.vm-card:hover .vm-glow{opacity:1}
+.vm-line{top:-1px;inset-inline:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+[dir=rtl] .vm-line{transform-origin:right}
+.vm-in>.vm-line,.vm-card:hover>.vm-line{transform:scaleX(1)}
+.vm-in:not(:hover)>.vm-line{opacity:.25;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity 1.2s .8s}
+@media (max-width:767px){
+ .vm-on .vm-stack{display:flex;flex-direction:column}
+ .vm-on .vm-stack>*{position:sticky;top:calc(84px + var(--i)*14px);background:var(--bg-paper);box-shadow:0 -10px 30px -18px rgba(0,0,0,.35)}
+}
+</style>
+<script id="vm-script">
+(function(){
+  if(!Element.prototype.animate||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var root=document.documentElement,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
+      EASE='cubic-bezier(.16,1,.3,1)',$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  root.classList.add('vm-on');
+
+  function play(el,delay,o){
+    o=o||{};
+    el.classList.remove('vm-hide');
+    var from={opacity:0,filter:'blur('+(o.blur==null?12:o.blur)+'px)'};
+    if(!o.noMove){from.translate='0 '+(o.y==null?34:o.y)+'px';from.scale=o.s||.975}
+    var to={opacity:getComputedStyle(el).opacity,filter:getComputedStyle(el).filter};
+    if(!o.noMove){to.translate='0 0';to.scale=1}
+    el.animate([from,to],{duration:o.d||1050,delay:delay,easing:EASE,fill:'backwards'});
+  }
+
+  /* 1. Hero: choreographed entrance, starts when the welcome screen leaves */
+  var hero=$$('#view-home .kinetic-reveal'),words=$$('#view-home .hero-headline>span');
+  hero.concat(words).forEach(function(e){e.classList.add('vm-hide')});
+  var started=false;
+  function intro(){
+    if(started)return;started=true;clearInterval(poll);
+    var t=0;
+    hero.forEach(function(el){
+      if(el.classList.contains('hero-headline')){
+        el.classList.remove('vm-hide');
+        words.forEach(function(w,i){play(w,t+i*140,{noMove:true,blur:18,d:1200})});
+        el.animate([{translate:'0 40px'},{translate:'0 0'}],{duration:1500,delay:t,easing:EASE,fill:'backwards'});
+        t+=480;
+      }else{play(el,t);t+=110}
+    });
+  }
+  var poll=setInterval(function(){
+    var p=document.getElementById('vexPreloader');
+    if(!p||p.classList.contains('is-done')||getComputedStyle(p).display==='none')intro();
+  },80);
+  setTimeout(intro,4200);
+
+  /* 2. Scroll reveals, staggered */
+  var io=new IntersectionObserver(function(list){
+    var n=0;
+    list.forEach(function(en){
+      if(!en.isIntersecting)return;
+      io.unobserve(en.target);
+      var d=n++*120;
+      play(en.target,d,{y:en.target.tagName==='ARTICLE'?60:34});
+      setTimeout(function(){en.target.classList.add('vm-in')},d+200);
+    });
+  },{rootMargin:'0px 0px -7% 0px',threshold:.08});
+
+  var cards=[];
+  ['#view-about','#view-reels','#view-start'].forEach(function(v){
+    var main=document.querySelector(v+' main')||document.querySelector(v);
+    if(!main)return;
+    $$('h1,h2,h3,p,article,button,span[data-i18n$="Badge"],span[data-i18n$="Tag"],.md\\:grid-cols-3>*',main).forEach(function(el){
+      var box=el.closest('article,.md\\:grid-cols-3>*');
+      if(box&&box!==el)return;               /* cards reveal as one piece */
+      if(el.closest('#activeReelCard,.reel-preview-side,#campaignModal'))return;
+      el.classList.add('vm-hide');io.observe(el);
+    });
+    cards=cards.concat($$('article,.md\\:grid-cols-3>*',main));
+  });
+  $$('.md\\:grid-cols-3').forEach(function(g){
+    g.classList.add('vm-stack');
+    [].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)});
+  });
+
+  /* 3. Cards: cursor light, drawn hairline, soft 3D tilt */
+  cards.forEach(function(c){
+    c.classList.add('vm-card');
+    ['vm-glow','vm-line'].forEach(function(k){var s=document.createElement('span');s.className=k;s.setAttribute('aria-hidden','true');c.appendChild(s)});
+    if(!fine)return;
+    var x=0,y=0,tx=0,ty=0,raf=0;
+    function step(){
+      x+=(tx-x)*.1;y+=(ty-y)*.1;
+      var rest=Math.abs(tx-x)+Math.abs(ty-y)<.01;
+      c.style.transform=rest&&!tx&&!ty?'':'perspective(900px) rotateX('+y+'deg) rotateY('+x+'deg)';
+      raf=rest?0:requestAnimationFrame(step);
+    }
+    function go(){if(!raf)raf=requestAnimationFrame(step)}
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');
+      tx=(px-.5)*6;ty=(.5-py)*6;go();
+    });
+    c.addEventListener('pointerleave',function(){tx=ty=0;go()});
+  });
+
+  /* 4. Magnetic pill buttons (desktop) */
+  if(fine)$$('button.rounded-full').forEach(function(b){
+    if(b.closest('#campaignModal,#vxm'))return;
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect();
+      b.style.translate=(e.clientX-r.left-r.width/2)*.18+'px '+(e.clientY-r.top-r.height/2)*.3+'px';
+    });
+    b.addEventListener('pointerleave',function(){
+      var from=b.style.translate;b.style.translate='';
+      if(from)b.animate([{translate:from},{translate:'0 0'}],{duration:600,easing:'cubic-bezier(.34,1.56,.64,1)'});
+    });
+  });
+
+  /* 5. One shared scroll loop: reel stage grows, previews fan out, hero drifts, marquees speed up */
+  var card=document.getElementById('activeReelCard'),prev=document.getElementById('prevReelPreview'),
+      next=document.getElementById('nextReelPreview'),head=document.querySelector('#view-home .hero-headline'),
+      mark=document.querySelector('.vex-watermark'),stage=card&&card.parentElement,
+      tracks=$$('.kinetic-track'),last=scrollY,smooth=scrollY,vel=0,rate=1,running=false;
+  function frame(){
+    smooth+=(scrollY-smooth)*.12;
+    vel+=(Math.abs(scrollY-last)-vel)*.12;last=scrollY;
+    var h=innerHeight,k=Math.min(smooth/h,1);
+    if(head){head.parentElement.style.translate='0 '+k*-48+'px';head.parentElement.style.opacity=1-k*.55}
+    if(mark)mark.style.rotate=smooth*.02+'deg';
+    if(stage){
+      var r=stage.getBoundingClientRect(),p=Math.max(0,Math.min(1,(h-r.top)/(h*.75)));
+      p=1-Math.pow(1-p,3);
+      stage.style.scale=.8+.2*p;
+      var s=(1-p)*70;
+      if(prev)prev.style.translate=s+'px 0';
+      if(next)next.style.translate=-s+'px 0';
+    }
+    var want=1+Math.min(vel*.12,3.5);
+    if(Math.abs(want-rate)>.03){rate=want;tracks.forEach(function(t){t.getAnimations().forEach(function(a){a.playbackRate=rate})})}
+    if(Math.abs(scrollY-smooth)>.3||vel>.05)requestAnimationFrame(frame);else running=false;
+  }
+  function kick(){if(!running){running=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
+})();
+</script>
 </body>
 </html>
