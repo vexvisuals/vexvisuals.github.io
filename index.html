@@ -757,10 +757,6 @@
                     </button>
                 </div>
 
-                <p data-i18n="heroInvite" class="hero-invite kinetic-reveal kinetic-delay-3 font-mono text-[10px] sm:text-xs text-muted tracking-wide mb-6 sm:mb-7">
-                    Click here, and leave the rest to VEX.
-                </p>
-
                 <p data-i18n="hoverHint" class="hover-hint font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted/80 animate-float-slow inline-block">
                     Hover headline to sharpen focus ↗
                 </p>
@@ -811,7 +807,7 @@
         </div>
         <div>
           <span class="lbl">[ A pause ]</span>
-          <p class="line">Two tracks. Nothing loads until you press play.</p>
+          <p class="line">Click here, and leave the rest to VEX.</p>
           <button class="btn" id="vxmb" type="button">Play</button>
           <div class="sw" id="vxsw" role="group" aria-label="Sound source">
             <button class="s on" type="button" data-src="1">01</button><span class="sep">/</span><button class="s" type="button" data-src="2">02</button>
@@ -826,9 +822,9 @@
       var on=false, au=null, src='1', gen=0, fade=null;
       var FILES={1:'assets/a-measured-future.mp3',2:'assets/new-reflex.mp3'};
       var STR={
-        en:{lbl:'[ A pause ]',line:'Two tracks. Nothing loads until you press play.',
+        en:{lbl:'[ A pause ]',line:'Click here, and leave the rest to VEX.',
             play:'Play',stop:'Stop',discPlay:'Play the sound',discStop:'Stop the sound',group:'Sound source'},
-        ar:{lbl:'[ وقفة ]',line:'تراكين. مفيش حاجة بتتحمل غير لما تدوس تشغيل.',
+        ar:{lbl:'[ وقفة ]',line:'اضغط هنا، وسيب الباقي على VEX.',
             play:'شغّل',stop:'وقّف',discPlay:'شغّل الصوت',discStop:'وقّف الصوت',group:'مصدر الصوت'}
       };
       var lblEl=document.querySelector('#vxm .lbl'), lineEl=document.querySelector('#vxm .line');
@@ -1954,7 +1950,6 @@
                 heroTrustLine: "Trusted by doctors and centers such as Al-Khair Hospital in Mansoura and Al-Andalus Private Hospital — and we would be glad to be your next partner.",
                 ctaPrimary: "Start your journey",
                 ctaSecondary: "See our work",
-                heroInvite: "Click here, and leave the rest to VEX.",
                 hoverHint: "Hover headline to sharpen focus ↗",
                 modalBadge: "[ BOOKING / BRIEF ]",
                 aboutCtaBadge: "[ READY TO COLLABORATE ]",
@@ -2060,7 +2055,6 @@
                 heroTrustLine: "يثق بنا أطباء ومراكز مثل مستشفى الخير بالمنصورة ومستشفى الأندلس الأهلي — ويسعدنا أن نكون شريكك القادم.",
                 ctaPrimary: "ابدأ رحلتك",
                 ctaSecondary: "شاهد أعمالنا",
-                heroInvite: "اضغط هنا، وسيب الباقي على VEX.",
                 hoverHint: "مرر الماوس على العنوان تشوفه أوضح ↗",
                 modalBadge: "[ حجز / بريف ]",
                 aboutCtaBadge: "[ جاهزين نبدأ ]",
