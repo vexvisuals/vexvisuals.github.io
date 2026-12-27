@@ -800,17 +800,17 @@
     <div id="vxm">
       <div class="row">
         <div class="stage" style="margin-left:14px">
-          <button class="disc" id="vxmp" type="button" aria-label="Play the tone" aria-pressed="false">
+          <button class="disc" id="vxmp" type="button" aria-label="Play the sound" aria-pressed="false">
             <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83"/><circle class="dg" cx="84" cy="84" r="30"/><circle class="dg" cx="84" cy="84" r="37"/><circle class="dg" cx="84" cy="84" r="44"/><circle class="dg" cx="84" cy="84" r="51"/><circle class="dg" cx="84" cy="84" r="58"/><circle class="dg" cx="84" cy="84" r="65"/><circle class="dg" cx="84" cy="84" r="72"/><circle class="dg" cx="84" cy="84" r="79"/><circle class="dc" cx="84" cy="84" r="17"/></svg>
           </button>
           <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="3" r="3.4"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
         </div>
         <div>
           <span class="lbl">[ A pause ]</span>
-          <p class="line">A tone the browser makes, or one of two tracks. Nothing loads until you press play.</p>
+          <p class="line">Two tracks. Nothing loads until you press play.</p>
           <button class="btn" id="vxmb" type="button">Play</button>
           <div class="sw" id="vxsw" role="group" aria-label="Sound source">
-            <button class="s on" type="button" data-src="tone">Tone</button><span class="sep">/</span><button class="s" type="button" data-src="1">01</button><span class="sep">/</span><button class="s" type="button" data-src="2">02</button>
+            <button class="s on" type="button" data-src="1">01</button><span class="sep">/</span><button class="s" type="button" data-src="2">02</button>
           </div>
         </div>
       </div>
@@ -819,88 +819,89 @@
       var p=document.getElementById('vxmp'), a=document.getElementById('vxma'), b=document.getElementById('vxmb');
       var sw=document.getElementById('vxsw');
       if(!p||!a||!b||!sw) return;
-      var AC=null, on=false, nd=null, au=null, src='tone';
+      var on=false, au=null, src='1', gen=0, fade=null;
       var FILES={1:'assets/vex-radiance.mp3',2:'assets/vex-never-give-up.mp3'};
       var STR={
-        en:{lbl:'[ A pause ]',line:'A tone the browser makes, or one of two tracks. Nothing loads until you press play.',
-            play:'Play',stop:'Stop',tone:'Tone',discPlay:'Play the tone',discStop:'Stop the sound',group:'Sound source'},
-        ar:{lbl:'[ وقفة ]',line:'نغمة بيعملها المتصفح، أو واحد من تراكين. مفيش حاجة بتتحمل غير لما تدوس تشغيل.',
-            play:'شغّل',stop:'وقّف',tone:'نغمة',discPlay:'شغّل النغمة',discStop:'وقّف الصوت',group:'مصدر الصوت'}
+        en:{lbl:'[ A pause ]',line:'Two tracks. Nothing loads until you press play.',
+            play:'Play',stop:'Stop',discPlay:'Play the sound',discStop:'Stop the sound',group:'Sound source'},
+        ar:{lbl:'[ وقفة ]',line:'تراكين. مفيش حاجة بتتحمل غير لما تدوس تشغيل.',
+            play:'شغّل',stop:'وقّف',discPlay:'شغّل الصوت',discStop:'وقّف الصوت',group:'مصدر الصوت'}
       };
-      var lblEl=document.querySelector('#vxm .lbl'), lineEl=document.querySelector('#vxm .line'),
-          toneEl=sw.querySelector('[data-src="tone"]');
+      var lblEl=document.querySelector('#vxm .lbl'), lineEl=document.querySelector('#vxm .line');
       function L(k){var d=STR[document.documentElement.lang==='ar'?'ar':'en'];return d[k]||STR.en[k];}
       function syncLang(){
         if(lblEl) lblEl.textContent=L('lbl');
         if(lineEl) lineEl.textContent=L('line');
-        if(toneEl) toneEl.textContent=L('tone');
         if(b) b.textContent=on?L('stop'):L('play');
         if(p) p.setAttribute('aria-label',on?L('discStop'):L('discPlay'));
         if(sw) sw.setAttribute('aria-label',L('group'));
         var st=document.getElementById('vxstop'); if(st) st.setAttribute('aria-label',L('discStop'));
       }
-      function tone(){
-        var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
-        AC=AC||new C(); if(AC.state==='suspended') AC.resume();
-        var g=AC.createGain(), f=AC.createBiquadFilter(), os=[], i;
-        g.gain.value=0; f.type='lowpass'; f.frequency.value=820; f.connect(g); g.connect(AC.destination);
-        var fr=[110,164.81,220,329.63];
-        for(i=0;i<fr.length;i++){
-          var o=AC.createOscillator(), og=AC.createGain();
-          o.type='sine'; o.frequency.value=fr[i]; og.gain.value=i?0.08:0.2;
-          o.connect(og); og.connect(f); o.start(); os.push(o);
-        }
-        var l=AC.createOscillator(), lg=AC.createGain();
-        l.frequency.value=0.16; lg.gain.value=0.3; l.connect(lg); lg.connect(g.gain); l.start();
-        g.gain.setTargetAtTime(0.42,AC.currentTime,0.9);
-        nd={g:g,os:os,l:l};
-      }
-      function hush(){
-        if(!nd||!AC) return; var n=nd; nd=null;
-        n.g.gain.setTargetAtTime(0,AC.currentTime,0.22);
-        setTimeout(function(){ for(var i=0;i<n.os.length;i++){try{n.os[i].stop()}catch(e){}} try{n.l.stop()}catch(e){} },800);
-      }
-      function track(){
+      function clearFade(){ if(fade){ clearTimeout(fade); fade=null; } }
+      function audio(){
         if(!au){ au=document.createElement('audio'); au.loop=true; au.preload='none'; document.body.appendChild(au); }
-        if(au.getAttribute('src')!==FILES[src]) au.setAttribute('src',FILES[src]);
-        au.volume=0;
-        var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){});
+        return au;
+      }
+      function fadeUp(my){
         var t0=Date.now();
-        (function up(){ var v=Math.min(0.9,(Date.now()-t0)/600*0.9); try{au.volume=v}catch(e){} if(v<0.9) setTimeout(up,60); })();
+        (function up(){
+          if(my!==gen||!on) return;
+          var v=Math.min(0.9,(Date.now()-t0)/600*0.9);
+          try{ au.volume=v; }catch(e){}
+          if(v<0.9) fade=setTimeout(up,60); else fade=null;
+        })();
       }
-      function stopTrack(){
-        if(!au) return;
+      function fadeDown(my){
         var t0=Date.now(), v0=au.volume||0.9;
-        (function dn(){ var v=Math.max(0,v0*(1-(Date.now()-t0)/350)); try{au.volume=v}catch(e){} if(v>0) setTimeout(dn,50); else { try{au.pause()}catch(e){} } })();
+        (function dn(){
+          if(my!==gen) return;
+          var v=Math.max(0,v0*(1-(Date.now()-t0)/350));
+          try{ au.volume=v; }catch(e){}
+          if(v>0) fade=setTimeout(dn,50);
+          else { fade=null; try{ au.pause(); }catch(e){} }
+        })();
       }
-      function start(){ if(src==='tone') tone(); else track(); }
-      function stop(){ if(src==='tone') hush(); else stopTrack(); }
-      var hb=null;
+      function playSource(){
+        var my=++gen; clearFade();
+        var el=audio();
+        try{ el.pause(); }catch(e){}
+        el.volume=0;
+        if(el.getAttribute('src')!==FILES[src]) el.setAttribute('src',FILES[src]);
+        else { try{ el.currentTime=0; }catch(e){} }
+        var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){});
+        fadeUp(my);
+      }
+      function stopSource(){
+        if(!au) return;
+        var my=++gen; clearFade();
+        fadeDown(my);
+      }
       function stopBtn(){
-        if(hb) return hb;
+        if(stopBtn.el) return stopBtn.el;
         var moon=document.querySelector('[aria-label="Toggle Dark Mode"]');
-        if(!moon||!moon.parentNode) return null;
-        hb=document.createElement('button');
+        if(!moon||!moon.parentNode){ stopBtn.el=null; return null; }
+        var hb=document.createElement('button');
         hb.id='vxstop'; hb.type='button'; hb.setAttribute('aria-label','Stop the sound');
         hb.style.cssText='display:none;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);opacity:.7;flex:0 0 auto';
         hb.innerHTML='<span aria-hidden="true" style="display:block;width:9px;height:9px;background:currentColor"></span>';
         moon.parentNode.insertBefore(hb,moon);
-        hb.addEventListener('click',function(){ if(on){ on=false; stop(); paint(); } });
+        hb.addEventListener('click',function(){ if(on){ on=false; stopSource(); paint(); } });
+        stopBtn.el=hb;
         return hb;
       }
       function paint(){ a.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?L('stop'):L('play'); p.setAttribute('aria-label',on?L('discStop'):L('discPlay'));
         var st=stopBtn(); if(st) st.style.display=on?'inline-flex':'none'; }
-      function flip(){ on=!on; if(on) start(); else stop(); paint(); }
+      function flip(){ on=!on; if(on) playSource(); else stopSource(); paint(); }
       p.addEventListener('click',flip);
       b.addEventListener('click',flip);
       sw.addEventListener('click',function(e){
         var el=e.target&&e.target.closest?e.target.closest('.s'):null; if(!el) return;
-        var v=el.getAttribute('data-src'); if(v===src&&on) return;
-        if(on){ stop(); }
+        var v=el.getAttribute('data-src'); if(!v||!FILES[v]) return;
+        if(v===src&&on) return;
         src=v;
         var kids=sw.querySelectorAll('.s');
         for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on',kids[i]===el);
-        on=true; start(); paint();
+        on=true; playSource(); paint();
       });
       new MutationObserver(syncLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
       syncLang();
