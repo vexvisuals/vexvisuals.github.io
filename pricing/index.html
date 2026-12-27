@@ -1654,6 +1654,368 @@
             html[dir="rtl"] .flow-arrow svg { transform: scaleX(-1); }
         }
 
+        /* ===============================================================
+         * VEX PACKAGE SYSTEM — engineering grid, tier cards, glass forms
+         * Steps 01 video / 02 advertising / 03 websites.
+         * One card component, one set of tokens, two modes.
+         * =============================================================== */
+        .vx-sec {
+            --vx-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --vx-ink: #111111;
+            --vx-body: #2B2B2B;
+            --vx-muted: #6E6E6E;
+            --vx-faint: #8B8B8B;
+            --vx-card-bg: #FFFFFF;
+            --vx-card-line: rgba(17, 17, 17, 0.09);
+            --vx-card-shadow: 0 24px 46px -34px rgba(17, 17, 17, 0.40), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+            --vx-rule: rgba(17, 17, 17, 0.10);
+            --vx-grid-line: rgba(17, 17, 17, 0.055);
+            --vx-tick: rgba(17, 17, 17, 0.22);
+            --vx-pill-bg: rgba(17, 17, 17, 0.035);
+            --vx-pill-line: rgba(17, 17, 17, 0.10);
+            --vx-cta-bg: #FFFFFF;
+            --vx-cta-line: rgba(17, 17, 17, 0.14);
+            --vx-cta-ink: #111111;
+            --vx-trust-bg: rgba(17, 17, 17, 0.022);
+            --vx-feat-bg: linear-gradient(180deg, #1C1C1C 0%, #101010 55%, #080808 100%);
+            --vx-feat-line: rgba(17, 17, 17, 0.85);
+            --vx-feat-ink: #F7F7F5;
+            --vx-feat-body: rgba(247, 247, 245, 0.86);
+            --vx-feat-muted: rgba(247, 247, 245, 0.64);
+            --vx-feat-faint: rgba(247, 247, 245, 0.45);
+            --vx-feat-rule: rgba(255, 255, 255, 0.16);
+            --vx-feat-shadow: 0 42px 74px -36px rgba(17, 17, 17, 0.58);
+            --vx-feat-cta-bg: #F7F7F5;
+            --vx-feat-cta-ink: #111111;
+            position: relative;
+            isolation: isolate;
+            margin: 0 0 3.5rem;
+            padding: 1.6rem 0 0.4rem;
+            border-top: 1px solid var(--grid-color);
+            scroll-margin-top: 5.5rem;
+        }
+        html.dark .vx-sec {
+            --vx-ink: #F4F4F2;
+            --vx-body: rgba(244, 244, 242, 0.82);
+            --vx-muted: rgba(244, 244, 242, 0.60);
+            --vx-faint: rgba(244, 244, 242, 0.44);
+            --vx-card-bg: linear-gradient(180deg, rgba(36, 36, 36, 0.97) 0%, rgba(20, 20, 20, 0.985) 100%);
+            --vx-card-line: rgba(255, 255, 255, 0.13);
+            --vx-card-shadow: 0 30px 58px -42px #000000, 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+            --vx-rule: rgba(255, 255, 255, 0.10);
+            --vx-grid-line: rgba(255, 255, 255, 0.065);
+            --vx-tick: rgba(255, 255, 255, 0.26);
+            --vx-pill-bg: rgba(255, 255, 255, 0.055);
+            --vx-pill-line: rgba(255, 255, 255, 0.16);
+            --vx-cta-bg: rgba(255, 255, 255, 0.06);
+            --vx-cta-line: rgba(255, 255, 255, 0.18);
+            --vx-cta-ink: #F4F4F2;
+            --vx-trust-bg: rgba(255, 255, 255, 0.028);
+            --vx-feat-bg: linear-gradient(180deg, #4E4E4E 0%, #2A2A2A 44%, #161616 100%);
+            --vx-feat-line: rgba(255, 255, 255, 0.36);
+            --vx-feat-shadow: 0 44px 82px -42px #000000, 0 1px 0 rgba(255, 255, 255, 0.10) inset;
+        }
+
+        /* ---- decoration: fine grid, crosshairs, corner ticks, glass forms ---- */
+        .vx-deco { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .vx-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(to right, var(--vx-grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--vx-grid-line) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 82%, transparent 100%);
+        }
+        @media (min-width: 900px) { .vx-grid { background-size: 56px 56px, 56px 56px; } }
+        .vx-cross {
+            position: absolute; inset: 0; opacity: 0.9;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 55v10M55 60h10' stroke='%23111111' stroke-opacity='0.20' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 120px 120px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 70%, transparent 100%);
+        }
+        @media (min-width: 900px) {
+            .vx-cross { background-size: 168px 168px; }
+        }
+        html.dark .vx-cross {
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 55v10M55 60h10' stroke='%23ffffff' stroke-opacity='0.26' stroke-width='1'/%3E%3C/svg%3E");
+        }
+        .vx-tick { position: absolute; width: 12px; height: 12px; border: 1px solid var(--vx-tick); }
+        .vx-tick--tr { top: 0; inset-inline-end: 0; border-inline-start: 0; border-bottom: 0; }
+        .vx-tick--bl { bottom: 0; inset-inline-start: 0; border-inline-end: 0; border-top: 0; }
+        .vx-form { position: absolute; pointer-events: none; }
+        .vx-form svg { display: block; width: 100%; height: auto; }
+        .vx-form--film-a { top: -14px; inset-inline-end: -14%; width: 78%; opacity: 0.9; }
+        .vx-form--film-b { bottom: 8%; inset-inline-start: -22%; width: 64%; opacity: 0.62; transform: rotate(6deg); }
+        .vx-form--ribbon { top: -18px; inset-inline-start: -12%; width: 124%; opacity: 0.95; }
+        .vx-form--ring { top: 4%; inset-inline-end: -30%; width: 92%; opacity: 0.9; }
+        @media (max-width: 899px) {
+            .vx-form--film-a { width: 108%; inset-inline-end: -34%; top: -6px; opacity: 0.62; }
+            .vx-form--film-b { display: none; }
+            .vx-form--ribbon { width: 170%; inset-inline-start: -34%; opacity: 0.6; }
+            .vx-form--ring { width: 130%; inset-inline-end: -46%; opacity: 0.6; }
+        }
+        /* glass gradient stops: dimmed and desaturated in dark */
+        .vx-g0 { stop-color: rgba(255, 255, 255, 0); }
+        .vx-g1 { stop-color: rgba(255, 255, 255, 0.94); }
+        .vx-g2 { stop-color: rgba(255, 255, 255, 0.58); }
+        .vx-g3 { stop-color: rgba(255, 255, 255, 0.14); }
+        html.dark .vx-g1 { stop-color: rgba(255, 255, 255, 0.13); }
+        html.dark .vx-g2 { stop-color: rgba(255, 255, 255, 0.06); }
+        html.dark .vx-g3 { stop-color: rgba(255, 255, 255, 0.015); }
+        .vx-glass-shadow { stroke: rgba(17, 17, 17, 0.055); }
+        html.dark .vx-glass-shadow { stroke: rgba(0, 0, 0, 0.40); }
+        .vx-film-body { stroke: rgba(255, 255, 255, 0.72); }
+        .vx-film-perf { stroke: rgba(17, 17, 17, 0.12); }
+        .vx-film-edge { stroke: rgba(255, 255, 255, 0.95); }
+        html.dark .vx-film-body { stroke: rgba(255, 255, 255, 0.055); }
+        html.dark .vx-film-perf { stroke: rgba(255, 255, 255, 0.07); }
+        html.dark .vx-film-edge { stroke: rgba(255, 255, 255, 0.13); }
+        .vx-bubble { fill: rgba(255, 255, 255, 0.85); }
+        html.dark .vx-bubble { fill: rgba(255, 255, 255, 0.07); }
+
+        /* ---- section head ---- */
+        .vx-inner { position: relative; z-index: 2; }
+        .vx-eyebrow {
+            display: flex; align-items: center; gap: 0.7rem;
+            font-family: var(--vx-mono); font-size: 9px; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--vx-muted);
+        }
+        .vx-eyebrow .vx-rule-line { flex: 1 1 auto; height: 1px; background: var(--vx-rule); }
+        .vx-eyebrow .vx-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        html[dir="rtl"] .vx-eyebrow { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10.5px; text-transform: none; }
+        .vx-lead {
+            margin-top: 0.7rem; max-width: 30rem;
+            font-size: 1.02rem; line-height: 1.35; font-weight: 600;
+            letter-spacing: -0.02em; color: var(--vx-ink);
+        }
+        html[dir="rtl"] .vx-lead { letter-spacing: 0; line-height: 1.55; font-size: 1.02rem; }
+        .vx-sub { margin-top: 0.5rem; max-width: 34rem; font-size: 0.8rem; line-height: 1.65; color: var(--vx-muted); }
+        html[dir="rtl"] .vx-sub { font-size: 0.86rem; line-height: 1.9; }
+
+        /* ---- strip + arrows ---- */
+        .vx-stripbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; }
+        .vx-hint { font-family: var(--vx-mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vx-faint); }
+        html[dir="rtl"] .vx-hint { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10.5px; text-transform: none; }
+        .vx-arrows { display: flex; align-items: center; gap: 0.4rem; }
+        .vx-arrow {
+            width: 2.1rem; height: 2.1rem; border-radius: 999px;
+            border: 1px solid var(--vx-card-line); background: var(--vx-card-bg);
+            color: var(--vx-ink); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        .vx-arrow:hover { background: var(--vx-ink); color: var(--page-bg, #F4F4F2); }
+        html.dark .vx-arrow:hover { color: #0A0A0A; }
+        .vx-arrow svg { width: 0.72rem; height: 0.72rem; }
+        html[dir="rtl"] .vx-arrow svg { transform: scaleX(-1); }
+        @media (min-width: 900px) { .vx-stripbar { display: none; } }
+
+        .vx-strip {
+            display: flex; gap: 0.85rem;
+            overflow-x: auto; overflow-y: visible;
+            scroll-snap-type: x mandatory; scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding: 1.1rem 1px 1.4rem;
+            align-items: flex-start;
+            scrollbar-width: thin;
+        }
+        .vx-strip::-webkit-scrollbar { height: 3px; }
+        .vx-strip::-webkit-scrollbar-track { background: var(--vx-rule); border-radius: 999px; }
+        .vx-strip::-webkit-scrollbar-thumb { background: var(--vx-ink); border-radius: 999px; }
+        @media (min-width: 900px) {
+            .vx-strip {
+                display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.15rem; overflow: visible; padding: 1.4rem 0 1.6rem;
+                align-items: stretch;
+            }
+        }
+
+        /* ---- the card ---- */
+        .vx-card {
+            position: relative;
+            flex: 0 0 84%;
+            max-width: 420px;
+            scroll-snap-align: center;
+            display: flex; flex-direction: column;
+            padding: 1.15rem 1.1rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--vx-card-line);
+            background: var(--vx-card-bg);
+            box-shadow: var(--vx-card-shadow);
+            color: var(--vx-ink);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        @media (min-width: 420px) { .vx-card { flex-basis: 76%; } }
+        @media (min-width: 900px) {
+            .vx-card { flex: 1 1 auto; max-width: none; padding: 1.4rem 1.35rem 1.15rem; border-radius: 22px; }
+            .vx-card:hover { transform: translateY(-4px); }
+        }
+        .vx-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
+        .vx-pill {
+            display: inline-flex; align-items: center; gap: 0.34rem;
+            max-width: 74%;
+            padding: 0.3rem 0.62rem; border-radius: 999px;
+            border: 1px solid var(--vx-pill-line); background: var(--vx-pill-bg);
+            font-family: var(--vx-mono); font-size: 8.6px; letter-spacing: 0.13em;
+            text-transform: uppercase; color: var(--vx-ink); white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis;
+        }
+        .vx-pill b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+        .vx-pill i { font-style: normal; opacity: 0.45; }
+        .vx-pill .vx-pill-k { opacity: 0.62; }
+        html[dir="rtl"] .vx-pill { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10px; text-transform: none; }
+        .vx-count {
+            font-family: var(--vx-mono); font-size: 8.6px; letter-spacing: 0.12em;
+            color: var(--vx-faint); white-space: nowrap; font-variant-numeric: tabular-nums;
+        }
+        .vx-rec {
+            display: inline-flex; align-items: center; gap: 0.28rem;
+            font-family: var(--vx-mono); font-size: 8.4px; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--vx-ink); white-space: nowrap;
+        }
+        html[dir="rtl"] .vx-rec { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10px; text-transform: none; }
+        .vx-rec svg { width: 0.6rem; height: 0.6rem; }
+        .vx-name { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+        html[dir="rtl"] .vx-name { letter-spacing: 0; line-height: 1.25; }
+        @media (min-width: 900px) { .vx-name { font-size: 1.7rem; } }
+        .vx-tag {
+            display: block; margin-top: 0.5rem;
+            font-family: var(--vx-mono); font-size: 8.6px; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--vx-muted);
+        }
+        html[dir="rtl"] .vx-tag { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10px; text-transform: none; }
+        .vx-desc { margin-top: 0.75rem; font-size: 12px; line-height: 1.6; color: var(--vx-muted); }
+        html[dir="rtl"] .vx-desc { font-size: 12.5px; line-height: 1.85; }
+        .vx-list { margin-top: 0.95rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .vx-li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 12px; line-height: 1.45; color: var(--vx-body); }
+        html[dir="rtl"] .vx-li { font-size: 12.5px; line-height: 1.75; }
+        .vx-check { width: 11px; height: 11px; flex: 0 0 auto; margin-top: 0.22rem; color: var(--vx-ink); opacity: 0.75; }
+        .vx-li-k { display: block; font-family: var(--vx-mono); font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vx-faint); margin-bottom: 0.12rem; }
+        html[dir="rtl"] .vx-li-k { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10px; text-transform: none; }
+        .vx-price { margin-top: auto; padding-top: 1.05rem; }
+        .vx-price::before { content: ""; display: block; height: 1px; background: var(--vx-rule); margin-bottom: 0.8rem; }
+        .vx-price--lead { margin-top: 0.35rem; }
+        .vx-price--lead::before { display: none; }
+        .vx-amount-row { display: flex; align-items: flex-end; gap: 0.4rem; flex-wrap: wrap; }
+        .vx-amount {
+            font-size: 2.15rem; font-weight: 700; letter-spacing: -0.045em; line-height: 0.95;
+            font-variant-numeric: tabular-nums; color: var(--vx-ink);
+        }
+        @media (min-width: 900px) { .vx-amount { font-size: 2.45rem; } }
+        .vx-amount--range { font-size: 1.55rem; letter-spacing: -0.035em; }
+        @media (min-width: 900px) { .vx-amount--range { font-size: 1.8rem; } }
+        .vx-amount-was {
+            font-size: 0.8rem; font-weight: 600; color: var(--vx-faint);
+            text-decoration: line-through; text-decoration-color: var(--vx-faint);
+            font-variant-numeric: tabular-nums;
+        }
+        .vx-unit { font-family: var(--vx-mono); font-size: 9px; letter-spacing: 0.16em; color: var(--vx-muted); padding-bottom: 0.22rem; }
+        .vx-caption {
+            display: block; margin-top: 0.4rem;
+            font-family: var(--vx-mono); font-size: 8.4px; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--vx-faint);
+        }
+        html[dir="rtl"] .vx-caption { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10px; text-transform: none; }
+        .vx-disc {
+            display: inline-flex; align-items: center; padding: 0.14rem 0.36rem; margin-inline-start: 0.1rem;
+            border-radius: 4px; background: var(--vx-pill-bg); border: 1px solid var(--vx-pill-line);
+            font-family: var(--vx-mono); font-size: 7.6px; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--vx-ink); vertical-align: middle;
+        }
+        html[dir="rtl"] .vx-disc { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 9px; text-transform: none; }
+        .vx-cta {
+            margin-top: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+            width: 100%; padding: 0.72rem 0.9rem; border-radius: 999px;
+            border: 1px solid var(--vx-cta-line); background: var(--vx-cta-bg); color: var(--vx-cta-ink);
+            font-size: 12px; font-weight: 600; letter-spacing: -0.01em; text-align: center; cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+        }
+        html[dir="rtl"] .vx-cta { font-size: 12.5px; }
+        .vx-cta:hover { border-color: var(--vx-ink); }
+        .vx-cta:active { transform: scale(0.99); }
+        .vx-cta-a { width: 0.72rem; height: 0.72rem; flex: 0 0 auto; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .vx-cta:hover .vx-cta-a { transform: translateX(2px); }
+        html[dir="rtl"] .vx-cta-a { transform: scaleX(-1); }
+        html[dir="rtl"] .vx-cta:hover .vx-cta-a { transform: scaleX(-1) translateX(2px); }
+
+        /* ---- rows (advertising facts) ---- */
+        .vx-rows { margin-top: 1rem; }
+        .vx-row { display: flex; flex-direction: column; gap: 0.14rem; padding: 0.55rem 0; border-top: 1px solid var(--vx-rule); }
+        .vx-row:first-child { border-top: 0; }
+        .vx-row-k { font-family: var(--vx-mono); font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vx-faint); }
+        html[dir="rtl"] .vx-row-k { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10px; text-transform: none; }
+        .vx-row-v { font-size: 12px; line-height: 1.45; color: var(--vx-body); }
+        html[dir="rtl"] .vx-row-v { font-size: 12.5px; line-height: 1.75; }
+
+        /* ---- emphasised middle card ---- */
+        .vx-card--feat {
+            --vx-card-bg: var(--vx-feat-bg);
+            --vx-card-line: var(--vx-feat-line);
+            --vx-card-shadow: var(--vx-feat-shadow);
+            --vx-ink: var(--vx-feat-ink);
+            --vx-body: var(--vx-feat-body);
+            --vx-muted: var(--vx-feat-muted);
+            --vx-faint: var(--vx-feat-faint);
+            --vx-rule: var(--vx-feat-rule);
+            --vx-pill-bg: rgba(255, 255, 255, 0.08);
+            --vx-pill-line: rgba(255, 255, 255, 0.22);
+            --vx-cta-bg: var(--vx-feat-cta-bg);
+            --vx-cta-ink: var(--vx-feat-cta-ink);
+            --vx-cta-line: transparent;
+        }
+        @media (min-width: 900px) { .vx-card--feat { transform: translateY(-10px); } .vx-card--feat:hover { transform: translateY(-14px); } }
+
+        /* ---- trust strip ---- */
+        .vx-trust {
+            margin-top: 0.35rem; display: flex; flex-wrap: wrap; align-items: center;
+            gap: 0.35rem 1.1rem; padding: 0.7rem 0.9rem;
+            border: 1px solid var(--vx-rule); border-radius: 12px; background: var(--vx-trust-bg);
+        }
+        .vx-trust-item { display: inline-flex; align-items: flex-start; gap: 0.4rem; font-size: 11px; line-height: 1.5; color: var(--vx-muted); }
+        html[dir="rtl"] .vx-trust-item { font-size: 11.5px; line-height: 1.7; }
+        .vx-dot { width: 3px; height: 3px; border-radius: 999px; background: currentColor; opacity: 0.55; flex: 0 0 auto; margin-top: 0.5rem; }
+        @media (min-width: 900px) { .vx-trust { gap: 0.3rem 1.4rem; padding: 0.75rem 1.1rem; } }
+
+        /* ---- notes, month block, invoice lines ---- */
+        .vx-notes { margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; max-width: 46rem; }
+        .vx-note { font-size: 11.5px; line-height: 1.65; color: var(--vx-muted); }
+        html[dir="rtl"] .vx-note { font-size: 12px; line-height: 1.9; }
+        .vx-note--strong { color: var(--vx-body); }
+        .vx-block { margin-top: 2.2rem; padding-top: 1.1rem; border-top: 1px solid var(--vx-rule); }
+        .vx-grid3 { margin-top: 1rem; display: grid; gap: 1.1rem; }
+        @media (min-width: 720px) { .vx-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; } }
+        .vx-cell { padding-top: 0.7rem; border-top: 1px solid var(--vx-rule); }
+        .vx-cell-n { font-family: var(--vx-mono); font-size: 8.6px; letter-spacing: 0.16em; color: var(--vx-faint); }
+        .vx-cell-t { margin-top: 0.35rem; font-size: 0.92rem; font-weight: 600; letter-spacing: -0.01em; color: var(--vx-ink); }
+        html[dir="rtl"] .vx-cell-t { letter-spacing: 0; line-height: 1.5; font-size: 0.98rem; }
+        .vx-cell-b { margin-top: 0.3rem; font-size: 11.5px; line-height: 1.6; color: var(--vx-muted); }
+        html[dir="rtl"] .vx-cell-b { font-size: 12px; line-height: 1.85; }
+        .vx-who { display: block; margin-top: 0.2rem; font-family: var(--vx-mono); font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vx-faint); }
+        html[dir="rtl"] .vx-who { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10px; text-transform: none; }
+        .vx-ask {
+            margin-top: 1.6rem; display: flex; flex-direction: column; gap: 0.8rem;
+            padding: 0.9rem 1rem; border: 1px solid var(--vx-rule); border-radius: 14px; background: var(--vx-trust-bg);
+        }
+        @media (min-width: 720px) { .vx-ask { flex-direction: row; align-items: center; justify-content: space-between; gap: 1.2rem; } }
+        .vx-ask p { font-size: 11.5px; line-height: 1.6; color: var(--vx-body); max-width: 34rem; }
+        html[dir="rtl"] .vx-ask p { font-size: 12px; line-height: 1.85; }
+        .vx-ask-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; flex: 0 0 auto;
+            padding: 0.6rem 1rem; border-radius: 999px; background: var(--vx-ink); color: var(--page-bg, #F4F4F2);
+            font-size: 11.5px; font-weight: 600; white-space: nowrap;
+        }
+        html.dark .vx-ask-btn { color: #0A0A0A; }
+        .vx-scope { margin-top: 1rem; font-family: var(--vx-mono); font-size: 8.6px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vx-faint); }
+        html[dir="rtl"] .vx-scope { font-family: 'Cairo', 'Inter', sans-serif; letter-spacing: 0; font-size: 10.5px; text-transform: none; }
+
+        .vx-claim {
+            margin-top: 1.1rem; max-width: 46rem; padding: 0.8rem 0.95rem;
+            border: 1px solid var(--vx-rule); border-radius: 12px;
+            font-size: 11.5px; line-height: 1.65; color: var(--vx-body);
+        }
+        html[dir="rtl"] .vx-claim { font-size: 12px; line-height: 1.9; }
+
 </style>
 <style id="tw-compiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Cairo,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Space Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-4{left:1rem}.right-4{right:1rem}.right-5{right:1.25rem}.right-\[-6vw\]{right:-6vw}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.top-4{top:1rem}.top-5{top:1.25rem}.top-\[14vh\]{top:14vh}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.mt-0{margin-top:0}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-\[9px\]{margin-top:9px}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-\[9\/16\]{aspect-ratio:9/16}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-\[2px\]{height:2px}.h-\[520px\]{height:520px}.h-auto{height:auto}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.min-h-\[260px\]{min-height:260px}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-1\.5{width:.375rem}.w-1\/4{width:25%}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[18px\]{width:18px}.w-\[190px\]{width:190px}.w-\[270px\]{width:270px}.w-\[320px\]{width:320px}.w-\[420px\]{width:420px}.w-full{width:100%}.min-w-\[290px\]{min-width:290px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-\[1500px\]{max-width:1500px}.max-w-\[1600px\]{max-width:1600px}.max-w-\[440px\]{max-width:440px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.translate-x-0{--tw-translate-x:0px}.translate-x-0,.translate-x-0\.5{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-0\.5{--tw-translate-x:0.125rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[24px\]{border-radius:24px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-gridline{border-color:var(--grid-color)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/45{background-color:rgba(0,0,0,.45)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-current{background-color:currentColor}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-ink{background-color:var(--ink)}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23/var(--tw-bg-opacity,1))}.bg-paper{background-color:var(--bg-paper)}.bg-paperDark{background-color:var(--bg-surface)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-black{--tw-gradient-from:#000 var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/60{--tw-gradient-from:rgba(0,0,0,.6) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/90{--tw-gradient-from:rgba(0,0,0,.9) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-neutral-800{--tw-gradient-from:#262626 var(--tw-gradient-from-position);--tw-gradient-to:rgba(38,38,38,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-black{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#000 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-black\/45{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.45) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-neutral-900{--tw-gradient-to:hsla(0,0%,9%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#171717 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),transparent var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-black{--tw-gradient-to:#000 var(--tw-gradient-to-position)}.to-black\/25{--tw-gradient-to:rgba(0,0,0,.25) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-16{padding-bottom:4rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pt-12{padding-top:3rem}.pt-14{padding-top:3.5rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-9{padding-top:2.25rem}.text-center{text-align:center}.text-start{text-align:start}.font-mono{font-family:Space Mono,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.02\]{line-height:1.02}.leading-\[1\.04\]{line-height:1.04}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.06\]{line-height:1.06}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.045em\]{letter-spacing:-.045em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-\[0\.22em\]{letter-spacing:.22em}.tracking-\[0\.28em\]{letter-spacing:.28em}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.34em\]{letter-spacing:.34em}.tracking-\[0\.35em\]{letter-spacing:.35em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-ink{color:var(--ink)}.text-muted{color:var(--muted)}.text-paper{color:var(--bg-paper)}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/40{color:hsla(0,0%,100%,.4)}.text-white\/45{color:hsla(0,0%,100%,.45)}.text-white\/50{color:hsla(0,0%,100%,.5)}.text-white\/55{color:hsla(0,0%,100%,.55)}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-60{opacity:.6}.opacity-\[0\.03\]{opacity:.03}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.\!ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)!important;--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)!important;box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)!important}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.duration-700{transition-duration:.7s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-ink ::-moz-selection{background-color:var(--ink)}.selection\:bg-ink ::selection{background-color:var(--ink)}.selection\:text-paper ::-moz-selection{color:var(--bg-paper)}.selection\:text-paper ::selection{color:var(--bg-paper)}.selection\:bg-ink::-moz-selection{background-color:var(--ink)}.selection\:bg-ink::selection{background-color:var(--ink)}.selection\:text-paper::-moz-selection{color:var(--bg-paper)}.selection\:text-paper::selection{color:var(--bg-paper)}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:bottom-0:after{content:var(--tw-content);bottom:0}.after\:left-0:after{content:var(--tw-content);left:0}.after\:h-\[1px\]:after{content:var(--tw-content);height:1px}.after\:w-0:after{content:var(--tw-content);width:0}.after\:bg-ink:after{content:var(--tw-content);background-color:var(--ink)}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:duration-300:after{content:var(--tw-content);transition-duration:.3s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-black\/70:hover{background-color:rgba(0,0,0,.7)}.hover\:bg-ink:hover{background-color:var(--ink)}.hover\:bg-paperDark:hover{background-color:var(--bg-surface)}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-ink:hover{color:var(--ink)}.hover\:text-paper:hover{color:var(--bg-paper)}.hover\:opacity-85:hover{opacity:.85}.hover\:after\:w-full:hover:after{content:var(--tw-content);width:100%}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9}.active\:scale-90:active,.active\:scale-95:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.98\]:active,.group:hover .group-hover\:translate-x-1{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.dark\:opacity-\[0\.04\]:is(.dark *){opacity:.04}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-7{grid-column:span 7/span 7}.sm\:-mx-8{margin-left:-2rem;margin-right:-2rem}.sm\:mb-10{margin-bottom:2.5rem}.sm\:mb-12{margin-bottom:3rem}.sm\:mb-16{margin-bottom:4rem}.sm\:mb-20{margin-bottom:5rem}.sm\:mb-24{margin-bottom:6rem}.sm\:mb-6{margin-bottom:1.5rem}.sm\:mb-7{margin-bottom:1.75rem}.sm\:mb-8{margin-bottom:2rem}.sm\:mt-16{margin-top:4rem}.sm\:mt-7{margin-top:1.75rem}.sm\:inline-flex{display:inline-flex}.sm\:h-12{height:3rem}.sm\:h-20{height:5rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[640px\]{height:640px}.sm\:w-12{width:3rem}.sm\:w-20{width:5rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[310px\]{width:310px}.sm\:w-\[460px\]{width:460px}.sm\:w-\[560px\]{width:560px}.sm\:min-w-\[330px\]{min-width:330px}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-3\.5{gap:.875rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-7{padding-left:1.75rem;padding-right:1.75rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:py-28{padding-top:7rem;padding-bottom:7rem}.sm\:py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.sm\:pb-14{padding-bottom:3.5rem}.sm\:pb-24{padding-bottom:6rem}.sm\:pt-16{padding-top:4rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[56px\]{font-size:56px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:tracking-\[0\.14em\]{letter-spacing:.14em}}@media (min-width:768px){.md\:inline-block{display:inline-block}.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:-mx-12{margin-left:-3rem;margin-right:-3rem}.lg\:block{display:block}.lg\:w-\[220px\]{width:220px}.lg\:w-\[330px\]{width:330px}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:border-l{border-left-width:1px}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:py-20{padding-top:5rem;padding-bottom:5rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:pl-12{padding-left:3rem}.lg\:pl-14{padding-left:3.5rem}.lg\:text-7xl{font-size:4.5rem;line-height:1}.lg\:text-\[70px\]{font-size:70px}.lg\:text-\[74px\]{font-size:74px}.lg\:text-\[76px\]{font-size:76px}.lg\:text-\[78px\]{font-size:78px}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}.rtl\:left-5:where([dir=rtl],[dir=rtl] *){left:1.25rem}.rtl\:right-auto:where([dir=rtl],[dir=rtl] *){right:auto}.rtl\:rotate-180:where([dir=rtl],[dir=rtl] *){--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .rtl\:group-hover\:-translate-x-1:where([dir=rtl],[dir=rtl] *){--tw-translate-x:-0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:1024px){.rtl\:lg\:border-l-0:where([dir=rtl],[dir=rtl] *){border-left-width:0}.rtl\:lg\:border-r:where([dir=rtl],[dir=rtl] *){border-right-width:1px}.rtl\:lg\:pl-0:where([dir=rtl],[dir=rtl] *){padding-left:0}.rtl\:lg\:pr-12:where([dir=rtl],[dir=rtl] *){padding-right:3rem}.rtl\:lg\:pr-14:where([dir=rtl],[dir=rtl] *){padding-right:3.5rem}}</style>
 </head>
@@ -1856,218 +2218,153 @@
                 </div>
             </div>
 
-            <!-- 02 / Packages — dark tonal cards on a horizontal scroll strip -->
-            <div class="mb-16 sm:mb-24">
-                <span data-i18n="pkgBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">[ PACKAGES ]</span>
-                <div class="flex items-center justify-between gap-4 mb-1">
-                    <span data-i18n="priceScrollHint" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted">
-                        You approve every reel before it goes out. We reply the same day. Swipe for all three packages ⇄
-                    </span>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="scrollPricing(-1)" aria-label="Previous package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
-                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                            </svg>
-                        </button>
-                        <button type="button" onclick="scrollPricing(1)" aria-label="Next package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
-                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                            </svg>
-                        </button>
+            <!-- 02 / Packages — tier cards on an engineering grid, film-strip glass forms -->
+            <section class="vx-sec" id="pkg-video" aria-labelledby="pkg-video-lead">
+                <div class="vx-deco" aria-hidden="true">
+                    <div class="vx-grid"></div>
+                    <div class="vx-cross"></div>
+                    <span class="vx-tick vx-tick--tr"></span>
+                    <span class="vx-tick vx-tick--bl"></span>
+                    <div class="vx-form vx-form--film-a">
+                        <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path class="vx-glass-shadow" d="M-60 300 C 120 120, 300 62, 452 192 S 760 332, 980 118" stroke-width="54" transform="translate(0,10)"/>
+                                <path class="vx-film-body" d="M-60 300 C 120 120, 300 62, 452 192 S 760 332, 980 118" stroke-width="50"/>
+                                <path class="vx-film-perf" d="M-60 300 C 120 120, 300 62, 452 192 S 760 332, 980 118" stroke-width="32" stroke-dasharray="2 15"/>
+                                <path class="vx-film-edge" d="M-60 300 C 120 120, 300 62, 452 192 S 760 332, 980 118" stroke-width="1.2" transform="translate(0,-24)"/>
+                            </g>
+                            <circle class="vx-bubble" cx="806" cy="86" r="17"/>
+                        </svg>
+                    </div>
+                    <div class="vx-form vx-form--film-b">
+                        <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path class="vx-film-body" d="M-40 240 C 120 90, 300 60, 420 160 S 660 280, 820 120" stroke-width="40"/>
+                                <path class="vx-film-perf" d="M-40 240 C 120 90, 300 60, 420 160 S 660 280, 820 120" stroke-width="24" stroke-dasharray="2 13"/>
+                            </g>
+                        </svg>
                     </div>
                 </div>
-
-                <div id="pricingScrollTrack" class="pricing-scroll-container items-stretch">
-
-                    <!-- Package 01 — 2 Reels -->
-                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
-                        <div class="flex items-center justify-between gap-3 mb-7">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">01 /</span>
-                        </div>
-                        <h2 data-i18n="pkg1Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">6 Videos</h2>
-                        <span data-i18n="pkg1Tag" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mt-3">
-                            For Starting Out
-                        </span>
-                        <p data-i18n="pkg1Desc" class="text-xs sm:text-[13px] text-white/55 leading-relaxed mt-5">If you want to start and see how video works for your clinic without committing to a large package.</p>
-
-                        <ul class="mt-7 space-y-3.5">
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg1F1" class="text-xs sm:text-[13px] text-white/80 leading-snug">6 written scripts</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg1F2" class="text-xs sm:text-[13px] text-white/80 leading-snug">Full editing for every video</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg1F3" class="text-xs sm:text-[13px] text-white/80 leading-snug">A clear plan and publishing schedule</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg1F4" class="text-xs sm:text-[13px] text-white/80 leading-snug">One shoot day at your clinic</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg1F5" class="text-xs sm:text-[13px] text-white/80 leading-snug">End-of-month report</span>
-                            </li>
-                        </ul>
-
-                        <div class="mt-auto pt-9">
-                            <div class="border-t border-white/10 pt-6">
-                                <div class="h-[18px] mb-1"></div>
-                                <div class="flex items-end gap-2 mt-0">
-                                    <span data-i18n="pkg1Price" data-num="video.pkg1" class="text-5xl sm:text-[56px] font-bold tracking-[-0.045em] leading-none text-white" dir="ltr">6,000</span>
-                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="openBooking('pkg1')" class="pkg-cta mt-6">
-                                <span data-i18n="pkgBtn">Ask about this package</span>
-                                <span class="pkg-cta-arrow" aria-hidden="true">
-                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
-                                    </svg>
-                                </span>
+                <div class="vx-inner">
+                    <div class="vx-eyebrow">
+                        <span data-i18n="pkgBadge">[ PACKAGES ]</span>
+                        <span class="vx-rule-line"></span>
+                        <span class="vx-num" dir="ltr">01 / 03</span>
+                    </div>
+                    <p class="vx-lead" id="pkg-video-lead" data-i18n="pkgLead">You approve every reel before it goes out.</p>
+                    <p class="vx-sub" data-i18n="pkgSub">Three monthly packages, each one building on the one before. We reply the same day.</p>
+                    <div class="vx-stripbar">
+                        <span class="vx-hint" data-i18n="swipeHint">Swipe for all three packages</span>
+                        <div class="vx-arrows">
+                            <button type="button" onclick="vxScroll('pricingScrollTrack',-1)" aria-label="Previous package" class="vx-arrow">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <button type="button" onclick="vxScroll('pricingScrollTrack',1)" aria-label="Next package" class="vx-arrow">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                             </button>
                         </div>
-                    </article>
-
-                    <!-- Package 02 — 4 Reels (the pick) -->
-                    <article class="pricing-card pkg-card pkg-card-featured flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
-                        <div class="flex items-center justify-between gap-3 mb-7">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">02 /</span>
-                            <span class="pkg-badge">
-                                <span data-i18n="pkg2Badge">Recommended</span>
-                            </span>
-                        </div>
-                        <h2 data-i18n="pkg2Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">10 Videos</h2>
-                        <span data-i18n="pkg2Tag" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 mt-3">
-                            For Consistency
-                        </span>
-                        <p data-i18n="pkg2Desc" class="text-xs sm:text-[13px] text-white/60 leading-relaxed mt-5">
-                            If you publish regularly and want a system that runs smoothly without asking 'what are we filming?' every month.
-                        </p>
-
-                        <ul class="mt-7 space-y-3.5">
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg2F1" class="text-xs sm:text-[13px] text-white/85 leading-snug">Everything in the 6-video package</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg2F2" class="text-xs sm:text-[13px] text-white/85 leading-snug">10 written scripts</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg2F3" class="text-xs sm:text-[13px] text-white/85 leading-snug">Monthly plan and publishing schedule</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg2F4" class="text-xs sm:text-[13px] text-white/85 leading-snug">One shoot day at your clinic</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg2F5" class="text-xs sm:text-[13px] text-white/85 leading-snug">End-of-month report</span>
-                            </li>
-                        </ul>
-
-                        <div class="mt-auto pt-9">
-                            <div class="border-t border-white/15 pt-6">
-                                <div class="h-[18px] mb-1"></div>
-                                <div class="flex items-end gap-2 mt-0">
-                                    <span data-i18n="pkg2Price" data-num="video.pkg2" class="text-5xl sm:text-[56px] font-bold tracking-[-0.045em] leading-none text-white" dir="ltr">8,000</span>
-                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60 pb-1.5">EGP</span>
-                                </div>
+                    </div>
+                    <div id="pricingScrollTrack" class="vx-strip">
+                        <!-- Tier 01 -->
+                        <article class="vx-card">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">01</b> <i aria-hidden="true">&bull;</i> <b data-i18n="pkg1Tag">A CALM START</b></span>
+                                <span class="vx-count" dir="ltr">01 / 03</span>
                             </div>
-                            <button type="button" onclick="openBooking('pkg2')" class="pkg-cta mt-6">
-                                <span data-i18n="pkgBtn">Ask about this package</span>
-                                <span class="pkg-cta-arrow" aria-hidden="true">
-                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Package 03 — 6 Reels -->
-                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
-                        <div class="flex items-center justify-between gap-3 mb-7">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">03 /</span>
-                        </div>
-                        <h2 data-i18n="pkg3Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">15 Videos</h2>
-                        <span data-i18n="pkg3Tag" class="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mt-3">
-                            For Scale &amp; Data
-                        </span>
-                        <p data-i18n="pkg3Desc" class="text-xs sm:text-[13px] text-white/55 leading-relaxed mt-5">If you want the full month covered, and budget to push the strongest videos with ads.</p>
-
-                        <ul class="mt-7 space-y-3.5">
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg3F1" class="text-xs sm:text-[13px] text-white/80 leading-snug">Everything in the 10-video package</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg3F2" class="text-xs sm:text-[13px] text-white/80 leading-snug">15 written scripts</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg3F3" class="text-xs sm:text-[13px] text-white/80 leading-snug">Two shoot days for all fifteen videos</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg3F4" class="text-xs sm:text-[13px] text-white/80 leading-snug">Monthly plan and publishing schedule</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg3F5" class="text-xs sm:text-[13px] text-white/80 leading-snug">Ad-ready 9:16 cuts</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg3F6" class="text-xs sm:text-[13px] text-white/80 leading-snug">End-of-month report: spend and performance</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span data-i18n="pkg3F7" class="text-xs sm:text-[13px] text-white/80 leading-snug">Picking the best videos for paid ads</span>
-                            </li>
-                        </ul>
-
-                        <div class="mt-auto pt-9">
-                            <div class="border-t border-white/10 pt-6">
-                                <div class="flex items-center justify-between gap-2 h-[18px] mb-1">
-                                    <span data-i18n="pkg3PriceWas" data-num="video.pkg3Was" class="text-base font-bold tracking-[-0.02em] leading-none text-white/35 line-through decoration-white/40" dir="ltr">12,000</span>
-                                    <span data-i18n="pkg3Discount" class="inline-flex items-center px-2 py-[2px] rounded-sm bg-white/15 font-mono text-[9px] uppercase tracking-[0.12em] leading-none text-white">DISCOUNTED</span>
+                            <h3 class="vx-name" data-i18n="pkg1Name">6 Videos</h3>
+                            <p class="vx-desc" data-i18n="pkg1Desc">If you want to start and see how video works for your clinic without committing to a large package.</p>
+                            <ul class="vx-list">
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg1F1">6 written scripts</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg1F2">Full editing for every video</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg1F3">A clear plan and publishing schedule</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg1F4">One shoot day at your clinic</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg1F5">End-of-month report</span></li>
+                            </ul>
+                            <div class="vx-price">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount" dir="ltr" data-num="video.pkg1" data-i18n="pkg1Price">6,000</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
                                 </div>
-                                <div class="flex items-end gap-2 mt-0">
-                                    <span data-i18n="pkg3Price" data-num="video.pkg3" class="text-5xl sm:text-[56px] font-bold tracking-[-0.045em] leading-none text-white" dir="ltr">11,500</span>
-                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
-                                </div>
+                                <span class="vx-caption" data-i18n="perMonth">PER MONTH</span>
                             </div>
-                            <button type="button" onclick="openBooking('pkg3')" class="pkg-cta mt-6">
+                            <button type="button" onclick="openBooking('pkg1')" class="vx-cta">
                                 <span data-i18n="pkgBtn">Ask about this package</span>
-                                <span class="pkg-cta-arrow" aria-hidden="true">
-                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
-                                    </svg>
-                                </span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </button>
-                        </div>
-                    </article>
-
+                        </article>
+                        <!-- Tier 02 — the pick -->
+                        <article class="vx-card vx-card--feat">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">02</b> <i aria-hidden="true">&bull;</i> <b data-i18n="pkg2Tag">COMFORTABLE CONTINUITY</b></span>
+                                <span class="vx-rec"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0.6l1.55 3.28 3.45.44-2.53 2.44.64 3.5L6 8.6l-3.11 1.66.64-3.5L1 4.32l3.45-.44z"/></svg><span data-i18n="pkg2Badge">Recommended</span></span>
+                            </div>
+                            <h3 class="vx-name" data-i18n="pkg2Name">10 Videos</h3>
+                            <p class="vx-desc" data-i18n="pkg2Desc">If you publish regularly and want a system that runs smoothly without asking 'what are we filming?' every month.</p>
+                            <ul class="vx-list">
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg2F1">Everything in the 6-video package</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg2F2">10 written scripts</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg2F3">Monthly plan and publishing schedule</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg2F4">One shoot day at your clinic</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg2F5">End-of-month report</span></li>
+                            </ul>
+                            <div class="vx-price">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount" dir="ltr" data-num="video.pkg2" data-i18n="pkg2Price">8,000</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="perMonth">PER MONTH</span>
+                            </div>
+                            <button type="button" onclick="openBooking('pkg2')" class="vx-cta">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
+                        </article>
+                        <!-- Tier 03 -->
+                        <article class="vx-card">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">03</b> <i aria-hidden="true">&bull;</i> <b data-i18n="pkg3Tag">GROWTH AND DATA</b></span>
+                                <span class="vx-count" dir="ltr">03 / 03</span>
+                            </div>
+                            <h3 class="vx-name" data-i18n="pkg3Name">15 Videos</h3>
+                            <p class="vx-desc" data-i18n="pkg3Desc">If you want the full month covered, and budget to push the strongest videos with ads.</p>
+                            <ul class="vx-list">
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg3F1">Everything in the 10-video package</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg3F2">15 written scripts</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg3F3">Two shoot days for all fifteen videos</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg3F4">Monthly plan and publishing schedule</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg3F5">Ad-ready 9:16 cuts</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg3F6">End-of-month report: spend and performance</span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pkg3F7">Picking the best videos for paid ads</span></li>
+                            </ul>
+                            <div class="vx-price">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount-was" dir="ltr" data-num="video.pkg3Was" data-i18n="pkg3PriceWas">12,000</span>
+                                    <span class="vx-disc" data-i18n="pkg3Discount">DISCOUNTED</span>
+                                </div>
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount" dir="ltr" data-num="video.pkg3" data-i18n="pkg3Price">11,500</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="perMonth">PER MONTH</span>
+                            </div>
+                            <button type="button" onclick="openBooking('pkg3')" class="vx-cta">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
+                        </article>
+                    </div>
+                    <div class="vx-trust">
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="vT1">You approve every reel before it goes out.</span></span>
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="vT2">We reply the same day.</span></span>
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="vT3">Video only. Ads and websites are priced on their own.</span></span>
+                    </div>
+                    <div class="vx-ask">
+                        <p data-i18n="askLine">Not sure which one fits? Send one message with your specialty and we'll tell you. We reply the same day.</p>
+                        <a id="pricingAskWaTop" data-i18n="askBtn" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20know%20which%20package%20fits%20my%20clinic." target="_blank" rel="noopener noreferrer" class="vx-ask-btn">Ask about a package</a>
+                    </div>
+                    <p class="vx-scope" data-i18n="pkgScopeNote">The video packages are step 01. Advertising is step 02, websites are step 03.</p>
                 </div>
-
-                <p data-i18n="pkgScopeNote" class="mt-8 sm:mt-10 max-w-2xl text-xs sm:text-sm text-muted leading-relaxed">The video packages are step 01. Advertising is step 02, websites are step 03.</p>
-
-                <!-- Ask block: one tap to WhatsApp, straight under the prices -->
-                <div class="mt-10 sm:mt-12 rounded-2xl border border-gridline bg-paperDark/50 px-5 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-8">
-                    <p data-i18n="askLine" class="max-w-2xl text-sm sm:text-base text-ink/85 leading-relaxed">
-                        Not sure which one fits? Send one message with your specialty and we'll tell you. We reply the same day.
-                    </p>
-                    <a id="pricingAskWaTop" data-i18n="askBtn" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20know%20which%20package%20fits%20my%20clinic." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:opacity-85 transition-opacity">
-                        Ask about a package
-                    </a>
-                </div>
-            </div>
+            </section>
 
             <!-- 03 / How the Month Runs -->
             <div class="mb-16 sm:mb-24 border-t border-gridline pt-12 sm:pt-16">
@@ -2198,149 +2495,180 @@
                 <p class="step-sub" data-i18n="step2Sub">We put money behind the reels: the strongest go out as ads, the weak ones get paused, and you get one page on what happened.</p>
             </div>
 
-            <!-- 03 / The Campaign — full dark band -->
-            <div class="pricing-band -mx-5 sm:-mx-8 lg:-mx-12 px-5 sm:px-8 lg:px-12 py-14 sm:py-20 mb-16 sm:mb-24">
-                <span class="pricing-band-watermark" aria-hidden="true">VEX</span>
-                <div class="relative z-10 max-w-[1500px] mx-auto">
-                    <div class="max-w-3xl">
-                        <span class="ad-badge" data-i18n="campBadge">[ ADVERTISING ]</span>
-                        <h2 class="ad-title" data-i18n="campTitle">The ad budget belongs to your clinic alone.</h2>
-                        <p class="ad-sub" data-i18n="campSub">Three tiers, by monthly ad budget. Each one carries its own management fee, an estimate of new patients, and one page at the end of the month.</p>
+            <!-- 03 / The Campaign — ad tiers as cards on the same grid, glass ribbon behind -->
+            <section class="vx-sec" id="pkg-ads" aria-labelledby="pkg-ads-lead">
+                <div class="vx-deco" aria-hidden="true">
+                    <div class="vx-grid"></div>
+                    <div class="vx-cross"></div>
+                    <span class="vx-tick vx-tick--tr"></span>
+                    <span class="vx-tick vx-tick--bl"></span>
+                    <div class="vx-form vx-form--ribbon">
+                        <svg viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <defs>
+                                <linearGradient id="vxRibbon" x1="0" y1="0" x2="1" y2="0.55">
+                                    <stop class="vx-g0" offset="0"/>
+                                    <stop class="vx-g1" offset="0.32"/>
+                                    <stop class="vx-g2" offset="0.58"/>
+                                    <stop class="vx-g1" offset="0.78"/>
+                                    <stop class="vx-g3" offset="1"/>
+                                </linearGradient>
+                            </defs>
+                            <g fill="none" stroke-linecap="round">
+                                <path class="vx-glass-shadow" d="M-80 250 C 150 70, 330 320, 540 210 S 900 40, 1290 190" stroke-width="146" transform="translate(0,12)"/>
+                                <path d="M-80 250 C 150 70, 330 320, 540 210 S 900 40, 1290 190" stroke="url(#vxRibbon)" stroke-width="132"/>
+                                <path d="M-80 250 C 150 70, 330 320, 540 210 S 900 40, 1290 190" class="vx-film-edge" stroke-width="1.3" transform="translate(0,-64)"/>
+                                <path d="M-80 250 C 150 70, 330 320, 540 210 S 900 40, 1290 190" class="vx-film-edge" stroke-width="1" transform="translate(0,62)" opacity="0.55"/>
+                            </g>
+                            <circle class="vx-bubble" cx="1002" cy="96" r="21"/>
+                            <circle class="vx-bubble" cx="196" cy="150" r="11"/>
+                        </svg>
                     </div>
-
-                    <div class="ad-ladder">
-                        <article class="ad-card">
-                            <div class="ad-card-head">
-                                <span class="ad-card-id" dir="ltr">A / 01</span>
-                                <span class="ad-card-pill" data-i18n="adPillMonthly">MONTHLY</span>
-                            </div>
-                            <div>
-                                <span class="ad-card-amount"><span dir="ltr" data-num="ads.0.budget">6,000 – 10,000</span> <span class="ad-tier-unit" data-i18n="egpUnit">EGP</span></span>
-                                <span class="ad-card-caption" data-i18n="adBudgetLabel">Monthly ad budget</span>
-                                <div class="ad-bar"><span class="ad-bar-fill" style="width:40%"></span></div>
-                            </div>
-                            <div class="ad-metric">
-                                <div class="ad-metric-top">
-                                    <span class="ad-metric-label" data-i18n="adPatientsLabel">NEW PATIENTS</span>
-                                    <span class="ad-metric-val" data-i18n="adP1Body" data-tok="p:ads.0.patients">About {p} a month</span>
-                                </div>
-                                <div class="ad-bar"><span class="ad-bar-fill" style="width:25%"></span></div>
-                            </div>
-                            <div class="ad-card-foot">
-                                <div>
-                                    <span class="ad-fact-label" data-i18n="adFeeLabel">MANAGEMENT</span>
-                                    <span class="ad-fact-val"><span dir="ltr" data-num="ads.0.fee">2,000</span> <span data-i18n="egpUnit">EGP</span> <span data-i18n="adFeeSuffix">/ month</span></span>
-                                </div>
-                                <div>
-                                    <span class="ad-fact-label" data-i18n="adReportLabel">REPORT</span>
-                                    <span class="ad-fact-val" data-i18n="adReportBody">One page at the end of the month.</span>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="ad-card">
-                            <div class="ad-card-head">
-                                <span class="ad-card-id" dir="ltr">A / 02</span>
-                                <span class="ad-card-pill" data-i18n="adPillMonthly">MONTHLY</span>
-                            </div>
-                            <div>
-                                <span class="ad-card-amount"><span dir="ltr" data-num="ads.1.budget">10,000 – 20,000</span> <span class="ad-tier-unit" data-i18n="egpUnit">EGP</span></span>
-                                <span class="ad-card-caption" data-i18n="adBudgetLabel">Monthly ad budget</span>
-                                <div class="ad-bar"><span class="ad-bar-fill" style="width:68%"></span></div>
-                            </div>
-                            <div class="ad-metric">
-                                <div class="ad-metric-top">
-                                    <span class="ad-metric-label" data-i18n="adPatientsLabel">NEW PATIENTS</span>
-                                    <span class="ad-metric-val" data-i18n="adP2Body" data-tok="p:ads.1.patients">About {p} a month</span>
-                                </div>
-                                <div class="ad-bar"><span class="ad-bar-fill" style="width:50%"></span></div>
-                            </div>
-                            <div class="ad-card-foot">
-                                <div>
-                                    <span class="ad-fact-label" data-i18n="adFeeLabel">MANAGEMENT</span>
-                                    <span class="ad-fact-val"><span dir="ltr" data-num="ads.1.fee">4,500</span> <span data-i18n="egpUnit">EGP</span> <span data-i18n="adFeeSuffix">/ month</span></span>
-                                </div>
-                                <div>
-                                    <span class="ad-fact-label" data-i18n="adReportLabel">REPORT</span>
-                                    <span class="ad-fact-val" data-i18n="adReportBody">One page at the end of the month.</span>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="ad-card">
-                            <div class="ad-card-head">
-                                <span class="ad-card-id" dir="ltr">A / 03</span>
-                                <span class="ad-card-pill" data-i18n="adPillMonthly">MONTHLY</span>
-                            </div>
-                            <div>
-                                <span class="ad-card-amount"><span dir="ltr" data-num="ads.2.budget">20,000 +</span> <span class="ad-tier-unit" data-i18n="egpUnit">EGP</span></span>
-                                <span class="ad-card-caption" data-i18n="adBudgetLabel">Monthly ad budget</span>
-                                <div class="ad-bar"><span class="ad-bar-fill" style="width:100%"></span></div>
-                            </div>
-                            <div class="ad-metric">
-                                <div class="ad-metric-top">
-                                    <span class="ad-metric-label" data-i18n="adPatientsLabel">NEW PATIENTS</span>
-                                    <span class="ad-metric-val" data-i18n="adP3Body" data-tok="p:ads.2.patients">About {p} a month</span>
-                                </div>
-                                <div class="ad-bar"><span class="ad-bar-fill" style="width:100%"></span></div>
-                            </div>
-                            <div class="ad-card-foot">
-                                <div>
-                                    <span class="ad-fact-label" data-i18n="adFeeLabel">MANAGEMENT</span>
-                                    <span class="ad-fact-val"><span dir="ltr" data-num="ads.2.fee">6,000</span> <span data-i18n="egpUnit">EGP</span> <span data-i18n="adFeeSuffix">/ month</span></span>
-                                </div>
-                                <div>
-                                    <span class="ad-fact-label" data-i18n="adReportLabel">REPORT</span>
-                                    <span class="ad-fact-val" data-i18n="adReportBody">One page at the end of the month.</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="month-block">
-                        <span class="month-badge" data-i18n="monthStepsBadge">[ HOW THE MONTH RUNS ]</span>
-                        <div class="month-grid">
-                            <div class="month-step">
-                                <span class="month-num" dir="ltr">01</span>
-                                <h3 class="month-title" data-i18n="month1T">Pick the episodes</h3>
-                                <p class="month-body" data-i18n="month1B">We choose three or four of the month reels to put money behind.</p>
-                            </div>
-                            <div class="month-step">
-                                <span class="month-num" dir="ltr">02</span>
-                                <h3 class="month-title" data-i18n="month2T">Pause the weak, scale the strong</h3>
-                                <p class="month-body" data-i18n="month2B">Every week: the ads bringing conversations stay on and get more, the rest get paused.</p>
-                            </div>
-                            <div class="month-step">
-                                <span class="month-num" dir="ltr">03</span>
-                                <h3 class="month-title" data-i18n="month3T">One page</h3>
-                                <p class="month-body" data-i18n="month3B">At month-end: what was spent, how many conversations, how many bookings, which episode won.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="ad-note" data-i18n="adRangeNote">You pick any figure inside the range, not only the two ends.</p>
-                    <p class="ad-note ad-note-soft" data-i18n="adEstimateNote">Those patient numbers are estimates from real Egyptian clinic ad accounts, not guarantees: the specialty and how fast the clinic answers move them.</p>
-
-                    <p class="ad-claim" data-i18n="adReplyNote">The ad brings the conversation; the reply speed decides whether it becomes a patient. A clinic that answers within five minutes books about 13.7% of its conversations. One that takes over two hours books about 6.7%.</p>
-
-                    <div class="inv-tiles">
-                        <div class="inv-tile">
-                            <span class="inv-label" data-i18n="invContentLabel">CONTENT</span>
-                            <span class="inv-who" data-i18n="invPaidVex">Paid to VEX</span>
-                            <p class="inv-body" data-i18n="invContentBody">The video package you chose, billed every month.</p>
-                        </div>
-                        <div class="inv-tile">
-                            <span class="inv-label" data-i18n="invMgmtLabel">CAMPAIGN MANAGEMENT</span>
-                            <span class="inv-who" data-i18n="invPaidVex">Paid to VEX</span>
-                            <p class="inv-body" data-i18n="invMgmtBody">The management fee for your tier: the targeting, the watching, the pausing and scaling.</p>
-                        </div>
-                        <div class="inv-tile">
-                            <span class="inv-label" data-i18n="invBudgetLabel">AD BUDGET</span>
-                            <span class="inv-who" data-i18n="invPaidAd">Paid straight to the ad account</span>
-                            <p class="inv-body" data-i18n="invBudgetBody">From the clinic card inside the ad account. It never passes through us.</p>
-                        </div>
-                    </div>
-
                 </div>
-            </div>
+                <div class="vx-inner">
+                    <div class="vx-eyebrow">
+                        <span data-i18n="campBadge">[ ADVERTISING ]</span>
+                        <span class="vx-rule-line"></span>
+                        <span class="vx-num" dir="ltr">02 / 03</span>
+                    </div>
+                    <p class="vx-lead" id="pkg-ads-lead" data-i18n="campTitle">The ad budget belongs to your clinic alone.</p>
+                    <p class="vx-sub" data-i18n="campSub">Three tiers, by monthly ad budget. Each one carries its own management fee, an estimate of new patients, and one page at the end of the month.</p>
+                    <div class="vx-stripbar">
+                        <span class="vx-hint" data-i18n="swipeHint">Swipe for all three packages</span>
+                        <div class="vx-arrows">
+                            <button type="button" onclick="scrollPricing(-1)" aria-label="Previous ad tier" class="vx-arrow">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <button type="button" onclick="scrollPricing(1)" aria-label="Next ad tier" class="vx-arrow">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="adScrollTrack" class="vx-strip">
+                        <article class="vx-card">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">01</b> <i aria-hidden="true">&bull;</i> <b data-i18n="adPillMonthly">MONTHLY</b></span>
+                                <span class="vx-count" dir="ltr">01 / 03</span>
+                            </div>
+                            <div class="vx-price vx-price--lead">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount vx-amount--range" dir="ltr" data-num="ads.0.budget">6,000 – 10,000</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="adBudgetLabel">Monthly ad budget</span>
+                            </div>
+                            <div class="vx-rows">
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adPatientsLabel">NEW PATIENTS</span><span class="vx-row-v" data-i18n="adP1Body" data-tok="p:ads.0.patients">About {p} a month</span></div>
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adFeeLabel">MANAGEMENT</span><span class="vx-row-v"><span dir="ltr" data-num="ads.0.fee">2,000</span> <span data-i18n="egpUnit">EGP</span> <span data-i18n="adFeeSuffix">/ month</span></span></div>
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adReportLabel">REPORT</span><span class="vx-row-v" data-i18n="adReportBody">One page at the end of the month.</span></div>
+                            </div>
+                            <a class="vx-cta" data-i18n-wa="adWa1" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20ad%20tier%20with%20a%206%2C000-10%2C000%20EGP%20monthly%20budget." target="_blank" rel="noopener noreferrer">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </a>
+                        </article>
+                        <article class="vx-card vx-card--feat">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">02</b> <i aria-hidden="true">&bull;</i> <b data-i18n="adPillMonthly">MONTHLY</b></span>
+                                <span class="vx-rec"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0.6l1.55 3.28 3.45.44-2.53 2.44.64 3.5L6 8.6l-3.11 1.66.64-3.5L1 4.32l3.45-.44z"/></svg><span data-i18n="pkg2Badge">Recommended</span></span>
+                            </div>
+                            <div class="vx-price vx-price--lead">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount vx-amount--range" dir="ltr" data-num="ads.1.budget">10,000 – 20,000</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="adBudgetLabel">Monthly ad budget</span>
+                            </div>
+                            <div class="vx-rows">
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adPatientsLabel">NEW PATIENTS</span><span class="vx-row-v" data-i18n="adP2Body" data-tok="p:ads.1.patients">About {p} a month</span></div>
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adFeeLabel">MANAGEMENT</span><span class="vx-row-v"><span dir="ltr" data-num="ads.1.fee">4,500</span> <span data-i18n="egpUnit">EGP</span> <span data-i18n="adFeeSuffix">/ month</span></span></div>
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adReportLabel">REPORT</span><span class="vx-row-v" data-i18n="adReportBody">One page at the end of the month.</span></div>
+                            </div>
+                            <a class="vx-cta" data-i18n-wa="adWa2" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20ad%20tier%20with%20a%2010%2C000-20%2C000%20EGP%20monthly%20budget." target="_blank" rel="noopener noreferrer">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </a>
+                        </article>
+                        <article class="vx-card">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">03</b> <i aria-hidden="true">&bull;</i> <b data-i18n="adPillMonthly">MONTHLY</b></span>
+                                <span class="vx-count" dir="ltr">03 / 03</span>
+                            </div>
+                            <div class="vx-price vx-price--lead">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount vx-amount--range" dir="ltr" data-num="ads.2.budget">20,000 +</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="adBudgetLabel">Monthly ad budget</span>
+                            </div>
+                            <div class="vx-rows">
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adPatientsLabel">NEW PATIENTS</span><span class="vx-row-v" data-i18n="adP3Body" data-tok="p:ads.2.patients">About {p} a month</span></div>
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adFeeLabel">MANAGEMENT</span><span class="vx-row-v"><span dir="ltr" data-num="ads.2.fee">6,000</span> <span data-i18n="egpUnit">EGP</span> <span data-i18n="adFeeSuffix">/ month</span></span></div>
+                                <div class="vx-row"><span class="vx-row-k" data-i18n="adReportLabel">REPORT</span><span class="vx-row-v" data-i18n="adReportBody">One page at the end of the month.</span></div>
+                            </div>
+                            <a class="vx-cta" data-i18n-wa="adWa3" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20ad%20tier%20with%20a%20budget%20above%2020%2C000%20EGP%20a%20month." target="_blank" rel="noopener noreferrer">
+                                <span data-i18n="pkgBtn">Ask about this package</span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </a>
+                        </article>
+                    </div>
+                    <div class="vx-trust">
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="aT1">The ad budget never passes through us.</span></span>
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="aT2">You pick any figure inside the range.</span></span>
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="aT3">Patient numbers are estimates, not guarantees.</span></span>
+                    </div>
+                    <div class="vx-notes">
+                        <p class="vx-note" data-i18n="adEstimateNote">Those patient numbers are estimates from real Egyptian clinic ad accounts, not guarantees: the specialty and how fast the clinic answers move them.</p>
+                        <p class="vx-note" data-i18n="campMinNote">The minimum accepted ad budget is 6,000 EGP a month. Below that, there is not enough data to identify the best-performing video.</p>
+                    </div>
+                    <p class="vx-claim" data-i18n="adReplyNote">The ad brings the conversation; the reply speed decides whether it becomes a patient. A clinic that answers within five minutes books about 13.7% of its conversations. One that takes over two hours books about 6.7%.</p>
+                    <div class="vx-block">
+                        <div class="vx-eyebrow">
+                            <span data-i18n="monthStepsBadge">[ HOW THE MONTH RUNS ]</span>
+                            <span class="vx-rule-line"></span>
+                            <span class="vx-num" dir="ltr">01 &ndash; 03</span>
+                        </div>
+                        <div class="vx-grid3">
+                            <div class="vx-cell">
+                                <span class="vx-cell-n" dir="ltr">01</span>
+                                <h4 class="vx-cell-t" data-i18n="month1T">Pick the episodes</h4>
+                                <p class="vx-cell-b" data-i18n="month1B">We choose three or four of the month reels to put money behind.</p>
+                            </div>
+                            <div class="vx-cell">
+                                <span class="vx-cell-n" dir="ltr">02</span>
+                                <h4 class="vx-cell-t" data-i18n="month2T">Pause the weak, scale the strong</h4>
+                                <p class="vx-cell-b" data-i18n="month2B">Every week: the ads bringing conversations stay on and get more, the rest get paused.</p>
+                            </div>
+                            <div class="vx-cell">
+                                <span class="vx-cell-n" dir="ltr">03</span>
+                                <h4 class="vx-cell-t" data-i18n="month3T">One page</h4>
+                                <p class="vx-cell-b" data-i18n="month3B">At month-end: what was spent, how many conversations, how many bookings, which episode won.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vx-block">
+                        <div class="vx-grid3">
+                            <div class="vx-cell">
+                                <span class="vx-cell-n" dir="ltr">A</span>
+                                <h4 class="vx-cell-t" data-i18n="invContentLabel">CONTENT</h4>
+                                <span class="vx-who" data-i18n="invPaidVex">Paid to VEX</span>
+                                <p class="vx-cell-b" data-i18n="invContentBody">The video package you chose, billed every month.</p>
+                            </div>
+                            <div class="vx-cell">
+                                <span class="vx-cell-n" dir="ltr">B</span>
+                                <h4 class="vx-cell-t" data-i18n="invMgmtLabel">CAMPAIGN MANAGEMENT</h4>
+                                <span class="vx-who" data-i18n="invPaidVex">Paid to VEX</span>
+                                <p class="vx-cell-b" data-i18n="invMgmtBody">The management fee for your tier: the targeting, the watching, the pausing and scaling.</p>
+                            </div>
+                            <div class="vx-cell">
+                                <span class="vx-cell-n" dir="ltr">C</span>
+                                <h4 class="vx-cell-t" data-i18n="invBudgetLabel">AD BUDGET</h4>
+                                <span class="vx-who" data-i18n="invPaidAd">Paid straight to the ad account</span>
+                                <p class="vx-cell-b" data-i18n="invBudgetBody">From the clinic card inside the ad account. It never passes through us.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
             <a class="step-next" href="#step-websites">
                 <span>
                     <span class="step-next-label" data-i18n="stepNextLabel">NEXT</span>
@@ -2355,246 +2683,144 @@
                 <p class="step-sub" data-i18n="step3Sub">Same studio, different discipline: the structure first, then the speed, then Arabic and English that each read the right way.</p>
             </div>
 
-            <!-- ============================================================
-                 STEP 03 — WEB & BOOKING SYSTEMS
-                 Three cards, the same anatomy as the video packages in step
-                 01: numbered label, name, subtitle, what is inside, the
-                 price, one action. Same card, same system, one page.
-                 ============================================================ -->
-            <section id="web-packages" class="mb-16 sm:mb-24" aria-label="Website packages">
-                <span data-i18n="webBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">[ WEB &amp; BOOKING SYSTEMS ]</span>
-                <div class="flex items-center justify-between gap-4 mb-1">
-                    <span data-i18n="webScrollHint" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted">Swipe for all three packages ⇄</span>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="scrollWeb(-1)" aria-label="Previous website package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
-                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                            </svg>
-                        </button>
-                        <button type="button" onclick="scrollWeb(1)" aria-label="Next website package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
-                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                            </svg>
-                        </button>
+                        <!-- STEP 03 — WEB & BOOKING SYSTEMS: same card, same grid, glass ring behind -->
+            <section class="vx-sec" id="web-packages" aria-label="Website packages">
+                <div class="vx-deco" aria-hidden="true">
+                    <div class="vx-grid"></div>
+                    <div class="vx-cross"></div>
+                    <span class="vx-tick vx-tick--tr"></span>
+                    <span class="vx-tick vx-tick--bl"></span>
+                    <div class="vx-form vx-form--ring">
+                        <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <defs>
+                                <linearGradient id="vxRing" x1="0" y1="0" x2="1" y2="1">
+                                    <stop class="vx-g3" offset="0"/>
+                                    <stop class="vx-g1" offset="0.35"/>
+                                    <stop class="vx-g2" offset="0.6"/>
+                                    <stop class="vx-g1" offset="0.82"/>
+                                    <stop class="vx-g0" offset="1"/>
+                                </linearGradient>
+                            </defs>
+                            <g transform="rotate(-17 320 320)" fill="none">
+                                <ellipse cx="320" cy="320" rx="238" ry="118" class="vx-glass-shadow" stroke-width="30" transform="translate(0,10)"/>
+                                <ellipse cx="320" cy="320" rx="238" ry="118" stroke="url(#vxRing)" stroke-width="26"/>
+                                <ellipse cx="320" cy="320" rx="238" ry="118" class="vx-film-edge" stroke-width="1.6" transform="translate(0,-14)"/>
+                                <ellipse cx="320" cy="320" rx="238" ry="118" class="vx-film-edge" stroke-width="1" transform="translate(0,13)" opacity="0.5"/>
+                            </g>
+                            <circle class="vx-bubble" cx="500" cy="150" r="24"/>
+                            <circle class="vx-bubble" cx="168" cy="470" r="9"/>
+                        </svg>
                     </div>
                 </div>
-
-                <div id="webScrollTrack" class="pricing-scroll-container web-track items-stretch">
-
-                    <!-- Website 01 — Basic -->
-                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
-                        <div class="flex items-center justify-between gap-3 mb-7">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40" dir="ltr">01 /</span>
+                <div class="vx-inner">
+                    <div class="vx-eyebrow">
+                        <span data-i18n="webBadge">[ WEB &amp; BOOKING SYSTEMS ]</span>
+                        <span class="vx-rule-line"></span>
+                        <span class="vx-num" dir="ltr">03 / 03</span>
+                    </div>
+                    <div class="vx-stripbar">
+                        <span class="vx-hint" data-i18n="swipeHint">Swipe for all three packages</span>
+                        <div class="vx-arrows">
+                            <button type="button" onclick="vxScroll('webScrollTrack',-1)" aria-label="Previous website package" class="vx-arrow">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <button type="button" onclick="vxScroll('webScrollTrack',1)" aria-label="Next website package" class="vx-arrow">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
                         </div>
-                        <h3 data-i18n="webB1Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">Basic</h3>
-                        <span data-i18n="webB1Tag" class="web-pkg-tag">One page, built from zero.</span>
-
-                        <ul class="mt-7 space-y-3.5">
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB1L1">Page</span>
-                                    <span data-i18n="webB1V1">One page, designed and built from scratch, not a template.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB1L2">Type &amp; motion</span>
-                                    <span data-i18n="webB1V2">Custom typography and motion, made for the clinic.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB1L3">Speed</span>
-                                    <span data-i18n="webB1V3">Built to open fast on a phone.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB1L4">Mobile</span>
-                                    <span data-i18n="webB1V4">Checked at real phone widths.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB1L5">Domain</span>
-                                    <span data-i18n="webB1V5">We pick a strong domain and register it in your name. The yearly cost is yours.</span>
-                                </span>
-                            </li>
-                        </ul>
-
-                        <div class="mt-auto pt-9">
-                            <div class="border-t border-white/10 pt-6">
-                                <div class="flex items-end gap-2">
-                                    <span data-num="web.basic" class="web-pkg-price text-white" dir="ltr">10,000 – 12,000</span>
-                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
-                                </div>
+                    </div>
+                    <div id="webScrollTrack" class="vx-strip">
+                        <!-- Website 01 -->
+                        <article class="vx-card">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">01</b>Basic</b></span>
+                                <span class="vx-count" dir="ltr">01 / 03</span>
                             </div>
-                            <a class="pkg-cta mt-6" data-i18n-wa="webB1Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Basic%20website%20package%20%2810%2C000-12%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
+                            <h3 class="vx-name" data-i18n="webB1Name">Basic</h3>
+                            <span class="vx-tag" data-i18n="webB1Tag">One page, built from zero.</span>
+                            <ul class="vx-list">
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB1L1">Page</span><span data-i18n="webB1V1">One page, designed and built from scratch, not a template.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB1L2">Type &amp; motion</span><span data-i18n="webB1V2">Custom typography and motion, made for the clinic.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB1L3">Speed</span><span data-i18n="webB1V3">Built to open fast on a phone.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB1L4">Mobile</span><span data-i18n="webB1V4">Checked at real phone widths.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB1L5">Domain</span><span data-i18n="webB1V5">We pick a strong domain and register it in your name. The yearly cost is yours.</span></span></li>
+                            </ul>
+                            <div class="vx-price">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount vx-amount--range" dir="ltr" data-num="web.basic">10,000 – 12,000</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="onceBuilt">ONE-TIME BUILD</span>
+                            </div>
+                            <a class="vx-cta" data-i18n-wa="webB1Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Basic%20website%20package%20%2810%2C000-12%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
                                 <span data-i18n="webB1Cta">Ask about Basic</span>
-                                <span class="pkg-cta-arrow" aria-hidden="true">
-                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
-                                    </svg>
-                                </span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </a>
-                        </div>
-                    </article>
-
-                    <!-- Website 02 — Mid -->
-                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
-                        <div class="flex items-center justify-between gap-3 mb-7">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40" dir="ltr">02 /</span>
-                        </div>
-                        <h3 data-i18n="webB2Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">Mid</h3>
-                        <span data-i18n="webB2Tag" class="web-pkg-tag">A page for every service.</span>
-
-                        <ul class="mt-7 space-y-3.5">
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB2L1">Pages</span>
-                                    <span data-i18n="webB2V1">A multi-page site, one page for each service.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB2L2">Languages</span>
-                                    <span data-i18n="webB2V2">Arabic and English, each in its own direction.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB2L3">Reels</span>
-                                    <span data-i18n="webB2V3">A reels and video section inside the site.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB2L4">Components</span>
-                                    <span data-i18n="webB2V4">Custom components, built for the clinic.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB2L5">Domain</span>
-                                    <span data-i18n="webB2V5">A .com domain included: we choose it and set it up for you, free. Renewal sits inside the maintenance.</span>
-                                </span>
-                            </li>
-                        </ul>
-
-                        <div class="mt-auto pt-9">
-                            <div class="border-t border-white/10 pt-6">
-                                <div class="flex items-end gap-2">
-                                    <span data-num="web.mid" class="web-pkg-price text-white" dir="ltr">15,000 – 16,000</span>
-                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
-                                </div>
+                        </article>
+                        <!-- Website 02 — the pick -->
+                        <article class="vx-card vx-card--feat">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">02</b>Mid</b></span>
+                                <span class="vx-rec"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0.6l1.55 3.28 3.45.44-2.53 2.44.64 3.5L6 8.6l-3.11 1.66.64-3.5L1 4.32l3.45-.44z"/></svg><span data-i18n="pkg2Badge">Recommended</span></span>
                             </div>
-                            <a class="pkg-cta mt-6" data-i18n-wa="webB2Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Mid%20website%20package%20%2815%2C000-16%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
+                            <h3 class="vx-name" data-i18n="webB2Name">Mid</h3>
+                            <span class="vx-tag" data-i18n="webB2Tag">A page for every service.</span>
+                            <ul class="vx-list">
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB2L1">Pages</span><span data-i18n="webB2V1">A multi-page site, one page for each service.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB2L2">Languages</span><span data-i18n="webB2V2">Arabic and English, each in its own direction.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB2L3">Reels</span><span data-i18n="webB2V3">A reels and video section inside the site.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB2L4">Components</span><span data-i18n="webB2V4">Custom components, built for the clinic.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB2L5">Domain</span><span data-i18n="webB2V5">A .com domain included: we choose it and set it up for you, free. Renewal sits inside the maintenance.</span></span></li>
+                            </ul>
+                            <div class="vx-price">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount vx-amount--range" dir="ltr" data-num="web.mid">15,000 – 16,000</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="onceBuilt">ONE-TIME BUILD</span>
+                            </div>
+                            <a class="vx-cta" data-i18n-wa="webB2Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Mid%20website%20package%20%2815%2C000-16%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
                                 <span data-i18n="webB2Cta">Ask about Mid</span>
-                                <span class="pkg-cta-arrow" aria-hidden="true">
-                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
-                                    </svg>
-                                </span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </a>
-                        </div>
-                    </article>
-
-                    <!-- Website 03 — Top -->
-                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
-                        <div class="flex items-center justify-between gap-3 mb-7">
-                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40" dir="ltr">03 /</span>
-                        </div>
-                        <h3 data-i18n="webB3Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">Top</h3>
-                        <span data-i18n="webB3Tag" class="web-pkg-tag">Your clinic takes its own bookings.</span>
-
-                        <ul class="mt-7 space-y-3.5">
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB3L1">Booking</span>
-                                    <span data-i18n="webB3V1">A booking system that actually runs, not a contact form.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB3L2">Calendar</span>
-                                    <span data-i18n="webB3V2">A calendar the patient picks a time from.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB3L3">Branches</span>
-                                    <span data-i18n="webB3V3">Branches, each with its own times.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB3L4">WhatsApp</span>
-                                    <span data-i18n="webB3V4">The booking lands on the clinic's WhatsApp.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB3L5">Admin</span>
-                                    <span data-i18n="webB3V5">An admin panel you run yourself.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB3L6">Integrations</span>
-                                    <span data-i18n="webB3V6">Connected to the tools the clinic already works with.</span>
-                                </span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="pkg-icon" aria-hidden="true"></span>
-                                <span class="web-pkg-bullet">
-                                    <span class="web-pkg-key" data-i18n="webB3L7">Domain</span>
-                                    <span data-i18n="webB3V7">Same domain terms as Mid.</span>
-                                </span>
-                            </li>
-                        </ul>
-
-                        <div class="mt-auto pt-9">
-                            <div class="border-t border-white/10 pt-6">
-                                <div class="flex items-end gap-2">
-                                    <span data-num="web.top" class="web-pkg-price text-white" dir="ltr">20,000</span>
-                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
-                                </div>
+                        </article>
+                        <!-- Website 03 -->
+                        <article class="vx-card">
+                            <div class="vx-card-top">
+                                <span class="vx-pill"><span class="vx-pill-k" data-i18n="tierWord">TIER</span> <b dir="ltr">03</b>Top</b></span>
+                                <span class="vx-count" dir="ltr">03 / 03</span>
                             </div>
-                            <a class="pkg-cta mt-6" data-i18n-wa="webB3Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Top%20website%20package%20%2820%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
+                            <h3 class="vx-name" data-i18n="webB3Name">Top</h3>
+                            <span class="vx-tag" data-i18n="webB3Tag">Your clinic takes its own bookings.</span>
+                            <ul class="vx-list">
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB3L1">Booking</span><span data-i18n="webB3V1">A booking system that actually runs, not a contact form.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB3L2">Calendar</span><span data-i18n="webB3V2">A calendar the patient picks a time from.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB3L3">Branches</span><span data-i18n="webB3V3">Branches, each with its own times.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB3L4">WhatsApp</span><span data-i18n="webB3V4">The booking lands on the clinic's WhatsApp.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB3L5">Admin</span><span data-i18n="webB3V5">An admin panel you run yourself.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB3L6">Integrations</span><span data-i18n="webB3V6">Connected to the tools the clinic already works with.</span></span></li>
+                                <li class="vx-li"><svg class="vx-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="vx-li-k" data-i18n="webB3L7">Domain</span><span data-i18n="webB3V7">Same domain terms as Mid.</span></span></li>
+                            </ul>
+                            <div class="vx-price">
+                                <div class="vx-amount-row">
+                                    <span class="vx-amount vx-amount--range" dir="ltr" data-num="web.top">20,000</span>
+                                    <span class="vx-unit" data-i18n="egpUnit">EGP</span>
+                                </div>
+                                <span class="vx-caption" data-i18n="onceBuilt">ONE-TIME BUILD</span>
+                            </div>
+                            <a class="vx-cta" data-i18n-wa="webB3Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Top%20website%20package%20%2820%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
                                 <span data-i18n="webB3Cta">Ask about Top</span>
-                                <span class="pkg-cta-arrow" aria-hidden="true">
-                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
-                                    </svg>
-                                </span>
+                                <svg class="vx-cta-a" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </a>
-                        </div>
-                    </article>
-
-                </div>
-
-                <div class="mt-8 sm:mt-10 max-w-2xl">
-                    <span class="web-foot-label" data-i18n="webMaintLabel">AFTER LAUNCH</span>
-                    <p class="web-maint" data-i18n="webMaintBody" data-tok="maint:web.maint">Maintenance is 1,500 EGP per month: hosting, updates and edits.</p>
+                        </article>
+                    </div>
+                    <div class="vx-trust">
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="webMaintBody" data-tok="maint:web.maint">Maintenance is 1,500 EGP per month: hosting, updates and edits.</span></span>
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="wT2">A .com domain is included from Mid.</span></span>
+                        <span class="vx-trust-item"><i class="vx-dot"></i><span data-i18n="wT3">Arabic and English, each in its own direction.</span></span>
+                    </div>
                 </div>
             </section>
-
             <a class="step-next" href="#step-contact">
                 <span>
                     <span class="step-next-label" data-i18n="stepNextLabel">NEXT</span>
@@ -2746,6 +2972,24 @@
     <script>
         const translations = {
             en: {
+
+                tierWord: "TIER",
+                perMonth: "PER MONTH",
+                onceBuilt: "ONE-TIME BUILD",
+                swipeHint: "Swipe for all three packages",
+                pkgLead: "You approve every reel before it goes out.",
+                pkgSub: "Three monthly packages, each one building on the one before. We reply the same day.",
+                vT1: "You approve every reel before it goes out.",
+                vT2: "We reply the same day.",
+                vT3: "Video only. Ads and websites are priced on their own.",
+                aT1: "The ad budget never passes through us.",
+                aT2: "You pick any figure inside the range.",
+                aT3: "Patient numbers are estimates, not guarantees.",
+                wT2: "A .com domain is included from Mid.",
+                wT3: "Arabic and English, each in its own direction.",
+                adWa1: "Hi VEX, I'd like to ask about the ad tier with a 6,000-10,000 EGP monthly budget.",
+                adWa2: "Hi VEX, I'd like to ask about the ad tier with a 10,000-20,000 EGP monthly budget.",
+                adWa3: "Hi VEX, I'd like to ask about the ad tier with a budget above 20,000 EGP a month.",
                 introWelcome: "Welcome to VEX",
                 pkg3Discount: "DISCOUNTED",
                 pkg3PriceWas: "12,000",
@@ -2978,6 +3222,24 @@
                 month3B: "At month-end: what was spent, how many conversations, how many bookings, which episode won."
             },
             ar: {
+
+                tierWord: "الباقة",
+                perMonth: "شهرياً",
+                onceBuilt: "دفعة واحدة",
+                swipeHint: "اسحب لتشوف التلات باقات",
+                pkgLead: "انت بتعتمد كل ريل قبل ما ينزل.",
+                pkgSub: "تلات باقات شهرية، كل واحدة بتبني على اللي قبلها، وبنرد عليك في نفس اليوم.",
+                vT1: "تعتمد كل ريل قبل نشره.",
+                vT2: "بنرد عليك في نفس اليوم.",
+                vT3: "فيديو بس. الإعلانات والمواقع ليها سعرها لوحدها.",
+                aT1: "ميزانية الإعلان ما بتعدّيش علينا.",
+                aT2: "انت تختار أي رقم جوه النطاق.",
+                aT3: "أرقام المرضى تقديرات، مش وعود.",
+                wT2: "دومين .com داخل من باقة Mid.",
+                wT3: "عربي وإنجليزي، كل واحد في اتجاهه.",
+                adWa1: "أهلاً VEX، عايز أسأل عن باقة الإعلانات بميزانية 6,000–10,000 جنيه في الشهر.",
+                adWa2: "أهلاً VEX، عايز أسأل عن باقة الإعلانات بميزانية 10,000–20,000 جنيه في الشهر.",
+                adWa3: "أهلاً VEX، عايز أسأل عن باقة الإعلانات بميزانية أكتر من 20,000 جنيه في الشهر.",
                 introWelcome: "أهلاً بيك في VEX",
                 pkg3Discount: "خصم",
                 pkg3PriceWas: "12,000",
@@ -3578,6 +3840,15 @@
                 left: (isRTL ? -direction : direction) * scrollAmount,
                 behavior: 'smooth'
             });
+        }
+
+        /* the package strips (video, ads, websites) share one scroll step */
+        function vxScroll(trackId, direction) {
+            const track = document.getElementById(trackId);
+            if (!track) return;
+            const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+            const step = Math.min(track.clientWidth * 0.86, 420);
+            track.scrollBy({ left: (isRTL ? -direction : direction) * step, behavior: 'smooth' });
         }
 
         function scrollPricing(direction) {
