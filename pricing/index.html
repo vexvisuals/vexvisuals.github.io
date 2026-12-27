@@ -1323,261 +1323,63 @@
         @media (min-width: 640px) { .ad-split { grid-template-columns: 1fr 1fr; gap: 1.9rem; } }
 
         /* ---------------------------------------------------------------
-         * Step 03 / Web & booking systems — a spec sheet, deliberately not
-         * the video cards: hairline rules, mono labels, label-over-value
-         * rows, square buttons, blueprint figures. Same paper, same type.
+         * Step 03 / Web & booking systems — the same package cards as step
+         * 01, because the two steps sell the same way: three tiers, one
+         * price each, one list of what is inside. Numbered label, name,
+         * subtitle, the list, the number, one action.
          * --------------------------------------------------------------- */
-        .web-band {
-            --web-rule: rgba(0, 0, 0, 0.13);
-            --web-rule-soft: rgba(0, 0, 0, 0.07);
-            position: relative;
-            margin: 0 0 0.5rem;
-            padding: 1.2rem 1.05rem 1.35rem;
-            border: 1px solid var(--grid-color);
-            background: var(--bg-surface);
-            overflow: hidden;
-        }
-        html.dark .web-band {
-            --web-rule: rgba(255, 255, 255, 0.17);
-            --web-rule-soft: rgba(255, 255, 255, 0.075);
-        }
-        .web-band::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(var(--web-rule-soft) 1px, transparent 1px),
-                linear-gradient(90deg, var(--web-rule-soft) 1px, transparent 1px);
-            background-size: 22px 22px;
-            opacity: 0.6;
-            pointer-events: none;
-        }
-        .web-inner { position: relative; z-index: 1; }
-        .web-head-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-bottom: 0.4rem;
-        }
-        .web-badge {
-            font-family: 'Space Mono', monospace;
-            font-size: 9.5px;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--ink);
-            border: 1px solid var(--web-rule);
-            padding: 0.3rem 0.55rem;
-            line-height: 1.3;
-        }
-        html[dir="rtl"] .web-badge {
-            font-family: 'Cairo', 'Inter', sans-serif;
-            font-size: 11px;
-            letter-spacing: 0;
-            text-transform: none;
-        }
-        .web-head-meta {
-            font-family: 'Space Mono', monospace;
-            font-size: 9px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--muted);
-            white-space: nowrap;
-        }
-        .web-tiers {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        @media (min-width: 1024px) { .web-tiers { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; } }
-
-        /* each tier is a piece of a website: browser bar, ruler, page thumbnail */
-        .web-card {
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--web-rule);
-            background: var(--bg-paper);
-        }
-        .web-browser {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.42rem 0.55rem;
-            background: var(--bg-surface);
-            border-bottom: 1px solid var(--web-rule);
-        }
-        .web-browser-dots { display: flex; gap: 3px; flex: 0 0 auto; }
-        .web-browser-dots i {
+        .web-track { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+        .web-pkg-tag {
             display: block;
-            width: 5px;
-            height: 5px;
-            border-radius: 9999px;
-            background: var(--web-rule);
-        }
-        .web-browser-url {
-            flex: 1 1 auto;
-            min-width: 0;
-            padding: 0.14rem 0.4rem;
-            border: 1px solid var(--web-rule);
+            margin-top: 0.75rem;
             font-family: 'Space Mono', monospace;
-            font-size: 8.5px;
-            letter-spacing: 0.04em;
-            color: var(--muted);
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .web-ruler {
-            height: 7px;
-            border-bottom: 1px solid var(--web-rule-soft);
-            background-image: repeating-linear-gradient(90deg, var(--web-rule) 0 1px, transparent 1px 11px);
-        }
-        .web-thumb {
-            padding: 0.7rem 0.7rem 0.75rem;
-            background: var(--bg-surface);
-            border-bottom: 1px solid var(--web-rule);
-        }
-        .web-thumb svg { display: block; width: 100%; height: auto; color: var(--muted); }
-        .web-card-body {
-            display: flex;
-            flex-direction: column;
-            flex: 1 1 auto;
-            padding: 0.9rem 0.95rem 1.05rem;
-        }
-
-        .web-tier { padding: 0; border-bottom: 0; }
-        .web-tier-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-        .web-tier-index {
-            display: block;
-            font-family: 'Space Mono', monospace;
-            font-size: 9.5px;
-            letter-spacing: 0.2em;
-            color: var(--muted);
-        }
-        .web-tier-name {
-            margin-top: 0.3rem;
-            font-size: 1.45rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-            color: var(--ink);
-        }
-        html[dir="rtl"] .web-tier-name { letter-spacing: 0; }
-        .web-tier-tag {
-            margin-top: 0.35rem;
-            font-family: 'Space Mono', monospace;
-            font-size: 9.5px;
-            letter-spacing: 0.16em;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            line-height: 1.6;
             text-transform: uppercase;
-            color: var(--muted);
+            color: rgba(255, 255, 255, 0.45);
         }
-        html[dir="rtl"] .web-tier-tag {
+        html[dir="rtl"] .web-pkg-tag {
             font-family: 'Cairo', 'Inter', sans-serif;
             font-size: 11.5px;
             letter-spacing: 0;
             text-transform: none;
             line-height: 1.6;
         }
-        .web-diagram { width: 34px; height: 34px; flex: 0 0 auto; color: var(--muted); margin-top: 0.15rem; }
-        .web-price {
-            display: flex;
-            align-items: baseline;
-            gap: 0.4rem;
-            margin-top: 1rem;
-            padding: 0.7rem 0.6rem 0.6rem;
-            background: var(--bg-paper);
-            border: 1px solid var(--web-rule);
+        .web-pkg-bullet {
+            font-size: 0.75rem;
+            line-height: 1.35;
+            color: rgba(255, 255, 255, 0.8);
         }
-        .web-price-num {
-            font-family: 'Space Mono', monospace;
-            font-weight: 700;
-            font-size: clamp(1.28rem, 6.1vw, 2.05rem);
-            letter-spacing: -0.03em;
-            line-height: 1;
-            color: var(--ink);
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-        }
-        .web-price-unit {
-            font-family: 'Space Mono', monospace;
-            font-size: 9.5px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-        html[dir="rtl"] .web-price-unit {
-            font-family: 'Cairo', 'Inter', sans-serif;
-            font-size: 11px;
-            letter-spacing: 0;
-            text-transform: none;
-        }
-        .web-specs { margin-top: 0.9rem; }
-        .web-spec-row {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.12rem;
-            padding: 0.5rem 0;
-            border-top: 1px solid var(--web-rule-soft);
-        }
-        .web-spec-row:first-child { border-top: 0; padding-top: 0; }
-        .web-spec-label {
+        @media (min-width: 640px) { .web-pkg-bullet { font-size: 13px; } }
+        html[dir="rtl"] .web-pkg-bullet { font-size: 0.84rem; line-height: 1.8; }
+        .web-pkg-key {
+            display: block;
+            margin-bottom: 0.12rem;
             font-family: 'Space Mono', monospace;
             font-size: 9px;
             letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--muted);
+            color: rgba(255, 255, 255, 0.42);
         }
-        html[dir="rtl"] .web-spec-label {
+        html[dir="rtl"] .web-pkg-key {
             font-family: 'Cairo', 'Inter', sans-serif;
-            font-size: 11px;
+            font-size: 10.5px;
             letter-spacing: 0;
             text-transform: none;
+            color: rgba(255, 255, 255, 0.48);
         }
-        .web-spec-val { font-size: 0.79rem; line-height: 1.55; color: var(--ink); }
-        html[dir="rtl"] .web-spec-val { font-size: 0.84rem; line-height: 1.85; }
-        @media (min-width: 640px) {
-            .web-band { padding: 1.7rem 1.5rem 1.8rem; }
-            .web-spec-row { grid-template-columns: 8.5rem 1fr; gap: 1.1rem; align-items: baseline; }
-            .web-diagram { width: 40px; height: 40px; }
-        }
-        .web-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            margin-top: 1.1rem;
-            padding: 0.65rem 1rem;
-            border: 1px solid var(--ink);
-            color: var(--ink);
-            font-family: 'Space Mono', monospace;
-            font-size: 9.5px;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            transition: background 0.25s ease, color 0.25s ease;
-        }
-        .web-cta:hover, .web-cta:focus-visible { background: var(--ink); color: var(--bg-paper); }
-        .web-cta svg { width: 12px; height: 12px; flex: 0 0 auto; }
-        html[dir="rtl"] .web-cta {
-            font-family: 'Cairo', 'Inter', sans-serif;
-            font-size: 12px;
-            letter-spacing: 0;
-            text-transform: none;
-        }
-        html[dir="rtl"] .web-cta svg { transform: scaleX(-1); }
-        .web-foot {
-            margin-top: 1.4rem;
-            padding-top: 1.1rem;
-            border-top: 1px solid var(--web-rule);
+        .web-pkg-price {
+            font-size: clamp(1.35rem, 6.7vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 1;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
         }
         .web-foot-label {
             display: block;
-            margin-bottom: 0.45rem;
+            margin-bottom: 0.4rem;
             font-family: 'Space Mono', monospace;
             font-size: 9px;
             letter-spacing: 0.16em;
@@ -1590,8 +1392,8 @@
             letter-spacing: 0;
             text-transform: none;
         }
-        .web-foot p { font-size: 0.79rem; line-height: 1.6; color: var(--ink); }
-        html[dir="rtl"] .web-foot p { font-size: 0.84rem; line-height: 1.85; }
+        .web-maint { font-size: 0.82rem; line-height: 1.6; color: var(--ink); }
+        html[dir="rtl"] .web-maint { font-size: 0.86rem; line-height: 1.85; }
 
         /* ---- advertising: campaign cards, dashboard surface ---- */
         .ad-ladder {
@@ -2555,161 +2357,241 @@
 
             <!-- ============================================================
                  STEP 03 — WEB & BOOKING SYSTEMS
-                 A second discipline: a spec sheet, not the video cards.
+                 Three cards, the same anatomy as the video packages in step
+                 01: numbered label, name, subtitle, what is inside, the
+                 price, one action. Same card, same system, one page.
                  ============================================================ -->
-            <section id="web-packages" class="web-band" aria-label="Website packages">
-                <div class="web-inner">
-                    <div class="web-head-top">
-                        <span class="web-badge" data-i18n="webBadge">[ WEB &amp; BOOKING SYSTEMS ]</span>
-                        <span class="web-head-meta" dir="ltr">AR / EN</span>
+            <section id="web-packages" class="mb-16 sm:mb-24" aria-label="Website packages">
+                <span data-i18n="webBadge" class="font-mono text-xs tracking-widest text-muted uppercase block mb-3">[ WEB &amp; BOOKING SYSTEMS ]</span>
+                <div class="flex items-center justify-between gap-4 mb-1">
+                    <span data-i18n="webScrollHint" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted">Swipe for all three packages ⇄</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="scrollWeb(-1)" aria-label="Previous website package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
+                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="scrollWeb(1)" aria-label="Next website package" class="w-9 h-9 rounded-full border border-gridline bg-paper/60 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-90">
+                            <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
                     </div>
+                </div>
 
-                    <div class="web-tiers">
-                        <article class="web-tier web-card">
-                            <div class="web-browser" aria-hidden="true">
-                                <span class="web-browser-dots"><i></i><i></i><i></i></span>
-                                <span class="web-browser-url" dir="ltr">clinic.com</span>
-                            </div>
-                            <div class="web-ruler" aria-hidden="true"></div>
-                            <div class="web-thumb" aria-hidden="true"><svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="1" y="1" width="118" height="64"/><path d="M1 10h118"/><rect x="8" y="18" width="58" height="8"/><path d="M8 32h46M8 37h34"/><rect x="8" y="46" width="26" height="9"/><rect x="76" y="18" width="36" height="37"/></svg></div>
-                            <div class="web-card-body">
-                                <span class="web-tier-index" dir="ltr">W / 01</span>
-                                <h3 class="web-tier-name" data-i18n="webB1Name">Basic</h3>
-                                <p class="web-tier-tag" data-i18n="webB1Tag">One page, built from zero.</p>
-                            <div class="web-price">
-                                <span class="web-price-num" dir="ltr" data-num="web.basic">10,000 – 12,000</span>
-                                <span class="web-price-unit" data-i18n="egpUnit">EGP</span>
-                            </div>
-                            <div class="web-specs">
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB1L1">Page</span>
-                                    <span class="web-spec-val" data-i18n="webB1V1">One page, designed and built from scratch, not a template.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB1L2">Type &amp; motion</span>
-                                    <span class="web-spec-val" data-i18n="webB1V2">Custom typography and motion, made for the clinic.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB1L3">Speed</span>
-                                    <span class="web-spec-val" data-i18n="webB1V3">Built to open fast on a phone.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB1L4">Mobile</span>
-                                    <span class="web-spec-val" data-i18n="webB1V4">Checked at real phone widths.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB1L5">Domain</span>
-                                    <span class="web-spec-val" data-i18n="webB1V5">We pick a strong domain and register it in your name. The yearly cost is yours.</span>
-                                </div>
-                            </div>
-                            <a class="web-cta" data-i18n-wa="webB1Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Basic%20website%20package%20%2810%2C000-12%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
-                                <span data-i18n="webB1Cta">Ask about Basic</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
-                            </a>
-                            </div>
-                        </article>
-                        <article class="web-tier web-card">
-                            <div class="web-browser" aria-hidden="true">
-                                <span class="web-browser-dots"><i></i><i></i><i></i></span>
-                                <span class="web-browser-url" dir="ltr">clinic.com/services</span>
-                            </div>
-                            <div class="web-ruler" aria-hidden="true"></div>
-                            <div class="web-thumb" aria-hidden="true"><svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="1" y="1" width="118" height="64"/><path d="M1 10h118"/><rect x="8" y="16" width="30" height="40"/><rect x="44" y="16" width="30" height="40"/><rect x="80" y="16" width="30" height="40"/><path d="M12 22h20M12 27h14M48 22h20M48 27h14M84 22h20M84 27h14"/></svg></div>
-                            <div class="web-card-body">
-                                <span class="web-tier-index" dir="ltr">W / 02</span>
-                                <h3 class="web-tier-name" data-i18n="webB2Name">Mid</h3>
-                                <p class="web-tier-tag" data-i18n="webB2Tag">A page for every service.</p>
-                            <div class="web-price">
-                                <span class="web-price-num" dir="ltr" data-num="web.mid">15,000 – 16,000</span>
-                                <span class="web-price-unit" data-i18n="egpUnit">EGP</span>
-                            </div>
-                            <div class="web-specs">
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB2L1">Pages</span>
-                                    <span class="web-spec-val" data-i18n="webB2V1">A multi-page site, one page for each service.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB2L2">Languages</span>
-                                    <span class="web-spec-val" data-i18n="webB2V2">Arabic and English, each in its own direction.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB2L3">Reels</span>
-                                    <span class="web-spec-val" data-i18n="webB2V3">A reels and video section inside the site.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB2L4">Components</span>
-                                    <span class="web-spec-val" data-i18n="webB2V4">Custom components, built for the clinic.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB2L5">Domain</span>
-                                    <span class="web-spec-val" data-i18n="webB2V5">A .com domain included: we choose it and set it up for you, free. Renewal sits inside the maintenance.</span>
-                                </div>
-                            </div>
-                            <a class="web-cta" data-i18n-wa="webB2Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Mid%20website%20package%20%2815%2C000-16%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
-                                <span data-i18n="webB2Cta">Ask about Mid</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
-                            </a>
-                            </div>
-                        </article>
-                        <article class="web-tier web-card">
-                            <div class="web-browser" aria-hidden="true">
-                                <span class="web-browser-dots"><i></i><i></i><i></i></span>
-                                <span class="web-browser-url" dir="ltr">clinic.com/booking</span>
-                            </div>
-                            <div class="web-ruler" aria-hidden="true"></div>
-                            <div class="web-thumb" aria-hidden="true"><svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="1" y="1" width="118" height="64"/><path d="M1 10h118"/><path d="M8 16h104M8 16v40M112 16v40M8 56h104"/><path d="M8 29h104M8 42h104M43 16v40M78 16v40"/><rect x="45" y="31" width="30" height="9" fill="currentColor" stroke="none"/></svg></div>
-                            <div class="web-card-body">
-                                <span class="web-tier-index" dir="ltr">W / 03</span>
-                                <h3 class="web-tier-name" data-i18n="webB3Name">Top</h3>
-                                <p class="web-tier-tag" data-i18n="webB3Tag">Your clinic takes its own bookings.</p>
-                            <div class="web-price">
-                                <span class="web-price-num" dir="ltr" data-num="web.top">20,000</span>
-                                <span class="web-price-unit" data-i18n="egpUnit">EGP</span>
-                            </div>
-                            <div class="web-specs">
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB3L1">Booking</span>
-                                    <span class="web-spec-val" data-i18n="webB3V1">A booking system that actually runs, not a contact form.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB3L2">Calendar</span>
-                                    <span class="web-spec-val" data-i18n="webB3V2">A calendar the patient picks a time from.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB3L3">Branches</span>
-                                    <span class="web-spec-val" data-i18n="webB3V3">Branches, each with its own times.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB3L4">WhatsApp</span>
-                                    <span class="web-spec-val" data-i18n="webB3V4">The booking lands on the clinic's WhatsApp.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB3L5">Admin</span>
-                                    <span class="web-spec-val" data-i18n="webB3V5">An admin panel you run yourself.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB3L6">Integrations</span>
-                                    <span class="web-spec-val" data-i18n="webB3V6">Connected to the tools the clinic already works with.</span>
-                                </div>
-                                <div class="web-spec-row">
-                                    <span class="web-spec-label" data-i18n="webB3L7">Domain</span>
-                                    <span class="web-spec-val" data-i18n="webB3V7">Same domain terms as Mid.</span>
-                                </div>
-                            </div>
-                            <a class="web-cta" data-i18n-wa="webB3Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Top%20website%20package%20%2820%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
-                                <span data-i18n="webB3Cta">Ask about Top</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
-                            </a>
-                            </div>
-                        </article>
-                    </div>
+                <div id="webScrollTrack" class="pricing-scroll-container web-track items-stretch">
 
-                    <div class="web-foot">
-                        <div>
-                            <span class="web-foot-label" data-i18n="webMaintLabel">AFTER LAUNCH</span>
-                            <p data-i18n="webMaintBody" data-tok="maint:web.maint">Maintenance is 1,500 EGP per month: hosting, updates and edits.</p>
+                    <!-- Website 01 — Basic -->
+                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-7">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40" dir="ltr">01 /</span>
                         </div>
-                    </div>
+                        <h3 data-i18n="webB1Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">Basic</h3>
+                        <span data-i18n="webB1Tag" class="web-pkg-tag">One page, built from zero.</span>
+
+                        <ul class="mt-7 space-y-3.5">
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB1L1">Page</span>
+                                    <span data-i18n="webB1V1">One page, designed and built from scratch, not a template.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB1L2">Type &amp; motion</span>
+                                    <span data-i18n="webB1V2">Custom typography and motion, made for the clinic.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB1L3">Speed</span>
+                                    <span data-i18n="webB1V3">Built to open fast on a phone.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB1L4">Mobile</span>
+                                    <span data-i18n="webB1V4">Checked at real phone widths.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB1L5">Domain</span>
+                                    <span data-i18n="webB1V5">We pick a strong domain and register it in your name. The yearly cost is yours.</span>
+                                </span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-9">
+                            <div class="border-t border-white/10 pt-6">
+                                <div class="flex items-end gap-2">
+                                    <span data-num="web.basic" class="web-pkg-price text-white" dir="ltr">10,000 – 12,000</span>
+                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
+                                </div>
+                            </div>
+                            <a class="pkg-cta mt-6" data-i18n-wa="webB1Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Basic%20website%20package%20%2810%2C000-12%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
+                                <span data-i18n="webB1Cta">Ask about Basic</span>
+                                <span class="pkg-cta-arrow" aria-hidden="true">
+                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Website 02 — Mid -->
+                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-7">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40" dir="ltr">02 /</span>
+                        </div>
+                        <h3 data-i18n="webB2Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">Mid</h3>
+                        <span data-i18n="webB2Tag" class="web-pkg-tag">A page for every service.</span>
+
+                        <ul class="mt-7 space-y-3.5">
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB2L1">Pages</span>
+                                    <span data-i18n="webB2V1">A multi-page site, one page for each service.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB2L2">Languages</span>
+                                    <span data-i18n="webB2V2">Arabic and English, each in its own direction.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB2L3">Reels</span>
+                                    <span data-i18n="webB2V3">A reels and video section inside the site.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB2L4">Components</span>
+                                    <span data-i18n="webB2V4">Custom components, built for the clinic.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB2L5">Domain</span>
+                                    <span data-i18n="webB2V5">A .com domain included: we choose it and set it up for you, free. Renewal sits inside the maintenance.</span>
+                                </span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-9">
+                            <div class="border-t border-white/10 pt-6">
+                                <div class="flex items-end gap-2">
+                                    <span data-num="web.mid" class="web-pkg-price text-white" dir="ltr">15,000 – 16,000</span>
+                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
+                                </div>
+                            </div>
+                            <a class="pkg-cta mt-6" data-i18n-wa="webB2Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Mid%20website%20package%20%2815%2C000-16%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
+                                <span data-i18n="webB2Cta">Ask about Mid</span>
+                                <span class="pkg-cta-arrow" aria-hidden="true">
+                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Website 03 — Top -->
+                    <article class="pricing-card pkg-card flex-1 min-w-[290px] sm:min-w-[330px] max-w-[440px] flex flex-col p-7 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-7">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40" dir="ltr">03 /</span>
+                        </div>
+                        <h3 data-i18n="webB3Name" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.04] text-white">Top</h3>
+                        <span data-i18n="webB3Tag" class="web-pkg-tag">Your clinic takes its own bookings.</span>
+
+                        <ul class="mt-7 space-y-3.5">
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB3L1">Booking</span>
+                                    <span data-i18n="webB3V1">A booking system that actually runs, not a contact form.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB3L2">Calendar</span>
+                                    <span data-i18n="webB3V2">A calendar the patient picks a time from.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB3L3">Branches</span>
+                                    <span data-i18n="webB3V3">Branches, each with its own times.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB3L4">WhatsApp</span>
+                                    <span data-i18n="webB3V4">The booking lands on the clinic's WhatsApp.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB3L5">Admin</span>
+                                    <span data-i18n="webB3V5">An admin panel you run yourself.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB3L6">Integrations</span>
+                                    <span data-i18n="webB3V6">Connected to the tools the clinic already works with.</span>
+                                </span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="pkg-icon" aria-hidden="true"></span>
+                                <span class="web-pkg-bullet">
+                                    <span class="web-pkg-key" data-i18n="webB3L7">Domain</span>
+                                    <span data-i18n="webB3V7">Same domain terms as Mid.</span>
+                                </span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-9">
+                            <div class="border-t border-white/10 pt-6">
+                                <div class="flex items-end gap-2">
+                                    <span data-num="web.top" class="web-pkg-price text-white" dir="ltr">20,000</span>
+                                    <span data-i18n="egpUnit" class="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 pb-1.5">EGP</span>
+                                </div>
+                            </div>
+                            <a class="pkg-cta mt-6" data-i18n-wa="webB3Wa" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Top%20website%20package%20%2820%2C000%20EGP%29." target="_blank" rel="noopener noreferrer">
+                                <span data-i18n="webB3Cta">Ask about Top</span>
+                                <span class="pkg-cta-arrow" aria-hidden="true">
+                                    <svg class="w-3 h-3 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="mt-8 sm:mt-10 max-w-2xl">
+                    <span class="web-foot-label" data-i18n="webMaintLabel">AFTER LAUNCH</span>
+                    <p class="web-maint" data-i18n="webMaintBody" data-tok="maint:web.maint">Maintenance is 1,500 EGP per month: hosting, updates and edits.</p>
                 </div>
             </section>
 
@@ -3023,6 +2905,7 @@
                 closeBtn: "Message VEX on WhatsApp",
                 closeNote: "One message. We reply the same day.",
                 webBadge: "[ WEB & BOOKING SYSTEMS ]",
+                webScrollHint: "Swipe for all three packages ⇄",
                 webB1Name: "Basic",
                 webB1Tag: "One page, built from zero.",
                 webB1L1: "Page",
@@ -3254,6 +3137,7 @@
                 closeBtn: "كلّمنا على واتساب",
                 closeNote: "رسالة واحدة، وبنرد في نفس اليوم.",
                 webBadge: "[ مواقع وأنظمة حجز ]",
+                webScrollHint: "اسحب لتشوف التلات باقات ⇄",
                 webB1Name: "الأساسية",
                 webB1Tag: "صفحة واحدة، من الصفر.",
                 webB1L1: "الصفحة",
@@ -3685,6 +3569,17 @@
         /* -------------------------------------------------------
          * 2.6 Horizontal Scroll Helper for Pricing Cards
          * ------------------------------------------------------- */
+        function scrollWeb(direction) {
+            const track = document.getElementById('webScrollTrack');
+            if (!track) return;
+            const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+            const scrollAmount = Math.min(track.clientWidth * 0.85, 420);
+            track.scrollBy({
+                left: (isRTL ? -direction : direction) * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
         function scrollPricing(direction) {
             const track = document.getElementById('pricingScrollTrack');
             if (!track) return;
