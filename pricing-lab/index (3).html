@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEX — Pricing Lab</title>
+<meta name="description" content="An experiment in a different visual language for the VEX clinic pricing page. Same copy, same prices.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Crect%20width%3D%22120%22%20height%3D%22100%22%20fill%3D%22%23F4F4F2%22%2F%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M22%2014C24.5%2014%2026.8%2025%2035%2044C42.2%2060.5%2049.5%2068%2057%2068C66.5%2068%2079%2056%2089%2045C90.5%2043.3%2089.8%2041.2%2087.5%2042.2C77.5%2046.8%2066.5%2055.5%2056.5%2056.2C47.5%2056.8%2039%2045%2031.5%2029C27.2%2019.5%2024%2014%2022%2014Z%22%2F%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M62%2056.5L88.5%2018C90.5%2015%2093.8%2014.5%2096.2%2016.5C98.8%2018.8%2099.5%2024.5%2098.2%2031C97.2%2035.8%2095.5%2040%2094.2%2042.5C93.5%2043.8%2092.2%2043.2%2092.6%2041.6C94.2%2035%2095.5%2027.5%2094%2023.2C93%2020.5%2091.2%2020.2%2089.2%2023.2L66.5%2057.2L62%2056.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VEX / PRICING LAB
+   A second visual language for the same page: liquid glass,
+   waves and glass pyramids instead of the fine grid.
+   Every word and figure below comes from /pricing/.
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --paper:#F1F2F4; --surface:#E9EBEE; --ink:#0D0E10; --muted:#6A6F76;
+  --line:rgba(13,14,16,.10); --line-2:rgba(13,14,16,.17);
+  --glass:rgba(255,255,255,.46); --glass-2:rgba(255,255,255,.62);
+  --glass-edge:rgba(255,255,255,.92); --glass-inner:rgba(255,255,255,.7);
+  --card-a:rgba(255,255,255,.80); --card-b:rgba(255,255,255,.44);
+  --shadow:0 24px 52px -28px rgba(24,32,45,.42),0 2px 6px -3px rgba(24,32,45,.14);
+  --shadow-lift:0 40px 76px -32px rgba(24,32,45,.5),0 4px 12px -5px rgba(24,32,45,.18);
+  --haze-1:rgba(142,160,184,.36); --haze-2:rgba(205,213,224,.6);
+  --sheen:rgba(255,255,255,.6);
+  --wave-a:rgba(255,255,255,.98); --wave-b:rgba(142,158,180,.62); --wave-c:rgba(255,255,255,.3);
+  --blob-a:rgba(156,173,196,.6); --blob-b:rgba(206,214,226,.65);
+  --mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --arabic:'Cairo',system-ui,sans-serif;
+  --r:22px;
+  --pad:clamp(18px,4.4vw,30px);
+  --maxw:1240px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+html[data-theme="dark"]{
+  --paper:#08090A; --surface:#121316; --ink:#F2F3F5; --muted:#8B9096;
+  --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.21);
+  --glass:rgba(255,255,255,.05); --glass-2:rgba(255,255,255,.085);
+  --glass-edge:rgba(255,255,255,.15); --glass-inner:rgba(255,255,255,.05);
+  --card-a:rgba(255,255,255,.095); --card-b:rgba(255,255,255,.03);
+  --shadow:0 28px 60px -30px rgba(0,0,0,.95),0 2px 8px -4px rgba(0,0,0,.85);
+  --shadow-lift:0 44px 88px -34px rgba(0,0,0,1),0 5px 14px -6px rgba(0,0,0,.9);
+  --haze-1:rgba(96,122,158,.22); --haze-2:rgba(255,255,255,.05);
+  --sheen:rgba(255,255,255,.12);
+  --wave-a:rgba(255,255,255,.44); --wave-b:rgba(112,138,172,.36); --wave-c:rgba(255,255,255,.07);
+  --blob-a:rgba(92,118,152,.38); --blob-b:rgba(255,255,255,.07);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  transition:background-color .5s var(--ease), color .5s var(--ease);
+}
+html[lang="ar"] body{font-family:var(--arabic); line-height:1.75}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ---------- liquid background ---------- */
+.liquid{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.liquid .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.9;
+  background:radial-gradient(circle at 40% 38%,var(--blob-a),transparent 68%)}
+.b1{width:min(62vw,760px);aspect-ratio:1;top:-14vw;inset-inline-start:-10vw;animation:drift1 26s ease-in-out infinite alternate}
+.b2{width:min(52vw,620px);aspect-ratio:1;top:34vh;inset-inline-end:-14vw;
+  background:radial-gradient(circle at 50% 50%,var(--blob-b),transparent 66%);animation:drift2 34s ease-in-out infinite alternate}
+.b3{width:min(44vw,520px);aspect-ratio:1;bottom:-16vw;inset-inline-start:26vw;opacity:.7;animation:drift1 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vw,5vh,0) scale(1.12)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-5vw,-4vh,0) scale(.94)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+html[data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.35}
+</style>
+<style>
+/* ---------- shell ---------- */
+.wrap{position:relative;z-index:2}
+.shell{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+html[lang="ar"] .mono{font-family:var(--arabic);letter-spacing:0;text-transform:none;font-size:12px}
+.mut{color:var(--muted)}
+.eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow .rule{flex:1;height:1px;background:var(--line);min-width:24px}
+.tag{border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;color:var(--muted)}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+  background:color-mix(in srgb,var(--paper) 72%,transparent);
+  border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2em;font-size:15px}
+.brand svg{width:26px;height:20px;overflow:visible}
+.brand svg path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s .25s var(--ease) forwards}
+.brand .div{width:1px;height:18px;background:var(--line-2)}
+.top-lab{color:var(--muted)}
+.top-right{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.ghost{border:1px solid var(--line-2);border-radius:999px;height:34px;padding:0 14px;font-size:12.5px;
+  font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:.3s var(--ease)}
+.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ghost.icon{width:34px;padding:0;justify-content:center}
+.ghost svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+.cta{height:38px;border-radius:999px;padding:0 18px;font-size:13px;font-weight:700;display:inline-flex;
+  align-items:center;gap:8px;background:var(--ink);color:var(--paper);transition:.3s var(--ease);
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.cta:hover{transform:translateY(-1px);box-shadow:0 16px 30px -16px rgba(0,0,0,.7)}
+.top-lab,.top-book,.top-wa{display:none}
+@media(min-width:760px){.top-lab{display:inline}.top-book{display:inline-flex}}
+@media(max-width:759px){.top-wa{display:inline-flex;width:38px;padding:0;justify-content:center}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-block:clamp(34px,6vw,78px) clamp(26px,4.6vw,50px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 72% -10%,var(--haze-1),transparent 62%),
+             radial-gradient(90% 70% at 10% 110%,var(--haze-2),transparent 66%)}
+.hero .wave{max-width:none;position:absolute;inset-inline:-6%;top:clamp(40px,10vw,120px);width:112%;height:auto;z-index:0;
+  opacity:.9;pointer-events:none;animation:waveMove 22s ease-in-out infinite alternate}
+@keyframes waveMove{from{transform:translate3d(0,-10px,0) rotate(-.6deg)}to{transform:translate3d(-2%,14px,0) rotate(.6deg)}}
+.hero-in{position:relative;z-index:1}
+.h1{font-size:clamp(2.15rem,7.2vw,5.1rem);line-height:.98;letter-spacing:-.035em;font-weight:800;
+  margin:clamp(16px,3vw,26px) 0 0;max-width:19ch;text-wrap:balance}
+html[lang="ar"] .h1{letter-spacing:0;line-height:1.28;font-weight:700;max-width:22ch}
+.h1 .w{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(8px);
+  animation:wordIn .85s var(--d,0s) var(--ease) forwards}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+.h1 em{font-style:normal;position:relative;color:var(--ink);white-space:nowrap;
+  padding:.01em .14em .04em;margin-inline:-.14em;border-radius:.16em;
+  background:linear-gradient(178deg,var(--glass-inner),var(--glass));
+  border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 -14px 26px -20px rgba(90,110,140,.5),0 14px 34px -20px rgba(24,32,45,.5);
+  backdrop-filter:blur(8px) saturate(1.4);-webkit-backdrop-filter:blur(8px) saturate(1.4)}
+html[lang="ar"] .h1 em{margin-inline-end:.18em;padding-inline:.1em}
+.hero-sub{margin:clamp(16px,2.4vw,24px) 0 0;max-width:56ch;font-size:clamp(14.5px,1.6vw,17px);
+  color:var(--muted);line-height:1.65}
+.corner{position:absolute;width:13px;height:13px;color:var(--line-2);z-index:1}
+.corner::before,.corner::after{content:"";position:absolute;background:currentColor}
+.corner::before{inset-inline-start:0;top:50%;width:100%;height:1px}
+.corner::after{top:0;inset-inline-start:50%;height:100%;width:1px}
+.c-tl{top:18px;inset-inline-start:clamp(18px,4vw,40px)}
+.c-tr{top:18px;inset-inline-end:clamp(18px,4vw,40px)}
+.c-bl{bottom:14px;inset-inline-start:clamp(18px,4vw,40px)}
+.c-br{bottom:14px;inset-inline-end:clamp(18px,4vw,40px)}
+@media(max-width:640px){.corner{display:none}}
+
+/* ---------- step nav ---------- */
+.navbar{position:sticky;top:62px;z-index:30;padding-block:10px;
+  background:color-mix(in srgb,var(--paper) 62%,transparent);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.navbar .shell{padding-inline:clamp(18px,4vw,40px)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-2);border-radius:14px;
+  overflow:hidden;background:var(--glass);box-shadow:var(--shadow)}
+.tabs a{display:flex;align-items:center;gap:8px;padding:11px clamp(8px,1.6vw,16px);font-size:12.5px;
+  font-weight:600;border-inline-end:1px solid var(--line);transition:.3s var(--ease);white-space:nowrap;overflow:hidden}
+.tabs a:last-child{border-inline-end:0}
+.tabs a i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--muted);letter-spacing:.06em}
+.tabs a:hover,.tabs a.on{background:var(--ink);color:var(--paper)}
+.tabs a:hover i,.tabs a.on i{color:color-mix(in srgb,var(--paper) 60%,transparent)}
+@media(max-width:560px){.tabs a{padding:10px 6px;font-size:11px;justify-content:center}.tabs a i{display:none}}
+
+/* ---------- sections ---------- */
+.sec{position:relative;padding-block:clamp(34px,5.4vw,74px);isolation:isolate;overflow:clip}
+.sec::before{content:"";position:absolute;z-index:-1;inset-inline:-14%;top:6%;height:86%;
+  background:radial-gradient(52% 46% at 28% 38%,var(--haze-1),transparent 72%),
+             radial-gradient(46% 42% at 74% 62%,var(--haze-2),transparent 70%);
+  filter:blur(34px);opacity:.85;pointer-events:none}
+.sec>.shell{position:relative;z-index:1}
+.field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.field svg{max-width:none;position:absolute;inset-inline-start:-16%;width:132%;height:auto;opacity:.95}
+.field.f-a svg{top:26%}
+.field.f-b svg{top:40%;transform:scaleY(-1)}
+.field.f-c svg{top:32%}
+.sec-h{max-width:22ch;font-size:clamp(1.6rem,3.6vw,2.9rem);line-height:1.06;letter-spacing:-.03em;
+  font-weight:800;margin:14px 0 0}
+html[lang="ar"] .sec-h{letter-spacing:0;line-height:1.35;font-weight:700;max-width:26ch}
+.sec-sub{max-width:62ch;color:var(--muted);margin:14px 0 0;font-size:clamp(14px,1.5vw,16px);line-height:1.7}
+.sec-lead{font-weight:600;font-size:clamp(15px,1.8vw,18px);margin:12px 0 0}
+.grid3{display:grid;gap:clamp(14px,2vw,22px);margin-top:clamp(22px,3.6vw,40px)}
+@media(min-width:900px){.grid3{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+</style>
+<style>
+/* ---------- glass card ---------- */
+.card{position:relative;display:flex;flex-direction:column;gap:0;padding:var(--pad);border-radius:var(--r);
+  background:linear-gradient(165deg,var(--card-a),var(--card-b));
+  border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 -26px 44px -34px rgba(90,110,140,.5),var(--shadow);
+  backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease),background .45s var(--ease);
+  overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,var(--glass-inner),transparent 42%);opacity:.9;z-index:-1}
+.card::after{content:"";position:absolute;inset-block-start:0;inset-inline-start:8%;width:84%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--glass-edge),transparent);pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift)}
+.card .pyr{width:40px;height:34px;margin-block-end:14px;opacity:.85}
+.card .pyr path,.card .pyr line{vector-effect:non-scaling-stroke}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:999px;
+  padding:3px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--glass-2)}
+html[lang="ar"] .pill{font-family:var(--arabic);font-size:11px;letter-spacing:0;text-transform:none}
+@media(max-width:520px){.pill{font-size:9.5px;letter-spacing:.06em;padding:3px 8px}}
+.pill b{font-weight:700}
+.count{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em;direction:ltr;unicode-bidi:isolate}
+.card h3{font-size:clamp(19px,2.4vw,23px);line-height:1.15;letter-spacing:-.02em;margin:16px 0 0;font-weight:700}
+html[lang="ar"] .card h3{letter-spacing:0;line-height:1.35}
+.card .tagline{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-block-start:6px}
+html[lang="ar"] .card .tagline{font-family:var(--arabic);letter-spacing:0;text-transform:none;font-size:12px}
+.card .desc{font-size:13.6px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+.price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-block-start:18px;
+  font-family:var(--mono);font-weight:700;font-size:clamp(24px,3.2vw,29px);letter-spacing:-.02em;line-height:1.1}
+.price .range{display:inline-flex;align-items:baseline;gap:7px;direction:ltr;unicode-bidi:isolate}
+.price .dash{font-weight:400;opacity:.55;font-size:.7em}
+.price .cur{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:400}
+.price .was{font-size:14px;color:var(--muted);text-decoration:line-through;font-weight:400;letter-spacing:0}
+.price-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-block-start:7px}
+html[lang="ar"] .price-cap{font-family:var(--arabic);letter-spacing:0;text-transform:none;font-size:12px}
+.disc{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:2px 7px;font-size:10px;
+  font-family:var(--mono);letter-spacing:.08em;background:var(--ink);color:var(--paper);font-weight:700}
+ul.checks{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;
+  font-size:13.4px;line-height:1.45;border-block-start:1px solid var(--line);padding-block-start:16px}
+ul.checks li{display:flex;gap:9px;align-items:flex-start;color:var(--ink)}
+ul.checks li svg{flex:0 0 auto;width:13px;height:13px;margin-block-start:3px;color:var(--muted)}
+ul.checks li b{font-weight:600}
+ul.checks li span.k{color:var(--muted)}
+.card .btn{margin-block-start:auto;padding-block-start:18px}
+.card .btn a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;
+  border-radius:10px;border:1px solid var(--line-2);font-size:12.5px;font-weight:700;
+  transition:.3s var(--ease);position:relative;overflow:hidden}
+.card .btn a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card .btn a svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+html[dir="rtl"] .card .btn a svg,html[dir="rtl"] .close .cta svg:last-child{transform:scaleX(-1)}
+.card.hot{background:linear-gradient(165deg,var(--glass-inner),var(--glass));border-color:var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 -26px 44px -34px rgba(90,110,140,.45),var(--shadow-lift)}
+.card.hot .btn a{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card.hot .btn a:hover{opacity:.9}
+.card.hot::before{background:linear-gradient(160deg,var(--sheen),transparent 46%)}
+.badge-rec{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .badge-rec{font-family:var(--arabic);letter-spacing:0;text-transform:none;font-size:11px}
+.rows{display:flex;flex-direction:column;gap:0;margin-block-start:14px;border-block-start:1px solid var(--line)}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:9px;
+  border-block-end:1px solid var(--line);font-size:13px}
+.row:last-child{border-block-end:0}
+.row .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .row .k{font-family:var(--arabic);letter-spacing:0;text-transform:none;font-size:11.5px}
+.row .v{font-weight:600;text-align:end}
+.row .v small{font-weight:400;color:var(--muted);font-size:11.5px}
+
+/* ---------- notes / chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;font-size:12px;color:var(--muted);background:var(--glass)}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.5}
+.fine{display:grid;gap:12px;margin-block-start:22px;padding:clamp(16px,2.4vw,22px);border-radius:16px;
+  border:1px solid var(--line);background:var(--glass);font-size:12.8px;line-height:1.65;color:var(--muted);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media(min-width:820px){.fine{grid-template-columns:1fr 1fr;gap:14px 30px}}
+.fine p{margin:0}
+
+/* ---------- invoice block ---------- */
+.invoice{margin-block-start:clamp(20px,3vw,30px);border-radius:20px;overflow:hidden;
+  border:1px solid var(--glass-edge);background:linear-gradient(165deg,var(--card-a),var(--card-b));
+  box-shadow:inset 0 1px 0 var(--glass-edge),var(--shadow);
+  backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6)}
+.inv-row{display:grid;grid-template-columns:38px 1fr;gap:12px 16px;align-items:start;
+  padding:clamp(16px,2.2vw,20px) clamp(16px,2.6vw,24px);border-block-start:1px solid var(--line)}
+.inv-row:first-child{border-block-start:0}
+@media(min-width:760px){.inv-row{grid-template-columns:44px 1fr auto;align-items:center}}
+.inv-row .letter{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;border:1px solid var(--line-2);background:var(--glass-2)}
+.inv-row h4{margin:0;font-size:14.5px;letter-spacing:-.01em}
+.inv-row p{margin:4px 0 0;font-size:12.8px;line-height:1.55;color:var(--muted)}
+.inv-row .pay{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;
+  grid-column:2;justify-self:start}
+@media(min-width:760px){.inv-row .pay{grid-column:auto;justify-self:end}}
+html[lang="ar"] .inv-row .pay{font-family:var(--arabic);letter-spacing:0;text-transform:none;font-size:11px}
+
+/* ---------- how it works rail ---------- */
+.rail{position:relative;margin-block-start:clamp(26px,4vw,42px);display:grid;gap:22px}
+@media(min-width:860px){.rail{grid-template-columns:repeat(4,1fr);gap:18px}}
+.rail .line{position:absolute;inset-inline:6px;inset-block-start:15px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line-2) 8%,var(--line-2) 92%,transparent);display:none}
+@media(min-width:860px){.rail .line{display:block}}
+.step{position:relative}
+.step .dot{direction:ltr;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);
+  font-size:11px;font-weight:700;background:var(--ink);color:var(--paper);position:relative;z-index:1;
+  box-shadow:0 0 0 4px var(--paper),0 8px 18px -8px rgba(0,0,0,.5)}
+.step h4{margin:14px 0 4px;font-size:14.5px;letter-spacing:-.01em}
+.step p{margin:0;font-size:12.8px;line-height:1.6;color:var(--muted)}
+
+/* ---------- bubbles ---------- */
+.bub{position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.35) 42%,rgba(190,200,215,.18) 62%,transparent 72%);
+  box-shadow:inset 0 -6px 14px rgba(140,155,175,.28),inset 0 6px 10px rgba(255,255,255,.7),0 10px 24px -14px rgba(30,40,60,.5);
+  border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(2px);animation:bob 7s ease-in-out infinite alternate}
+html[data-theme="dark"] .bub{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.42),rgba(255,255,255,.10) 45%,transparent 70%);
+  box-shadow:inset 0 -6px 14px rgba(255,255,255,.12),0 10px 24px -14px rgba(0,0,0,.8);border-color:rgba(255,255,255,.18)}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(9px) scale(1.03)}}
+@media(max-width:760px){.bub{display:none}}
+
+/* ---------- terms + close ---------- */
+.terms{display:grid;gap:16px;margin-block-start:clamp(22px,3.4vw,32px)}
+@media(min-width:820px){.terms{grid-template-columns:1fr 1fr}}
+.terms .box{padding:clamp(18px,2.6vw,26px);border-radius:18px;border:1px solid var(--line);
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.terms h4{margin:0 0 10px;font-size:14px;letter-spacing:-.01em}
+.terms ul{margin:0;padding-inline-start:18px;font-size:13.2px;line-height:1.7;color:var(--muted)}
+.close{margin-block-start:clamp(26px,4.4vw,46px);padding:clamp(26px,5vw,56px);border-radius:26px;
+  border:1px solid var(--glass-edge);background:linear-gradient(165deg,var(--card-a),var(--card-b));text-align:center;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5)}
+.close h3{margin:0 auto;max-width:24ch;font-size:clamp(1.35rem,3.4vw,2.3rem);line-height:1.15;
+  letter-spacing:-.03em;font-weight:800}
+html[lang="ar"] .close h3{letter-spacing:0;line-height:1.4;font-weight:700}
+.close p{margin:12px 0 0;color:var(--muted);font-size:13.5px}
+.close .cta{margin-block-start:20px;height:44px;padding:0 24px;font-size:13.5px}
+
+/* ---------- footer ---------- */
+footer.ft{position:relative;z-index:2;border-block-start:1px solid var(--line);margin-block-start:clamp(40px,7vw,80px);
+  padding-block:clamp(26px,4vw,40px)}
+.ft-in{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:flex-start;justify-content:space-between}
+.ft .name{font-weight:700;letter-spacing:.2em;font-size:14px}
+.ft .mean{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--muted);margin-block-start:6px}
+.ft a{font-size:13px;color:var(--muted);display:block;line-height:1.9}
+.ft a:hover{color:var(--ink)}
+.ft .lab{max-width:34ch;font-size:11.5px;line-height:1.6;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .h1 .w{opacity:1;transform:none;filter:none}
+}
+</style>
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="pyrG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="currentColor" stop-opacity=".3"/>
+      <stop offset=".55" stop-color="currentColor" stop-opacity=".06"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity=".16"/>
+    </linearGradient>
+    <symbol id="pyr" viewBox="0 0 40 34">
+      <path d="M20 3 37 31H3Z" fill="url(#pyrG)" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/>
+      <path d="M20 3v28" stroke="currentColor" stroke-opacity=".28" stroke-width=".8"/>
+      <path d="M20 3 3 31" stroke="currentColor" stroke-opacity=".18" stroke-width=".8"/>
+    </symbol>
+    <symbol id="ck" viewBox="0 0 12 12"><path d="M1.6 6.3 4.5 9.1 10.4 2.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 3.5A11.6 11.6 0 0 0 3.2 17.6L1.5 23l5.6-1.6A11.6 11.6 0 1 0 20.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 7.6c.4 0 .7.1.9.5l.9 1.6c.2.3.1.6-.1.8l-.6.6c-.2.2-.2.4 0 .7.5.8 1.4 1.7 2.3 2.1.3.1.5.1.7-.1l.6-.6c.2-.2.5-.3.8-.1l1.6.9c.3.2.4.5.4.8 0 1.1-.9 2-2 2.1-1.9.2-4.9-1.6-6.6-4.3-1.1-1.8-1.4-3.4-.9-4.3.2-.5.7-.8 1.2-.8Z" fill="currentColor"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <linearGradient id="rib2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--wave-a)"/>
+      <stop offset=".5" stop-color="var(--wave-b)"/>
+      <stop offset="1" stop-color="var(--wave-c)"/>
+    </linearGradient>
+    <linearGradient id="rib3" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--wave-b)"/>
+      <stop offset=".55" stop-color="var(--wave-a)"/>
+      <stop offset="1" stop-color="var(--wave-c)"/>
+    </linearGradient>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="liquid" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="shell top-in">
+    <a class="brand" href="#top" aria-label="VEX">
+      <svg viewBox="0 0 24 18" aria-hidden="true"><path pathLength="1" d="M2 7l8 8L22 3"/></svg>
+      <span>VEX</span>
+    </a>
+    <span class="top-lab mono" data-i18n="labTag">Pricing // Lab</span>
+    <div class="top-right">
+      <button class="ghost" id="lang" type="button" aria-label="Switch language"><span id="langLabel">AR</span></button>
+      <button class="ghost icon" id="theme" type="button" aria-label="Switch light or dark">
+        <svg class="i-sun"><use href="#sun"/></svg>
+        <svg class="i-moon" style="display:none"><use href="#moon"/></svg>
+      </button>
+      <a class="cta top-wa" href="https://wa.me/201507006930?text=Hello%20VEX%2C%20I%27d%20like%20to%20talk%20about%20a%20medical%20video%20package." target="_blank" rel="noopener" aria-label="WhatsApp VEX">
+        <svg width="16" height="16" style="stroke:currentColor;fill:none"><use href="#wa"/></svg>
+      </a>
+      <a class="cta top-book" href="https://wa.me/201507006930?text=Hello%20VEX%2C%20I%27d%20like%20to%20talk%20about%20a%20medical%20video%20package." target="_blank" rel="noopener">
+        <span data-i18n="navBook">Book a Call</span>
+        <svg width="13" height="13" style="stroke:currentColor;fill:none;stroke-width:1.8"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="wave" viewBox="0 0 1000 420" aria-hidden="true" preserveAspectRatio="none">
+    <g fill="none" stroke-linecap="round">
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" stroke="url(#rib2)" stroke-width="104" opacity=".09"/>
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" stroke="url(#rib2)" stroke-width="76" opacity=".14"/>
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" stroke="url(#rib2)" stroke-width="52" opacity=".24"/>
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" stroke="url(#rib2)" stroke-width="30" opacity=".5"/>
+      <path d="M-60 286C120 106 300 48 452 178S760 318 1060 104" stroke="var(--wave-a)" stroke-width="1.4" opacity=".85"/>
+      <path d="M-60 316C120 136 300 78 452 208S760 348 1060 134" stroke="var(--wave-b)" stroke-width="1" opacity=".6"/>
+      <path d="M-60 372C160 250 330 300 470 250S780 120 1060 300" stroke="url(#rib3)" stroke-width="72" opacity=".07"/>
+      <path d="M-60 372C160 250 330 300 470 250S780 120 1060 300" stroke="url(#rib3)" stroke-width="44" opacity=".14"/>
+      <path d="M-60 358C160 236 330 286 470 236S780 106 1060 286" stroke="var(--wave-a)" stroke-width="1" opacity=".45"/>
+    </g>
+  </svg>
+  <span class="bub" style="width:74px;height:74px;inset-inline-start:6%;top:26%;animation-delay:-2s"></span>
+  <span class="bub" style="width:38px;height:38px;inset-inline-end:12%;top:14%;animation-delay:-4s"></span>
+  <span class="bub" style="width:52px;height:52px;inset-inline-end:22%;top:58%;animation-delay:-6s"></span>
+  <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
+  <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
+  <div class="shell hero-in">
+    <div class="eyebrow mono">
+      <span class="tag" data-i18n="priceBadge">[ Pricing ]</span>
+      <span class="mut" data-i18n="priceCurrency">All prices in EGP</span>
+      <span class="rule"></span>
+    </div>
+    <h1 class="h1">
+      <span class="w" style="--d:.05s" data-i18n="priceHero1">Medical production that puts your clinic on screen… and turns views into</span>
+      <em class="w" style="--d:.18s" data-i18n="priceHeroBlur">bookings</em><span class="w" style="--d:.26s" data-i18n="priceHero2">.</span>
+    </h1>
+    <p class="hero-sub" data-i18n="priceHeroSub">One studio, four parts: video production, advertising, websites, and one message to start. Each part is priced on its own.</p>
+  </div>
+</section>
+
+<nav class="navbar" aria-label="Sections">
+  <div class="shell">
+    <div class="tabs">
+      <a href="#pkg-video"><i>01</i><span data-i18n="stepNav1">Video</span></a>
+      <a href="#pkg-ads"><i>02</i><span data-i18n="stepNav2">Ads</span></a>
+      <a href="#pkg-web"><i>03</i><span data-i18n="stepNav3">Websites</span></a>
+      <a href="#contact"><i>04</i><span data-i18n="stepNav4">Contact</span></a>
+    </div>
+  </div>
+</nav>
+<section class="sec" id="how" style="padding-block:clamp(26px,4vw,48px) clamp(14px,2vw,24px)">
+  <div class="shell">
+    <div class="eyebrow mono"><span class="mut" data-i18n="howBadge">[ How it works ]</span><span class="rule"></span><span class="count">01 — 04</span></div>
+    <h2 class="sec-h" data-i18n="howTitle">Clear, comfortable steps from the first contact</h2>
+    <div class="rail">
+      <span class="line" aria-hidden="true"></span>
+      <div class="step"><span class="dot">01</span><h4 data-i18n="how1T">A message or a call</h4><p data-i18n="how1D">We start with a short conversation and reply the same day.</p></div>
+      <div class="step"><span class="dot">02</span><h4 data-i18n="how2T">A call or WhatsApp</h4><p data-i18n="how2D">We take the time to understand your specialty and your clinic's message.</p></div>
+      <div class="step"><span class="dot">03</span><h4 data-i18n="how3T">Setting a visit time</h4><p data-i18n="how3D">We arrange a time that suits your schedule and the location of the clinic.</p></div>
+      <div class="step"><span class="dot">04</span><h4 data-i18n="how4T">Our representative visits</h4><p data-i18n="how4D">He walks you through the details briefly, and together you choose what suits the clinic, with no commitment up front.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pkg-video">
+  <div class="field f-a" aria-hidden="true">
+    <svg viewBox="0 0 1000 420" preserveAspectRatio="none">
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" fill="none" stroke="url(#rib2)" stroke-width="86" stroke-linecap="round" opacity=".12"/>
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" fill="none" stroke="url(#rib2)" stroke-width="52" stroke-linecap="round" opacity=".55"/>
+      <path d="M-60 286C120 106 300 48 452 178S760 318 1060 104" fill="none" stroke="var(--wave-a)" stroke-width="1.1" opacity=".8"/>
+    </svg>
+  </div>
+  <span class="bub" style="width:44px;height:44px;inset-inline-end:5%;top:12%;animation-delay:-3s"></span>
+  <div class="shell">
+    <div class="eyebrow mono">
+      <span class="tag" data-i18n="pkgBadge">[ Packages ]</span>
+      <span class="rule"></span>
+      <span class="count">01 / 03</span>
+    </div>
+    <h2 class="sec-h" data-i18n="step1Title">Video production.</h2>
+    <p class="sec-sub" data-i18n="step1Sub">Scripts, shooting and editing. Three monthly packages, each one building on the one before.</p>
+    <p class="sec-lead" data-i18n="pkgLead">You approve every reel before it goes out.</p>
+
+    <div class="grid3">
+      <article class="card">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>01</b> <i aria-hidden="true">•</i> <b data-i18n="pkg1Tag">A calm start</b></span>
+          <span class="count">01 / 03</span>
+        </div>
+        <h3 data-i18n="pkg1Name">6 Videos</h3>
+        <p class="desc" data-i18n="pkg1Desc">For trying out what video does for patient flow, without a large commitment.</p>
+        <div class="price"><b data-count="6000">6,000</b><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="perMonth">Per month</div>
+        <ul class="checks">
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg1F1">6 written scripts</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg1F2">Full editing for every video</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg1F3">A clear plan and publishing schedule</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg1F4">One shoot day at your clinic</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg1F5">End-of-month report</span></li>
+        </ul>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%206%20Videos%20package%20(6%2C000%20EGP%20a%20month)." target="_blank" rel="noopener" data-wa="pkg1">
+          <span data-i18n="pkgBtn">Ask about this package</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+
+      <article class="card hot">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>02</b> <i aria-hidden="true">•</i> <b data-i18n="pkg2Tag">Comfortable continuity</b></span>
+          <span class="badge-rec"><span aria-hidden="true">★</span> <span data-i18n="pkg2Badge">Recommended</span></span>
+        </div>
+        <h3 data-i18n="pkg2Name">10 Videos</h3>
+        <p class="desc" data-i18n="pkg2Desc">A steady monthly system that ends the question of what to film this month.</p>
+        <div class="price"><b data-count="8000">8,000</b><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="perMonth">Per month</div>
+        <ul class="checks">
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg2F1">Everything in the 6-video package</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg2F2">10 written scripts</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg2F3">Monthly plan and publishing schedule</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg2F4">One shoot day at your clinic</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg2F5">End-of-month report</span></li>
+        </ul>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%2010%20Videos%20package%20(8%2C000%20EGP%20a%20month)." target="_blank" rel="noopener" data-wa="pkg2">
+          <span data-i18n="pkgBtn">Ask about this package</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+
+      <article class="card">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>03</b> <i aria-hidden="true">•</i> <b data-i18n="pkg3Tag">Growth and data</b></span>
+          <span class="count">03 / 03</span>
+        </div>
+        <h3 data-i18n="pkg3Name">15 Videos</h3>
+        <p class="desc" data-i18n="pkg3Desc">Full coverage for the month, with versions ready to test which ads perform best.</p>
+        <div class="price"><span class="was" data-i18n="pkg3PriceWas">12,000</span><b data-count="11500">11,500</b><span class="cur" data-i18n="egpUnit">EGP</span><span class="disc" data-i18n="pkg3Discount">Discounted</span></div>
+        <div class="price-cap" data-i18n="perMonth">Per month</div>
+        <ul class="checks">
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg3F1">Everything in the 10-video package</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg3F2">15 written scripts</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg3F3">Two shoot days for all fifteen videos</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg3F4">Monthly plan and publishing schedule</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg3F5">Ad-ready 9:16 cuts</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg3F6">End-of-month report: spend and performance</span></li>
+          <li><svg><use href="#ck"/></svg><span data-i18n="pkg3F7">Picking the best videos for paid ads</span></li>
+        </ul>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%2015%20Videos%20package%20(11%2C500%20EGP%20a%20month)." target="_blank" rel="noopener" data-wa="pkg3">
+          <span data-i18n="pkgBtn">Ask about this package</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+    </div>
+    <div class="chips">
+      <span class="chip" data-i18n="vT1">You approve every reel before it goes out.</span>
+      <span class="chip" data-i18n="vT2">We reply the same day.</span>
+      <span class="chip" data-i18n="vT3">Video only. Ads and websites are priced on their own.</span>
+    </div>
+  </div>
+</section>
+<section class="sec" id="pkg-ads">
+  <div class="field f-b" aria-hidden="true">
+    <svg viewBox="0 0 1000 420" preserveAspectRatio="none">
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" fill="none" stroke="url(#rib3)" stroke-width="80" stroke-linecap="round" opacity=".12"/>
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" fill="none" stroke="url(#rib3)" stroke-width="46" stroke-linecap="round" opacity=".5"/>
+      <path d="M-60 286C120 106 300 48 452 178S760 318 1060 104" fill="none" stroke="var(--wave-a)" stroke-width="1" opacity=".7"/>
+    </svg>
+  </div>
+  <span class="bub" style="width:58px;height:58px;inset-inline-start:4%;top:8%;animation-delay:-1.5s"></span>
+  <div class="shell">
+    <div class="eyebrow mono">
+      <span class="tag" data-i18n="campBadge">[ Advertising ]</span>
+      <span class="rule"></span>
+      <span class="count">02 / 03</span>
+    </div>
+    <h2 class="sec-h" data-i18n="campTitle">The ad budget belongs to your clinic alone.</h2>
+    <p class="sec-sub" data-i18n="campSub">Three tiers, by monthly ad budget. Each one carries its own management fee, an estimate of new patients, and one page at the end of the month.</p>
+
+    <div class="grid3">
+      <article class="card">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>01</b> <i aria-hidden="true">•</i> <b data-i18n="adPillMonthly">Monthly</b></span>
+          <span class="count">01 / 03</span>
+        </div>
+        <div class="price" style="margin-block-start:14px"><span class="range" dir="ltr"><b data-count="6000">6,000</b><span class="dash">–</span><b data-count="10000">10,000</b></span><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="adBudgetLabel">Monthly ad budget</div>
+        <div class="rows">
+          <div class="row"><span class="k" data-i18n="adPatientsLabel">New patients</span><span class="v" data-i18n="adP1Body">About 30 – 50 a month</span></div>
+          <div class="row"><span class="k" data-i18n="adFeeLabel">Management</span><span class="v"><span dir="ltr">2,000</span> <span data-i18n="egpUnit">EGP</span> <small data-i18n="adFeeSuffix">/ month</small></span></div>
+          <div class="row"><span class="k" data-i18n="adReportLabel">Report</span><span class="v" style="font-weight:400" data-i18n="adReportBody">One page at the end of the month.</span></div>
+        </div>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20ad%20tier%20with%20a%206%2C000-10%2C000%20EGP%20monthly%20budget." target="_blank" rel="noopener" data-wa="ad1">
+          <span data-i18n="pkgBtn">Ask about this package</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+
+      <article class="card hot">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>02</b> <i aria-hidden="true">•</i> <b data-i18n="adPillMonthly">Monthly</b></span>
+          <span class="badge-rec"><span aria-hidden="true">★</span> <span data-i18n="pkg2Badge">Recommended</span></span>
+        </div>
+        <div class="price" style="margin-block-start:14px"><span class="range" dir="ltr"><b data-count="10000">10,000</b><span class="dash">–</span><b data-count="20000">20,000</b></span><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="adBudgetLabel">Monthly ad budget</div>
+        <div class="rows">
+          <div class="row"><span class="k" data-i18n="adPatientsLabel">New patients</span><span class="v" data-i18n="adP2Body">About 50 – 100 a month</span></div>
+          <div class="row"><span class="k" data-i18n="adFeeLabel">Management</span><span class="v"><span dir="ltr">4,500</span> <span data-i18n="egpUnit">EGP</span> <small data-i18n="adFeeSuffix">/ month</small></span></div>
+          <div class="row"><span class="k" data-i18n="adReportLabel">Report</span><span class="v" style="font-weight:400" data-i18n="adReportBody">One page at the end of the month.</span></div>
+        </div>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20ad%20tier%20with%20a%2010%2C000-20%2C000%20EGP%20monthly%20budget." target="_blank" rel="noopener" data-wa="ad2">
+          <span data-i18n="pkgBtn">Ask about this package</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+
+      <article class="card">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>03</b> <i aria-hidden="true">•</i> <b data-i18n="adPillMonthly">Monthly</b></span>
+          <span class="count">03 / 03</span>
+        </div>
+        <div class="price" style="margin-block-start:14px"><b data-count="20000">20,000</b><span class="mut" style="font-size:.7em">+</span><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="adBudgetLabel">Monthly ad budget</div>
+        <div class="rows">
+          <div class="row"><span class="k" data-i18n="adPatientsLabel">New patients</span><span class="v" data-i18n="adP3Body">About 100 – 200 a month</span></div>
+          <div class="row"><span class="k" data-i18n="adFeeLabel">Management</span><span class="v"><span dir="ltr">6,000</span> <span data-i18n="egpUnit">EGP</span> <small data-i18n="adFeeSuffix">/ month</small></span></div>
+          <div class="row"><span class="k" data-i18n="adReportLabel">Report</span><span class="v" style="font-weight:400" data-i18n="adReportBody">One page at the end of the month.</span></div>
+        </div>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20ad%20tier%20with%20a%20budget%20above%2020%2C000%20EGP%20a%20month." target="_blank" rel="noopener" data-wa="ad3">
+          <span data-i18n="pkgBtn">Ask about this package</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+    </div>
+
+    <div class="chips">
+      <span class="chip" data-i18n="aT1">The ad budget never passes through us.</span>
+      <span class="chip" data-i18n="aT2">You pick any figure inside the range.</span>
+      <span class="chip" data-i18n="aT3">Patient numbers are estimates, not guarantees.</span>
+    </div>
+
+    <div class="fine">
+      <p data-i18n="adEstimateNote">Those patient numbers are estimates from real Egyptian clinic ad accounts, not guarantees: the specialty and how fast the clinic answers move them.</p>
+      <p data-i18n="campMinNote">The minimum accepted ad budget is 6,000 EGP a month. Below that, there is not enough data to identify the best-performing video.</p>
+      <p data-i18n="adReplyNote">The ad brings the conversation; the reply speed decides whether it becomes a patient. A clinic that answers within five minutes books about 13.7% of its conversations. One that takes over two hours books about 6.7%.</p>
+      <p data-i18n="adRangeNote">You pick any figure inside the range, not only the two ends.</p>
+    </div>
+
+    <div class="invoice">
+      <div class="inv-row">
+        <span class="letter">A</span>
+        <div><h4 data-i18n="invContentLabel">Content</h4><p data-i18n="invContentBody">The video package you chose, billed every month.</p></div>
+        <span class="pay" data-i18n="invPaidVex">Paid to VEX</span>
+      </div>
+      <div class="inv-row">
+        <span class="letter">B</span>
+        <div><h4 data-i18n="invMgmtLabel">Campaign management</h4><p data-i18n="invMgmtBody">The management fee for your tier: the targeting, the watching, the pausing and scaling.</p></div>
+        <span class="pay" data-i18n="invPaidVex">Paid to VEX</span>
+      </div>
+      <div class="inv-row">
+        <span class="letter">C</span>
+        <div><h4 data-i18n="invBudgetLabel">Ad budget</h4><p data-i18n="invBudgetBody">From the clinic card inside the ad account. It never passes through us.</p></div>
+        <span class="pay" data-i18n="invPaidAd">Paid straight to the ad account</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="pkg-web">
+  <div class="field f-c" aria-hidden="true">
+    <svg viewBox="0 0 1000 420" preserveAspectRatio="none">
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" fill="none" stroke="url(#rib2)" stroke-width="84" stroke-linecap="round" opacity=".12"/>
+      <path d="M-60 300C120 120 300 62 452 192S760 332 1060 118" fill="none" stroke="url(#rib2)" stroke-width="48" stroke-linecap="round" opacity=".5"/>
+      <path d="M-60 316C120 136 300 78 452 208S760 348 1060 134" fill="none" stroke="var(--wave-a)" stroke-width="1" opacity=".7"/>
+    </svg>
+  </div>
+  <span class="bub" style="width:46px;height:46px;inset-inline-end:7%;top:16%;animation-delay:-5s"></span>
+  <div class="shell">
+    <div class="eyebrow mono">
+      <span class="tag" data-i18n="webBadge">[ Web & booking systems ]</span>
+      <span class="rule"></span>
+      <span class="count">03 / 03</span>
+    </div>
+    <h2 class="sec-h" data-i18n="step3Title">A website is engineering.</h2>
+    <p class="sec-sub" data-i18n="step3Sub">Same studio, different discipline: the structure first, then the speed, then Arabic and English that each read the right way.</p>
+
+    <div class="grid3">
+      <article class="card">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>01</b> <i aria-hidden="true">•</i> <b data-i18n="webB1Name">Basic</b></span>
+          <span class="count">01 / 03</span>
+        </div>
+        <h3 data-i18n="webB1Name">Basic</h3>
+        <p class="tagline" data-i18n="webB1Tag">One page, built from zero.</p>
+        <div class="price"><span class="range" dir="ltr"><b data-count="10000">10,000</b><span class="dash">–</span><b data-count="12000">12,000</b></span><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="onceBuilt">One-time build</div>
+        <ul class="checks">
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB1L1">Page</b> <span class="k">— <span data-i18n="webB1V1">One page, designed and built from scratch, not a template.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB1L2">Type &amp; motion</b> <span class="k">— <span data-i18n="webB1V2">Custom typography and motion, made for the clinic.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB1L3">Speed</b> <span class="k">— <span data-i18n="webB1V3">Built to open fast on a phone.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB1L4">Mobile</b> <span class="k">— <span data-i18n="webB1V4">Checked at real phone widths.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB1L5">Domain</b> <span class="k">— <span data-i18n="webB1V5">We pick a strong domain and register it in your name. The yearly cost is yours.</span></span></span></li>
+        </ul>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Basic%20website%20package%20%2810%2C000-12%2C000%20EGP%29." target="_blank" rel="noopener" data-wa="web1">
+          <span data-i18n="webB1Cta">Ask about Basic</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+
+      <article class="card hot">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>02</b> <i aria-hidden="true">•</i> <b data-i18n="webB2Name">Mid</b></span>
+          <span class="badge-rec"><span aria-hidden="true">★</span> <span data-i18n="pkg2Badge">Recommended</span></span>
+        </div>
+        <h3 data-i18n="webB2Name">Mid</h3>
+        <p class="tagline" data-i18n="webB2Tag">A page for every service.</p>
+        <div class="price"><span class="range" dir="ltr"><b data-count="15000">15,000</b><span class="dash">–</span><b data-count="16000">16,000</b></span><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="onceBuilt">One-time build</div>
+        <ul class="checks">
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB2L1">Pages</b> <span class="k">— <span data-i18n="webB2V1">A multi-page site, one page for each service.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB2L2">Languages</b> <span class="k">— <span data-i18n="webB2V2">Arabic and English, each in its own direction.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB2L3">Reels</b> <span class="k">— <span data-i18n="webB2V3">A reels and video section inside the site.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB2L4">Components</b> <span class="k">— <span data-i18n="webB2V4">Custom components, built for the clinic.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB2L5">Domain</b> <span class="k">— <span data-i18n="webB2V5">A .com domain included: we choose it and set it up for you, free. Renewal sits inside the maintenance.</span></span></span></li>
+        </ul>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Mid%20website%20package%20%2815%2C000-16%2C000%20EGP%29." target="_blank" rel="noopener" data-wa="web2">
+          <span data-i18n="webB2Cta">Ask about Mid</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+
+      <article class="card">
+        <svg class="pyr" aria-hidden="true"><use href="#pyr"/></svg>
+        <div class="card-top">
+          <span class="pill"><span data-i18n="tierWord">Tier</span> <b>03</b> <i aria-hidden="true">•</i> <b data-i18n="webB3Name">Top</b></span>
+          <span class="count">03 / 03</span>
+        </div>
+        <h3 data-i18n="webB3Name">Top</h3>
+        <p class="tagline" data-i18n="webB3Tag">Your clinic takes its own bookings.</p>
+        <div class="price"><b data-count="20000">20,000</b><span class="cur" data-i18n="egpUnit">EGP</span></div>
+        <div class="price-cap" data-i18n="onceBuilt">One-time build</div>
+        <ul class="checks">
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB3L1">Booking</b> <span class="k">— <span data-i18n="webB3V1">A booking system that actually runs, not a contact form.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB3L2">Calendar</b> <span class="k">— <span data-i18n="webB3V2">A calendar the patient picks a time from.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB3L3">Branches</b> <span class="k">— <span data-i18n="webB3V3">Branches, each with its own times.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB3L4">WhatsApp</b> <span class="k">— <span data-i18n="webB3V4">The booking lands on the clinic's WhatsApp.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB3L5">Admin</b> <span class="k">— <span data-i18n="webB3V5">An admin panel you run yourself.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB3L6">Integrations</b> <span class="k">— <span data-i18n="webB3V6">Connected to the tools the clinic already works with.</span></span></span></li>
+          <li><svg><use href="#ck"/></svg><span><b data-i18n="webB3L7">Domain</b> <span class="k">— <span data-i18n="webB3V7">Same domain terms as Mid.</span></span></span></li>
+        </ul>
+        <div class="btn"><a href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20ask%20about%20the%20Top%20website%20package%20%2820%2C000%20EGP%29." target="_blank" rel="noopener" data-wa="web3">
+          <span data-i18n="webB3Cta">Ask about Top</span><svg><use href="#arrow"/></svg></a></div>
+      </article>
+    </div>
+
+    <div class="chips">
+      <span class="chip"><span data-i18n="webMaintLabel">After launch</span> — <span data-i18n="webMaintBody">Maintenance is 1,500 EGP per month: hosting, updates and edits.</span></span>
+      <span class="chip" data-i18n="wT2">A .com domain is included from Mid.</span>
+      <span class="chip" data-i18n="wT3">Arabic and English, each in its own direction.</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="terms">
+  <div class="shell">
+    <div class="eyebrow mono"><span class="tag" data-i18n="termsBadge">[ Terms ]</span><span class="rule"></span></div>
+    <h2 class="sec-h" data-i18n="termsTitle">Clear terms from the start — peace of mind is part of the partnership.</h2>
+    <div class="terms">
+      <div class="box">
+        <h4 data-i18n="payNoteTitle">A note on payment</h4>
+        <ul>
+          <li data-i18n="term1">50% up front before shooting, and the other 50% once the reels are delivered and approved, before we schedule publishing.</li>
+          <li data-i18n="term2">All prices are in Egyptian pounds.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4 data-i18n="startNoteTitle">To get started</h4>
+        <ul><li data-i18n="term3">The clinic name and specialty, the address, the doctors appearing in the reels, and a shooting date that suits the clinic.</li></ul>
+      </div>
+    </div>
+
+    <div class="close" id="contact">
+      <span class="corner c-tl" aria-hidden="true" style="top:14px;inset-inline-start:16px"></span>
+      <span class="corner c-br" aria-hidden="true" style="bottom:14px;inset-inline-end:16px"></span>
+      <div class="mono mut" style="margin-block-end:12px"><span data-i18n="stepWord">Step</span> 04 / 04</div>
+      <h3 data-i18n="closeLine">Tell us the clinic. We will tell you which part you need.</h3>
+      <p data-i18n="closeNote">One message. We reply the same day.</p>
+      <a class="cta" href="https://wa.me/201507006930?text=Hi%20VEX%2C%20I%27d%20like%20to%20talk%20about%20my%20clinic." target="_blank" rel="noopener">
+        <svg width="16" height="16" style="stroke:currentColor;fill:none"><use href="#wa"/></svg>
+        <span data-i18n="closeBtn">Message VEX on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="shell ft-in">
+    <div>
+      <div class="name">VEX</div>
+      <div class="mean" data-i18n="footerNameMeaning">Visual excellence</div>
+    </div>
+    <div>
+      <a href="https://vexvisuals.com" target="_blank" rel="noopener">vexvisuals.com</a>
+      <a href="mailto:vexvisuals.ag@gmail.com">vexvisuals.ag@gmail.com</a>
+      <a href="tel:+201507006930" dir="ltr">+20 15 0700 6930</a>
+    </div>
+    <div>
+      <a href="/pricing/" data-i18n="liveLink">The live pricing page →</a>
+      <p class="lab" data-i18n="labNote">A separate experiment: this page is not the live pricing page. Same copy, same prices, a different visual language.</p>
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+const AR={"priceBadge":"[ الأسعار ]","priceCurrency":"الأسعار بالجنيه المصري","priceHero1":"إنتاج طبي يفرض حضور العيادة… ويحوّل","priceHeroBlur":"المشاهدات","priceHero2":" لحجوزات.","priceHeroSub":"استوديو واحد، أربع أجزاء: إنتاج الفيديو، الإعلانات، المواقع، وفي الآخر رسالة واحدة تبدأ بيها. كل جزء بسعره.","stepNav1":"فيديو","stepNav2":"إعلانات","stepNav3":"مواقع","stepNav4":"تواصل","navBook":"احجز مكالمة","howBadge":"[ خطوات ما بعد الرسالة ]","howTitle":"خطوات واضحة ومريحة من أول تواصل","how1T":"رسالة أو مكالمة","how1D":"نبدأ بحوار مختصر ونرد عليك في نفس اليوم.","how2T":"مكالمة أو واتساب","how2D":"نفهم طبيعة تخصصك ورسالة العيادة بهدوء.","how3T":"تحديد موعد الزيارة","how3D":"ننسّق وقتاً يناسب جدولك ومكان العيادة.","how4T":"زيارة مندوبنا","how4D":"يعرض التفاصيل باختصار، وتختاروا معاً ما يناسب العيادة من غير أي التزام مسبق.","pkgBadge":"[ الباقات ]","step1Title":"إنتاج الفيديو.","step1Sub":"سكربتات وتصوير ومونتاج. تلات باقات شهرية، كل واحدة بتبني على اللي قبلها.","pkgLead":"انت بتعتمد كل ريل قبل ما ينزل.","tierWord":"الباقة","perMonth":"شهرياً","pkg1Tag":"بداية هادئة","pkg1Name":"6 فيديوهات","pkg1Desc":"مناسبة لتجربة أثر الفيديو على المرضى دون التزام كبير.","pkg1F1":"6 سكربتات مكتوبة","pkg1F2":"مونتاج كامل لكل فيديو","pkg1F3":"خطة واضحة وجدول نشر","pkg1F4":"يوم تصوير واحد عندك في العيادة","pkg1F5":"تقرير في آخر الشهر","pkg2Tag":"استمرارية مريحة","pkg2Badge":"المقترح","pkg2Name":"10 فيديوهات","pkg2Desc":"نظام شهري ثابت يريحك من حيرة «هنصوّر إيه الشهر ده؟».","pkg2F1":"كل حاجة في باقة الـ 6","pkg2F2":"10 سكربتات مكتوبة","pkg2F3":"خطة شهرية وجدول نشر","pkg2F4":"يوم تصوير واحد عندك في العيادة","pkg2F5":"تقرير في آخر الشهر","pkg3Tag":"توسّع وبيانات","pkg3Name":"15 فيديو","pkg3Desc":"تغطية شاملة للشهر مع نسخ جاهزة لاختبار أفضل المواد إعلانياً.","pkg3F1":"كل حاجة في باقة الـ 10","pkg3F2":"15 سكربت مكتوب","pkg3F3":"يومين تصوير للخمستاشر فيديو","pkg3F4":"خطة شهرية وجدول نشر","pkg3F5":"نسخ 9:16 جاهزة للإعلان","pkg3F6":"تقرير آخر الشهر: الصرف والأداء","pkg3F7":"اختيار أفضل الفيديوهات للإعلانات المدفوعة","pkg3PriceWas":"12,000","pkg3Discount":"خصم","pkgBtn":"اسأل عن الباقة دي","vT1":"تعتمد كل ريل قبل نشره.","vT2":"بنرد عليك في نفس اليوم.","vT3":"فيديو بس. الإعلانات والمواقع ليها سعرها لوحدها.","campBadge":"[ الإعلانات ]","campTitle":"ميزانية الإعلان ملك لعيادتك وحدها.","campSub":"تلات باقات حسب ميزانية الإعلان الشهرية. كل واحدة ليها رسم إدارتها، وتقدير المرضى الجدد، وصفحة تقرير آخر الشهر.","adPillMonthly":"شهري","egpUnit":"جنيه","adBudgetLabel":"ميزانية الإعلان شهرياً","adPatientsLabel":"مرضى جدد","adFeeLabel":"الإدارة","adFeeSuffix":"شهرياً","adReportLabel":"التقرير","adReportBody":"صفحة واحدة آخر الشهر.","aT1":"ميزانية الإعلان ما بتعدّيش علينا.","aT2":"انت تختار أي رقم جوه النطاق.","aT3":"أرقام المرضى تقديرات، مش وعود.","adEstimateNote":"أرقام المرضى دي تقديرات من حسابات إعلانات عيادات مصرية حقيقية، مش وعود: التخصص وسرعة رد العيادة هما اللي بيحركوها.","campMinNote":"‏أقل ميزانية إعلان مقبولة هي 6,000 جنيه شهرياً؛ وأقل من ذلك لا تكفي البيانات لتحديد الفيديو الأفضل أداءً.","adReplyNote":"الإعلان بيجيب المحادثة، وسرعة الرد هي اللي بتحدد إذا كانت هتبقى مريض. العيادة اللي بترد في خمس دقايق بتحجز حوالي 13.7% من محادثاتها، واللي بتاخد أكتر من ساعتين بتحجز حوالي 6.7%.","adRangeNote":"انت تختار أي رقم جوه النطاق، مش بس الأول والآخر.","invContentLabel":"المحتوى","invContentBody":"باقة الفيديو اللي اخترتها، بتتحسب كل شهر.","invPaidVex":"يتدفع لـ VEX","invMgmtLabel":"إدارة الحملة","invMgmtBody":"رسم إدارة الباقة: الاستهداف، والمتابعة، والوقف والتوسيع.","invBudgetLabel":"ميزانية الإعلان","invBudgetBody":"من كارت العيادة جوه حساب الإعلانات. مش بتعدي علينا خالص.","invPaidAd":"يتدفع على حساب الإعلانات على طول","webBadge":"[ مواقع وأنظمة حجز ]","step3Title":"الموقع هندسة.","step3Sub":"نفس الاستوديو، وشغل مختلف: الأول الهيكل، وبعده السرعة، وبعده عربي وإنجليزي كل واحد في اتجاهه الصح.","webB1Name":"الأساسية","webB1Tag":"صفحة واحدة، من الصفر.","webB1Cta":"اسأل عن الأساسية","webB2Name":"المتوسطة","webB2Tag":"صفحة لكل خدمة.","webB2Cta":"اسأل عن المتوسطة","webB3Name":"المتقدمة","webB3Tag":"عيادتك بتحجز لوحدها.","webB3Cta":"اسأل عن المتقدمة","onceBuilt":"دفعة واحدة","webMaintLabel":"بعد التسليم","webMaintBody":"الصيانة 1,500 جنيه شهرياً: استضافة، تحديثات، وتعديلات.","wT2":"دومين .com داخل من باقة Mid.","wT3":"عربي وإنجليزي، كل واحد في اتجاهه.","termsBadge":"[ الشروط ]","termsTitle":"الشروط واضحة من البداية — راحة البال جزء من الشراكة.","payNoteTitle":"تنويه بعمليات الدفع","term1":"50% مقدمًا قبل التصوير، والـ 50% التانية بعد تسليم الحلقات والموافقة عليها وقبل جدولة النشر.","term2":"الأسعار كلها بالجنيه المصري.","startNoteTitle":"عشان نبدأ","term3":"اسم العيادة والتخصص، العنوان، الأطباء اللي هيظهروا في الحلقات، وميعاد تصوير يناسب العيادة.","stepWord":"الخطوة","closeLine":"قول لنا العيادة. وإحنا نقولك تحتاج أنهي جزء.","closeNote":"رسالة واحدة، وبنرد في نفس اليوم.","closeBtn":"كلّمنا على واتساب","footerNameMeaning":"التميز البصري","webB1L1":"الصفحة","webB1V1":"صفحة واحدة، مصمّمة ومبنية من الصفر، مش قالب جاهز.","webB1L2":"الخطوط والحركة","webB1V2":"خطوط وحركة معمولين مخصوص للعيادة.","webB1L3":"السرعة","webB1V3":"مبنية تفتح بسرعة على الموبايل.","webB1L4":"الموبايل","webB1V4":"متجرّبة على مقاسات موبايل حقيقية.","webB1L5":"الدومين","webB1V5":"نختار لك دومين قوي ونسجّله باسمك، والتكلفة السنوية عليك.","webB2L1":"الصفحات","webB2V1":"موقع متعدد الصفحات، صفحة لكل خدمة.","webB2L2":"اللغات","webB2V2":"عربي وإنجليزي، وكل لغة باتجاهها الصح.","webB2L3":"الريلز","webB2V3":"قسم ريلز وفيديو جوه الموقع.","webB2L4":"المكوّنات","webB2V4":"مكوّنات معمولة مخصوص للعيادة.","webB2L5":"الدومين","webB2V5":"دومين .com مشمول: نختاره ونظبّطه لك مجاناً، والتجديد جوه الصيانة.","webB3L1":"الحجز","webB3V1":"نظام حجز شغّال فعلاً، مش فورم تواصل.","webB3L2":"التقويم","webB3V2":"تقويم المريض يختار منه ميعاده.","webB3L3":"الفروع","webB3V3":"الفروع، ولكل فرع مواعيده.","webB3L4":"واتساب","webB3V4":"الحجز يوصل على واتساب العيادة.","webB3L5":"لوحة التحكم","webB3V5":"لوحة تحكم تديرها بنفسك.","webB3L6":"الربط","webB3V6":"مربوط بالأدوات اللي العيادة شغّالة بيها.","webB3L7":"الدومين","webB3V7":"نفس شروط الدومين بتاعة المتوسطة.","adP1Body":"حوالي 30 – 50 في الشهر","adP2Body":"حوالي 50 – 100 في الشهر","adP3Body":"حوالي 100 – 200 في الشهر","labTag":"الأسعار // مختبر","liveLink":"صفحة الأسعار الأساسية ←","labNote":"صفحة تجربة منفصلة، مش صفحة الأسعار الأساسية. نفس الكلام ونفس الأسعار، بشكل بصري مختلف."}
+const WA_AR={"ad1":"أهلاً VEX، عايز أسأل عن باقة الإعلانات بميزانية 6,000–10,000 جنيه في الشهر.","ad2":"أهلاً VEX، عايز أسأل عن باقة الإعلانات بميزانية 10,000–20,000 جنيه في الشهر.","ad3":"أهلاً VEX، عايز أسأل عن باقة الإعلانات بميزانية أكتر من 20,000 جنيه في الشهر.","web1":"مرحباً VEX، عايز أسأل عن باقة الموقع الأساسية (10,000–12,000 جنيه).","web2":"مرحباً VEX، عايز أسأل عن باقة الموقع المتوسطة (15,000–16,000 جنيه).","web3":"مرحباً VEX، عايز أسأل عن باقة الموقع المتقدمة (20,000 جنيه).","pkg1":"أهلاً VEX، عايز أسأل عن باقة 6 فيديوهات (6,000 جنيه في الشهر).","pkg2":"أهلاً VEX، عايز أسأل عن باقة 10 فيديوهات (8,000 جنيه في الشهر).","pkg3":"أهلاً VEX، عايز أسأل عن باقة 15 فيديو (11,500 جنيه في الشهر)."}
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var langBtn=document.getElementById('lang'), langLabel=document.getElementById('langLabel');
+  var themeBtn=document.getElementById('theme');
+  var iSun=themeBtn.querySelector('.i-sun'), iMoon=themeBtn.querySelector('.i-moon');
+  var nodes=[].slice.call(document.querySelectorAll('[data-i18n]'));
+  var links=[].slice.call(document.querySelectorAll('[data-wa]'));
+
+  /* remember the English that is already in the page */
+  nodes.forEach(function(el){ if(el.dataset.en===undefined) el.dataset.en=el.innerHTML; });
+  links.forEach(function(a){ if(a.dataset.hrefEn===undefined) a.dataset.hrefEn=a.getAttribute('href'); });
+
+  function setLang(lang){
+    var ar = lang==='ar';
+    root.lang = ar ? 'ar' : 'en';
+    root.dir  = ar ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){
+      var v = ar ? AR[el.dataset.i18n] : null;
+      el.innerHTML = (ar && v) ? v : el.dataset.en;
+    });
+    links.forEach(function(a){
+      if(!ar){ a.setAttribute('href', a.dataset.hrefEn); return; }
+      var t = WA_AR[a.dataset.wa];
+      if(t) a.setAttribute('href','https://wa.me/201507006930?text='+encodeURIComponent(t));
+      else a.setAttribute('href', a.dataset.hrefEn);
+    });
+    langLabel.textContent = ar ? 'EN' : 'AR';
+    try{ localStorage.setItem('vx-lab-lang', lang); }catch(e){}
+  }
+
+  function setTheme(mode){
+    root.setAttribute('data-theme', mode);
+    var dark = mode==='dark';
+    iSun.style.display = dark ? 'none' : 'block';
+    iMoon.style.display = dark ? 'block' : 'none';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    try{ localStorage.setItem('vx-lab-theme', mode); }catch(e){}
+  }
+
+  langBtn.addEventListener('click', function(){
+    setLang(root.lang==='ar' ? 'en' : 'ar');
+  });
+  themeBtn.addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+  });
+
+  /* starting state */
+  var savedTheme=null, savedLang=null;
+  try{ savedTheme=localStorage.getItem('vx-lab-theme'); savedLang=localStorage.getItem('vx-lab-lang'); }catch(e){}
+  /* ?theme=dark&lang=ar links straight to one combination */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('theme')) savedTheme=q.get('theme');
+    if(q.get('lang')) savedLang=q.get('lang');
+  }catch(e){}
+  setTheme(savedTheme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  setLang(savedLang || 'en');
+
+  /* prices count up once, when the card is on screen */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el){
+    var target=parseInt(el.dataset.count,10); if(isNaN(target)) return;
+    if(reduce){ el.textContent=target.toLocaleString('en-US'); return; }
+    var start=null, dur=900;
+    function frame(ts){
+      if(start===null) start=ts;
+      var p=Math.min((ts-start)/dur,1);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*eased).toLocaleString('en-US');
+      if(p<1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var counters=[].slice.call(document.querySelectorAll('[data-count]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ countUp(en.target); io.unobserve(en.target); }
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:.35});
+    counters.forEach(function(el){ io.observe(el); });
+  } else {
+    counters.forEach(countUp);
+  }
+
+  /* section nav: highlight the one you are in */
+  var tabs=[].slice.call(document.querySelectorAll('.tabs a'));
+  var targets=tabs.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && targets.length){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        tabs.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+en.target.id); });
+      });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    targets.forEach(function(t){ spy.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>
