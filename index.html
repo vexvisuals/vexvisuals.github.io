@@ -364,8 +364,8 @@
                words from reading through the welcome without hiding it */
             -webkit-backdrop-filter: blur(3px);
             backdrop-filter: blur(3px);
-            transition: opacity 0.42s cubic-bezier(0.37, 0, 0.63, 1),
-                        visibility 0.42s linear;
+            transition: opacity 0.82s cubic-bezier(0.22, 0.61, 0.36, 1),
+                        visibility 0.82s linear;
         }
         html.dark #vexPreloader {
             background-image:
@@ -403,6 +403,20 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+        }
+        /* the lockup settles as the page comes up: no cut, no jump */
+        #vexPreloader .pre-content {
+            transition: transform 0.82s cubic-bezier(0.22, 0.61, 0.36, 1),
+                        opacity 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, opacity;
+        }
+        #vexPreloader.is-done .pre-content {
+            transform: translateY(-10px) scale(1.018);
+            opacity: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #vexPreloader, #vexPreloader .pre-content { transition-duration: 0.24s !important; }
+            #vexPreloader.is-done .pre-content { transform: none; }
         }
         .pre-film {
             position: absolute;
@@ -882,8 +896,8 @@
 (function () {
             var preloader = document.getElementById('vexPreloader');
             if (!preloader) return;
-            var TOTAL = 1600;    /* whole screen, fade included */
-            var FADE = 420;     /* length of the .is-done fade  */
+            var TOTAL = 2050;    /* whole screen, fade included */
+            var FADE = 820;     /* length of the .is-done fade  */
             var done = false;
             function clear() {
                 if (done) return;
@@ -1068,11 +1082,12 @@
     #vxm{margin-top:44px;padding-top:26px;border-top:1px solid var(--grid-color,rgba(0,0,0,.06))}
     #vxm .row{display:flex;align-items:center;gap:22px}
     #vxm .stage{position:relative;width:104px;height:104px;flex:0 0 auto}
-    #vxm .disc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:0}
-    #vxm .disc .db{fill:none;stroke:currentColor;stroke-width:2}
-    #vxm .disc .dg{fill:none;stroke:currentColor;stroke-width:1;opacity:.5}
-    #vxm .disc .dc{fill:currentColor}
+    #vxm .disc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
     #vxm .disc svg{display:block;width:100%;height:100%}
+    @media (max-width:560px){
+      #vxm{margin-top:18px;padding-top:14px}
+      #view-home > main{padding-bottom:26px !important}
+    }
     #vxm .disc:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
     #vxm .disc .db{fill:var(--ink)}
     #vxm .disc .dg{fill:none;stroke:var(--muted,#6E6E6E);stroke-width:.9}
@@ -1106,9 +1121,9 @@
       <div class="row">
         <div class="stage" style="margin-left:14px">
           <button class="disc" id="vxmp" type="button" aria-label="Play the sound" aria-pressed="false">
-            <svg viewBox="0 0 168 168" aria-hidden="true"><rect class="db" x="2" y="2" width="164" height="164"/><rect class="dg" x="24" y="24" width="120" height="120"/><rect class="dg" x="38" y="38" width="92" height="92"/><rect class="dg" x="52" y="52" width="64" height="64"/><rect class="dc" x="64" y="64" width="40" height="40"/></svg>
+            <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83"/><circle class="dg" cx="84" cy="84" r="30"/><circle class="dg" cx="84" cy="84" r="37"/><circle class="dg" cx="84" cy="84" r="44"/><circle class="dg" cx="84" cy="84" r="51"/><circle class="dg" cx="84" cy="84" r="58"/><circle class="dg" cx="84" cy="84" r="65"/><circle class="dg" cx="84" cy="84" r="72"/><circle class="dg" cx="84" cy="84" r="79"/><circle class="dc" cx="84" cy="84" r="17"/></svg>
           </button>
-          <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><rect x="6.6" y="0" width="6.8" height="6.8"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
+          <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="3" r="3.4"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
         </div>
         <div>
           <span class="lbl">[ A pause ]</span>
