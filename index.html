@@ -850,10 +850,10 @@
     <div id="vexField" aria-hidden="true"></div>
 <div id="vexPreloader" aria-hidden="true">
         <div class="pre-scrim"></div>
+        <span class="pre-sq" aria-hidden="true"></span>
         <div class="pre-content">
           <div class="pre-lockup">
             <img class="pre-mark" src="assets/mark-warm.png" alt="" width="640" height="450">
-            <div class="pre-dart" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><circle class="vxd-e" cx="44" cy="54" r="12.5"/><circle class="vxd-e" cx="76" cy="54" r="12.5"/><rect class="vxd-e" x="49" y="73" width="22" height="6" rx="1.5"/></svg></div>
           </div>
           <span class="pre-line" data-i18n="preWelcome">Welcome to VEX</span>
     <style id="vxd-css">
@@ -898,6 +898,12 @@
             setTimeout(clear, TOTAL + 700);
         })();
     </script>
+    <!-- Forms: squares with feathered edges and long rules. No circles anywhere. -->
+    
+<div id="vxForms" aria-hidden="true">
+  <span class="s1-a"></span><span class="s1-b"></span><span class="s1-c"></span>
+  <span class="s1-rule s1-ra"></span><span class="s1-rule s1-rb"></span>
+</div>
     <!-- Scroll progress hairline (fills as you move down the page) -->
     <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
@@ -1062,7 +1068,10 @@
     #vxm{margin-top:44px;padding-top:26px;border-top:1px solid var(--grid-color,rgba(0,0,0,.06))}
     #vxm .row{display:flex;align-items:center;gap:22px}
     #vxm .stage{position:relative;width:104px;height:104px;flex:0 0 auto}
-    #vxm .disc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+    #vxm .disc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:0}
+    #vxm .disc .db{fill:none;stroke:currentColor;stroke-width:2}
+    #vxm .disc .dg{fill:none;stroke:currentColor;stroke-width:1;opacity:.5}
+    #vxm .disc .dc{fill:currentColor}
     #vxm .disc svg{display:block;width:100%;height:100%}
     #vxm .disc:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
     #vxm .disc .db{fill:var(--ink)}
@@ -1097,9 +1106,9 @@
       <div class="row">
         <div class="stage" style="margin-left:14px">
           <button class="disc" id="vxmp" type="button" aria-label="Play the sound" aria-pressed="false">
-            <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83"/><circle class="dg" cx="84" cy="84" r="30"/><circle class="dg" cx="84" cy="84" r="37"/><circle class="dg" cx="84" cy="84" r="44"/><circle class="dg" cx="84" cy="84" r="51"/><circle class="dg" cx="84" cy="84" r="58"/><circle class="dg" cx="84" cy="84" r="65"/><circle class="dg" cx="84" cy="84" r="72"/><circle class="dg" cx="84" cy="84" r="79"/><circle class="dc" cx="84" cy="84" r="17"/></svg>
+            <svg viewBox="0 0 168 168" aria-hidden="true"><rect class="db" x="2" y="2" width="164" height="164"/><rect class="dg" x="24" y="24" width="120" height="120"/><rect class="dg" x="38" y="38" width="92" height="92"/><rect class="dg" x="52" y="52" width="64" height="64"/><rect class="dc" x="64" y="64" width="40" height="40"/></svg>
           </button>
-          <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="3" r="3.4"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
+          <svg class="arm" id="vxma" viewBox="0 0 20 44" aria-hidden="true"><rect x="6.6" y="0" width="6.8" height="6.8"/><rect x="9" y="3" width="2" height="32"/><rect x="4.5" y="33.5" width="11" height="7" rx="1"/></svg>
         </div>
         <div>
           <span class="lbl">[ A pause ]</span>
@@ -3199,5 +3208,47 @@ html[dir="rtl"] .hero-portrait { --hp-dir: -1; }
   addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
 })();
 </script>
+
+<style id="forms">
+
+#vexLiquid, #vexLiquid2, #vexLight { display: none !important; }
+#vxForms{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+html.dark #vexField{background-image:
+  radial-gradient(58% 46% at 82% 0%, rgba(255,255,255,.06) 0%, rgba(255,255,255,.018) 52%, rgba(255,255,255,0) 78%),
+  linear-gradient(180deg,#0C0C0C 0%,#080808 55%,#050505 100%)}
+html.dark #halftoneCanvas{display:none}
+html.dark #vexPreloader::before{display:none}
+html.dark .pre-scrim{background:radial-gradient(64% 46% at 50% 51%,rgba(255,255,255,.035) 0%,rgba(255,255,255,0) 72%)}
+html.dark section, html.dark #vxm{border-top:1px solid rgba(255,255,255,.07)}
+html.dark{--grid-color:rgba(255,255,255,.095)}
+:root{--grid-color:rgba(0,0,0,.038)}
+
+/* 1 FIELD: soft feathered squares, edges dissolved into the paper, two long rules. */
+.s1-a,.s1-b,.s1-c{position:absolute;display:block;background:var(--k1);filter:blur(34px)}
+.s1-a{left:56%;top:-8%;width:46vmax;height:40vmax;opacity:.85}
+.s1-b{left:-10%;top:58%;width:34vmax;height:28vmax;background:var(--k2);opacity:.7}
+.s1-c{left:66%;top:52%;width:15vmax;height:15vmax;filter:blur(20px);background:var(--k2);opacity:.9}
+.s1-rule{position:absolute;left:0;right:0;height:1px;background:var(--rule);opacity:.9}
+.s1-ra{top:62vh}.s1-rb{top:126vh;opacity:.5}
+:root{--k1:rgba(17,17,17,.13);--k2:rgba(17,17,17,.09);--rule:rgba(17,17,17,.16)}
+html.dark{--k1:rgba(244,244,242,.12);--k2:rgba(244,244,242,.085);--rule:rgba(244,244,242,.15)}
+</style>
+
+<style id="intro-dark">
+/* --- intro v6: 5's composition, plain black, no dots, no flanking squares,
+   WELCOME TO VEX larger. Lockup centred, mark size unchanged, no frame, no rule. --- */
+html.dark #vexPreloader{background-image:none !important;background-color:#080808 !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html.dark #vexPreloader::before{display:none !important}
+.pre-sq{display:none !important}
+.pre-art{display:none !important}
+html.dark .pre-scrim{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.dark .pre-content{z-index:3;position:relative}
+html.dark .pre-mark{filter:none !important;opacity:1}
+html.dark .pre-line{color:#F4F4F2 !important;opacity:1 !important;text-shadow:none !important;
+  font-size:clamp(15px,1.7vw,24px) !important;letter-spacing:.46em !important;text-indent:.46em;
+  padding:0 !important;margin-top:34px;position:relative}
+html.dark .pre-line::before,html.dark .pre-line::after{display:none !important;content:none !important}
+</style>
 </body>
 </html>

@@ -650,7 +650,7 @@
         .how-step {
             position: relative;
         }
-        .how-dot {
+        .how-dot { border-radius:0 !important;box-shadow:none !important;
             position: relative;
             z-index: 2;
             display: inline-flex;
@@ -670,23 +670,14 @@
             letter-spacing: 0.1em;
             line-height: 1;
         }
-        .how-pulse {
-            position: absolute;
-            inset: -1px;
-            border-radius: 9999px;
-            border: 1px solid var(--ink);
-            opacity: 0;
-            pointer-events: none;
-        }
+        .how-pulse{display:none}
         .how-step.is-lit .how-dot {
             background: var(--ink);
             border-color: var(--ink);
             color: var(--bg-paper);
-            box-shadow: 0 0 0 7px var(--how-halo), 0 0 30px 9px var(--how-glow);
+            
         }
-        .how-step.is-lit .how-pulse {
-            animation: howPulse 0.95s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-        }
+        .how-step.is-lit .how-pulse{display:none}
         @keyframes howPulse {
             0% { transform: scale(1); opacity: 0.40; }
             100% { transform: scale(2.15); opacity: 0; }
@@ -758,9 +749,7 @@
             .how-step::after {
                 width: calc(100% + 24px);
             }
-            .how-step.is-lit .how-pulse {
-                animation: none;
-            }
+            .how-step.is-lit .how-pulse{display:none}
         }
         @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
             .how-step::after {
@@ -2321,7 +2310,7 @@
                                 <path class="vx-film-perf" d="M-60 300 C 120 120, 300 62, 452 192 S 760 332, 980 118" stroke-width="32" stroke-dasharray="2 15"/>
                                 <path class="vx-film-edge" d="M-60 300 C 120 120, 300 62, 452 192 S 760 332, 980 118" stroke-width="1.2" transform="translate(0,-24)"/>
                             </g>
-                            <circle class="vx-bubble" cx="806" cy="86" r="17"/>
+                            
                         </svg>
                     </div>
                     <div class="vx-form vx-form--film-b">
@@ -2596,8 +2585,8 @@
                                 <path d="M-80 250 C 150 70, 330 320, 540 210 S 900 40, 1290 190" class="vx-film-edge" stroke-width="1.3" transform="translate(0,-64)"/>
                                 <path d="M-80 250 C 150 70, 330 320, 540 210 S 900 40, 1290 190" class="vx-film-edge" stroke-width="1" transform="translate(0,62)" opacity="0.55"/>
                             </g>
-                            <circle class="vx-bubble" cx="1002" cy="96" r="21"/>
-                            <circle class="vx-bubble" cx="196" cy="150" r="11"/>
+                            
+                            
                         </svg>
                     </div>
                 </div>
@@ -2782,8 +2771,8 @@
                                 <ellipse cx="320" cy="320" rx="238" ry="118" class="vx-film-edge" stroke-width="1.6" transform="translate(0,-14)"/>
                                 <ellipse cx="320" cy="320" rx="238" ry="118" class="vx-film-edge" stroke-width="1" transform="translate(0,13)" opacity="0.5"/>
                             </g>
-                            <circle class="vx-bubble" cx="500" cy="150" r="24"/>
-                            <circle class="vx-bubble" cx="168" cy="470" r="9"/>
+                            
+                            
                         </svg>
                     </div>
                 </div>
