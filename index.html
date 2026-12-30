@@ -690,11 +690,63 @@
             #activeReelTitle { font-size: 11px; line-height: 1.45; }
         }
     </style>
+<script>/* theme before first paint: no flash of the wrong register */
+(function(){try{var t=localStorage.getItem('vex-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');}}catch(e){}})();
+</script>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between selection:bg-ink selection:text-paper">
 
     <!-- VEX FIELD: the atmosphere layer, behind every section -->
     <div id="vexField" aria-hidden="true"></div>
+    <!-- Intro: the lockup, drawn. No film, no image, no bytes. ~2s including the fade. -->
+    <div id="vexIntro" aria-hidden="true">
+      <div class="vi-in">
+        <div class="vi-lock">
+          <span class="vi-word"><i>V</i><i>E</i><i>X</i></span>
+          <svg class="vi-dart" viewBox="0 0 120 120" aria-hidden="true"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="currentColor"/><circle cx="44" cy="54" r="12.5" fill="var(--bg-paper)"/><circle cx="76" cy="54" r="12.5" fill="var(--bg-paper)"/><rect x="49" y="73" width="22" height="6" rx="1.5" fill="var(--bg-paper)"/></svg>
+        </div>
+        <span class="vi-rule"></span>
+        <span class="vi-line">MEDICAL VIDEO PRODUCTION</span>
+      </div>
+    </div>
+    <style>
+      #vexIntro{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:var(--bg-paper);color:var(--ink);
+        animation:viFailsafe 1ms linear 2600ms forwards;will-change:opacity}
+      @keyframes viFailsafe{to{opacity:0;visibility:hidden}}
+      #vexIntro.vi-out{opacity:0;transition:opacity .42s cubic-bezier(.4,0,.2,1)}
+      .vi-in{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,1.6vw,20px);transform:translateY(0)}
+      #vexIntro.vi-out .vi-in{transform:translateY(-6px);transition:transform .42s cubic-bezier(.4,0,.2,1)}
+      .vi-lock{display:flex;align-items:center;gap:clamp(10px,1.2vw,16px)}
+      .vi-word{display:inline-flex;font-weight:800;letter-spacing:-.045em;line-height:.82;
+        font-size:clamp(58px,10.5vw,132px);font-feature-settings:"ss01" 1}
+      .vi-word i{font-style:normal;display:inline-block;opacity:0;transform:translateY(14px);
+        animation:viLetter .5s cubic-bezier(.16,1,.3,1) forwards}
+      .vi-word i:nth-child(1){animation-delay:.02s}
+      .vi-word i:nth-child(2){animation-delay:.09s}
+      .vi-word i:nth-child(3){animation-delay:.16s}
+      @keyframes viLetter{to{opacity:1;transform:translateY(0)}}
+      .vi-dart{width:clamp(26px,3.4vw,44px);height:auto;opacity:0;transform:scale(.84) rotate(-6deg);
+        animation:viDart .58s cubic-bezier(.16,1,.3,1) .26s forwards}
+      @keyframes viDart{to{opacity:1;transform:scale(1) rotate(0)}}
+      .vi-rule{display:block;height:1px;width:0;background:currentColor;opacity:.28;animation:viRule .62s cubic-bezier(.16,1,.3,1) .34s forwards}
+      @keyframes viRule{to{width:min(62vw,340px)}}
+      .vi-line{font-family:'Space Mono',ui-monospace,monospace;font-size:clamp(9px,1vw,11px);letter-spacing:.34em;
+        text-transform:uppercase;opacity:0;animation:viLine .5s ease .5s forwards}
+      html[dir="rtl"] .vi-line{letter-spacing:0}
+      @keyframes viLine{to{opacity:.55}}
+      @media (prefers-reduced-motion: reduce){
+        .vi-word i,.vi-dart,.vi-rule,.vi-line{animation:none!important;opacity:1!important;transform:none!important}
+        .vi-rule{width:min(62vw,340px)!important}
+        .vi-line{opacity:.55!important}
+        #vexIntro.vi-out .vi-in{transform:none!important}
+      }
+    </style>
+    <script>(function(){var el=document.getElementById('vexIntro');if(!el)return;
+      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var OUT=reduce?760:1620, GONE=reduce?1180:2060;
+      setTimeout(function(){el.classList.add('vi-out')},OUT);
+      setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},GONE);})();
+    </script>
     <!-- Scroll progress hairline (fills as you move down the page) -->
     <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
