@@ -2092,25 +2092,68 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
             if (!card || !slot || !reel || card.classList.contains('is-playing')) return;
 
             const playerId = 'vexreel' + currentReelIndex;
-            const params = [
-                'api=1',
-                'player_id=' + playerId,
-                'autoplay=1',
-                'muted=1',   /* the only autoplay every browser allows; the sound is switched on the moment the player starts, inside the click */
-                'title=0', 'byline=0', 'portrait=0', 'logo=0', 'badge=0',
-                'like=0', 'watchlater=0', 'share=0', 'embed=0', 'pip=0',
-                'dnt=1',
-                'quality=' + (reel.best || '1080p')
-            ].join('&');
+            let reelStarted = false;
+            let gen = 0;
+            let frame = null;
 
-            const frame = document.createElement('iframe');
-            frame.src = 'https://player.vimeo.com/video/' + reel.id + '?' + params;
-            frame.dataset.playerId = playerId;
-            frame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
-            frame.setAttribute('allowfullscreen', '');
-            frame.setAttribute('title', reel.title);
-            slot.innerHTML = '';
-            slot.appendChild(frame);
+            function mount(muted) {
+                const my = ++gen;
+                const params = [
+                    'api=1',
+                    'player_id=' + playerId,
+                    'autoplay=1',
+                    'muted=' + (muted ? 1 : 0),
+                    'title=0', 'byline=0', 'portrait=0', 'logo=0', 'badge=0',
+                    'like=0', 'watchlater=0', 'share=0', 'embed=0', 'pip=0',
+                    'dnt=1',
+                    'quality=' + (reel.best || '1080p')
+                ].join('&');
+
+                const f = document.createElement('iframe');
+                f.src = 'https://player.vimeo.com/video/' + reel.id + '?' + params;
+                f.dataset.playerId = playerId;
+                f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+                f.setAttribute('allowfullscreen', '');
+                f.setAttribute('title', reel.title);
+                slot.innerHTML = '';
+                slot.appendChild(f);
+
+                const onReady = function (event) {
+                    if (my !== gen) { window.removeEventListener('message', onReady); return; }
+                    if (event.origin !== VIMEO_ORIGIN) return;
+                    let data = event.data;
+                    if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
+                    if (!data || data.event !== 'ready') return;
+                    window.removeEventListener('message', onReady);
+                    reelPost(f, 'addEventListener', 'timeupdate');
+                    reelPost(f, 'addEventListener', 'ended');
+                    reelPost(f, 'addEventListener', 'play');
+                    /* quality: setQuality is a Plus/PRO/Business method, so on a
+                       free Vimeo account the player ignores it and keeps its own
+                       ladder. The request is here for the day the account has it. */
+                    reelPost(f, 'setQuality', reel.best || '1080p');
+                };
+
+                /* the sound: the clip is asked to start with the volume up, which
+                   a browser only allows because a click on the card started it. If
+                   that is refused the fallback below restarts it muted, and this
+                   same handler turns the volume on as soon as it is playing. */
+                const onPlay = function (event) {
+                    if (my !== gen) { window.removeEventListener('message', onPlay); return; }
+                    if (event.origin !== VIMEO_ORIGIN) return;
+                    let msg = event.data;
+                    if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch (err) { return; } }
+                    if (!msg || msg.event !== 'play') return;
+                    reelStarted = true;
+                    window.removeEventListener('message', onPlay);
+                    reelPost(f, 'setVolume', 1);
+                    reelPost(f, 'setMuted', false);
+                };
+
+                window.addEventListener('message', onReady);
+                window.addEventListener('message', onPlay);
+                return f;
+            }
 
             card.classList.add('is-playing');
             reelClockStarted = false;
@@ -2119,33 +2162,12 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
 
             guardReelEnd(reel);
 
-            const onReady = function (event) {
-                if (event.origin !== VIMEO_ORIGIN) return;
-                let data = event.data;
-                if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
-                if (!data || data.event !== 'ready') return;
-                window.removeEventListener('message', onReady);
-                reelPost(frame, 'addEventListener', 'timeupdate');
-                reelPost(frame, 'addEventListener', 'ended');
-                reelPost(frame, 'addEventListener', 'play');
-                /* sound: the clip starts muted so it is never blocked, and the
-                   first play event - which only happens because someone pressed
-                   the card - turns the volume up and clears the mute flag. */
-                const onPlay = function (event) {
-                    if (event.origin !== VIMEO_ORIGIN) return;
-                    let msg = event.data;
-                    if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch (err) { return; } }
-                    if (!msg || msg.event !== 'play') return;
-                    window.removeEventListener('message', onPlay);
-                    reelPost(frame, 'setVolume', 1);
-                    reelPost(frame, 'setMuted', false);
-                };
-                window.addEventListener('message', onPlay);
-                /* quality: setQuality is a Plus/PRO/Business method, so on a free
-                   Vimeo account the player ignores it and keeps its own ladder. */
-                reelPost(frame, 'setQuality', reel.best || '1080p');
-            };
-            window.addEventListener('message', onReady);
+            frame = mount(false);
+            setTimeout(function () {
+                if (!reelStarted && frame && frame.isConnected && card.classList.contains('is-playing')) {
+                    frame = mount(true);
+                }
+            }, 1600);
         }
 
 
