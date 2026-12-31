@@ -2132,6 +2132,25 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
                        free Vimeo account the player ignores it and keeps its own
                        ladder. The request is here for the day the account has it. */
                     reelPost(f, 'setQuality', reel.best || '1080p');
+                    /* ask what renditions the clip actually has, then take the
+                       highest one the player will give rather than a guess */
+                    const onQualities = function (event) {
+                        if (my !== gen) { window.removeEventListener('message', onQualities); return; }
+                        if (event.origin !== VIMEO_ORIGIN) return;
+                        let msg = event.data;
+                        if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch (err) { return; } }
+                        if (!msg || msg.method !== 'getQualities' || !Array.isArray(msg.value)) return;
+                        window.removeEventListener('message', onQualities);
+                        let best = '';
+                        msg.value.forEach(function (q) {
+                            const id = String((q && q.id) || '');
+                            if (!/^\d+p$/.test(id)) return;
+                            if (!best || parseInt(id, 10) > parseInt(best, 10)) best = id;
+                        });
+                        if (best) reelPost(f, 'setQuality', best);
+                    };
+                    window.addEventListener('message', onQualities);
+                    reelPost(f, 'getQualities');
                 };
 
                 /* the sound: the clip is asked to start with the volume up, which
@@ -2167,7 +2186,7 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
                 if (!reelStarted && frame && frame.isConnected && card.classList.contains('is-playing')) {
                     frame = mount(true);
                 }
-            }, 1600);
+            }, 4000);
         }
 
 
