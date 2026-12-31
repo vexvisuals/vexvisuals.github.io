@@ -2096,11 +2096,11 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
                 'api=1',
                 'player_id=' + playerId,
                 'autoplay=1',
-                'muted=1',
+                'muted=1',   /* the only autoplay every browser allows; the sound is switched on the moment the player starts, inside the click */
                 'title=0', 'byline=0', 'portrait=0', 'logo=0', 'badge=0',
                 'like=0', 'watchlater=0', 'share=0', 'embed=0', 'pip=0',
                 'dnt=1',
-                'quality=' + (reel.best || 'auto')
+                'quality=' + (reel.best || '1080p')
             ].join('&');
 
             const frame = document.createElement('iframe');
@@ -2127,7 +2127,23 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
                 window.removeEventListener('message', onReady);
                 reelPost(frame, 'addEventListener', 'timeupdate');
                 reelPost(frame, 'addEventListener', 'ended');
-                if (reel.best) reelPost(frame, 'setQuality', reel.best);
+                reelPost(frame, 'addEventListener', 'play');
+                /* sound: the clip starts muted so it is never blocked, and the
+                   first play event - which only happens because someone pressed
+                   the card - turns the volume up and clears the mute flag. */
+                const onPlay = function (event) {
+                    if (event.origin !== VIMEO_ORIGIN) return;
+                    let msg = event.data;
+                    if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch (err) { return; } }
+                    if (!msg || msg.event !== 'play') return;
+                    window.removeEventListener('message', onPlay);
+                    reelPost(frame, 'setVolume', 1);
+                    reelPost(frame, 'setMuted', false);
+                };
+                window.addEventListener('message', onPlay);
+                /* quality: setQuality is a Plus/PRO/Business method, so on a free
+                   Vimeo account the player ignores it and keeps its own ladder. */
+                reelPost(frame, 'setQuality', reel.best || '1080p');
             };
             window.addEventListener('message', onReady);
         }
