@@ -2028,6 +2028,7 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
         const VIMEO_ORIGIN = 'https://player.vimeo.com';
         let reelEndGuard = null;
         let reelClockStarted = false;
+        let reelProgressed = false;
 
         function reelPost(frame, method, value) {
             if (!frame || !frame.contentWindow) return;
@@ -2075,6 +2076,7 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
             if (data.event === 'ended' || data.event === 'finish') { stopActiveReel(); return; }
             if (data.event === 'timeupdate' && data.data) {
                 const now = data.data.seconds, total = data.data.duration;
+                if (typeof now === 'number' && now > 0.2) reelProgressed = true;
                 if (!reelClockStarted && typeof now === 'number' && now > 0.2) {
                     reelClockStarted = true;
                     startReelClock(now);
@@ -2147,7 +2149,16 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
                             if (!/^\d+p$/.test(id)) return;
                             if (!best || parseInt(id, 10) > parseInt(best, 10)) best = id;
                         });
-                        if (best) reelPost(f, 'setQuality', best);
+                        if (best) {
+                            reelPost(f, 'setQuality', best);
+                            /* a 4K rendition can stall on a phone: if nothing has
+                               played six seconds later, step down to 1080p */
+                            if (parseInt(best, 10) > 1080) {
+                                setTimeout(function () {
+                                    if (my === gen && !reelProgressed) reelPost(f, 'setQuality', '1080p');
+                                }, 6000);
+                            }
+                        }
                     };
                     window.addEventListener('message', onQualities);
                     reelPost(f, 'getQualities');
@@ -2176,6 +2187,7 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
 
             card.classList.add('is-playing');
             reelClockStarted = false;
+            reelProgressed = false;
             const closeBtn = document.getElementById('activeReelClose');
             if (closeBtn) { closeBtn.classList.remove('hidden'); closeBtn.classList.add('flex'); }
 
