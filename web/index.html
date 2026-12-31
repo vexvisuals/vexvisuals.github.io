@@ -2819,8 +2819,8 @@ html.dark .pre-line::before,html.dark .pre-line::after{display:none !important;c
 </style>
     <script>
     /* /web only: a block is fully there as soon as it enters the viewport.
-       No stagger, no waiting for a threshold, and a failsafe that shows
-       everything if the observer never fires. */
+       No stagger and no waiting for a threshold; if the browser has no
+       observer, everything is simply shown. */
     (function () {
         var page = document.getElementById('wsPage');
         if (!page) return;
@@ -2837,7 +2837,6 @@ html.dark .pre-line::before,html.dark .pre-line::after{display:none !important;c
             });
         }, { rootMargin: '0px', threshold: 0 });
         els.forEach(function (el) { io.observe(el); });
-        setTimeout(function () { els.forEach(show); }, 1200);
     })();
     </script>
     <script>
