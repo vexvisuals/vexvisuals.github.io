@@ -1021,6 +1021,10 @@
         <style id="ws-css">
     /* /web only: the feathered square blocks come off, the two long rules stay */
     #vxForms .s1-a,#vxForms .s1-b,#vxForms .s1-c{display:none !important}
+    /* /web only: reveals land as soon as the block is on screen, in under a third of a second */
+    #wsPage .vxr{opacity:0;transform:translateY(10px);transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)}
+    #wsPage .vxr.vxr-in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){#wsPage .vxr{opacity:1;transform:none;transition:none}}
     #wsPage .vxws-row{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:28px;padding:26px 0;border-bottom:1px solid var(--grid-color,rgba(0,0,0,.06))}
     #wsPage .vxws-num{font-family:'Space Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:var(--muted,#6E6E6E);line-height:1.9}
     #wsPage .vxws-row h3,#wsPage .vxws-row p{letter-spacing:normal}
@@ -1030,7 +1034,7 @@
     <div id="wsPage" class="page-view relative z-20">
         <main class="w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24">
 
-            <div class="border-b border-gridline pb-10 sm:pb-14 mb-10 sm:mb-14">
+            <div class="border-b border-gridline pb-10 sm:pb-14 mb-10 sm:mb-14" data-sec="1">
                 <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
                     <span data-i18n="wsBadge" class="inline-flex items-center px-3 py-1 rounded-sm border border-gridline bg-paperDark/70 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink">[ SERVICE — WEBSITES ]</span>
                     <span data-i18n="wsStatus" class="font-mono text-[10px] sm:text-[11px] tracking-widest text-muted uppercase flex items-center gap-2">
@@ -1051,7 +1055,7 @@
             <section class="mb-10 sm:mb-14">
                 <h2 data-i18n="wsIncludes" class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-muted mb-6">What the service includes</h2>
                 <div class="border-t border-gridline">
-                <div class="vxws-row">
+                <div class="vxws-row" data-sec="1">
                     <span class="vxws-num" aria-hidden="true"><span dir="ltr">01</span><span class="rtl-only">١</span></span>
                     <div>
                         <h3 data-i18n="ws1Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">We understand the clinic</h3>
@@ -1059,7 +1063,7 @@
                         <p data-i18n="ws1b" class="text-sm sm:text-base text-muted leading-relaxed max-w-3xl mt-2">We define the messages that reassure the patient from the first second.</p>
                     </div>
                 </div>
-                <div class="vxws-row">
+                <div class="vxws-row" data-sec="1">
                     <span class="vxws-num" aria-hidden="true"><span dir="ltr">02</span><span class="rtl-only">٢</span></span>
                     <div>
                         <h3 data-i18n="ws2Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">We write the content</h3>
@@ -1067,7 +1071,7 @@
                         <p data-i18n="ws2b" class="text-sm sm:text-base text-muted leading-relaxed max-w-3xl mt-2">An Arabic version and an English version, depending on your audience.</p>
                     </div>
                 </div>
-                <div class="vxws-row">
+                <div class="vxws-row" data-sec="1">
                     <span class="vxws-num" aria-hidden="true"><span dir="ltr">03</span><span class="rtl-only">٣</span></span>
                     <div>
                         <h3 data-i18n="ws3Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">We design and build</h3>
@@ -1075,7 +1079,7 @@
                         <p data-i18n="ws3b" class="text-sm sm:text-base text-muted leading-relaxed max-w-3xl mt-2">Fast loading and a smooth experience on a phone.</p>
                     </div>
                 </div>
-                <div class="vxws-row">
+                <div class="vxws-row" data-sec="1">
                     <span class="vxws-num" aria-hidden="true"><span dir="ltr">04</span><span class="rtl-only">٤</span></span>
                     <div>
                         <h3 data-i18n="ws4Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">We set it up to be found and to book</h3>
@@ -1083,7 +1087,7 @@
                         <p data-i18n="ws4b" class="text-sm sm:text-base text-muted leading-relaxed max-w-3xl mt-2">A direct WhatsApp link, so booking never means hunting for a number.</p>
                     </div>
                 </div>
-                <div class="vxws-row">
+                <div class="vxws-row" data-sec="1">
                     <span class="vxws-num" aria-hidden="true"><span dir="ltr">05</span><span class="rtl-only">٥</span></span>
                     <div>
                         <h3 data-i18n="ws5Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">We hand it over and stay with you</h3>
@@ -1094,13 +1098,13 @@
                 </div>
             </section>
 
-            <section class="border-t border-gridline pt-8 sm:pt-10 mb-10 sm:mb-14">
+            <section class="border-t border-gridline pt-8 sm:pt-10 mb-10 sm:mb-14" data-sec="1">
                 <h2 data-i18n="wsWhyTitle" class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-muted mb-5">Why VEX?</h2>
                 <p data-i18n="wsWhy1" class="text-sm sm:text-base text-ink leading-relaxed max-w-3xl">We work in the medical sector only.</p>
                 <p data-i18n="wsWhy2" class="text-sm sm:text-base text-muted leading-relaxed max-w-3xl mt-3">Real photos and material from your own place wherever possible.</p>
             </section>
 
-            <section class="border-t border-gridline pt-8 sm:pt-10">
+            <section class="border-t border-gridline pt-8 sm:pt-10" data-sec="1">
                 <p data-i18n="wsResult" class="text-xl sm:text-2xl lg:text-[32px] font-bold tracking-tight leading-snug text-ink max-w-3xl">The result: a patient arrives, understands your value at once, and books with peace of mind.</p>
                 <div class="flex flex-wrap items-center gap-3 sm:gap-4 mt-8 sm:mt-10">
                     <button type="button" onclick="openModal('campaignModal')" class="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-ink text-paper text-xs sm:text-sm font-medium tracking-tight hover:opacity-85 transition-all duration-300">
@@ -2813,5 +2817,77 @@ html.dark .pre-line{color:#F4F4F2 !important;opacity:1 !important;text-shadow:no
   padding:0 !important;margin-top:34px;position:relative}
 html.dark .pre-line::before,html.dark .pre-line::after{display:none !important;content:none !important}
 </style>
+    <script>
+    /* /web only: a block is fully there as soon as it enters the viewport.
+       No stagger, no waiting for a threshold, and a failsafe that shows
+       everything if the observer never fires. */
+    (function () {
+        var page = document.getElementById('wsPage');
+        if (!page) return;
+        var els = [].slice.call(page.querySelectorAll('[data-sec]'));
+        if (!els.length) return;
+        function show(el) { el.classList.add('vxr-in'); }
+        els.forEach(function (el) { el.classList.add('vxr'); });
+        if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+        var io = new IntersectionObserver(function (list) {
+            list.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                io.unobserve(en.target);
+                show(en.target);
+            });
+        }, { rootMargin: '0px', threshold: 0 });
+        els.forEach(function (el) { io.observe(el); });
+        setTimeout(function () { els.forEach(show); }, 1200);
+    })();
+    </script>
+    <script>
+    /* /web only: a horizontal finger swipe moves one section, in reading
+       direction. Vertical scrolling is untouched and no key is captured. */
+    (function () {
+        var page = document.getElementById('wsPage');
+        if (!page) return;
+        var secs = [].slice.call(page.querySelectorAll('[data-sec]'));
+        if (secs.length < 2) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function offset() { return window.innerWidth <= 640 ? 76 : 92; }
+        function isRtl() { return document.documentElement.getAttribute('dir') === 'rtl'; }
+        function current() {
+            var y = window.scrollY + offset() + 8, idx = 0;
+            for (var i = 0; i < secs.length; i++) {
+                if (secs[i].getBoundingClientRect().top + window.scrollY <= y) idx = i;
+            }
+            return idx;
+        }
+        function go(i) {
+            i = Math.max(0, Math.min(secs.length - 1, i));
+            var y = secs[i].getBoundingClientRect().top + window.scrollY - offset();
+            window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+        }
+        function blocked(el) {
+            if (!el) return false;
+            var t = el.tagName;
+            return t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || el.isContentEditable;
+        }
+        function modalOpen() {
+            var m = document.getElementById('campaignModal');
+            return !!(m && !m.classList.contains('hidden'));
+        }
+        var sx = 0, sy = 0, st = 0;
+        document.addEventListener('touchstart', function (e) {
+            if (e.touches.length !== 1) return;
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+        }, { passive: true });
+        document.addEventListener('touchend', function (e) {
+            if (!e.changedTouches.length) return;
+            var dx = e.changedTouches[0].clientX - sx;
+            var dy = e.changedTouches[0].clientY - sy;
+            if (Date.now() - st > 700) return;
+            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+            var forward = isRtl() ? dx < 0 : dx > 0;
+            go(current() + (forward ? 1 : -1));
+        }, { passive: true });
+    })();
+    </script>
 </body>
 </html>
