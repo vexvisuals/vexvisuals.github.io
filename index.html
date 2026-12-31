@@ -620,7 +620,44 @@
             .vex-watermark { display: none !important; }
         }
 
-        /* Phone: the badge + status line stack instead of fighting for one row */
+        /* Arabic hero typography: the Arabic set needs more leading than the Latin one.
+   Applies at every width to the home hero only; the Latin view keeps its values. */
+html[dir="rtl"] #view-home .hero-headline {
+    line-height: 1.22 !important;
+    letter-spacing: 0 !important;
+    margin-bottom: 2.5rem !important;
+}
+html[dir="rtl"] #view-home .badge-row {
+    margin-bottom: 2.25rem !important;
+    row-gap: .8rem !important;
+}
+html[dir="rtl"] #view-home p[data-i18n="heroSubtitle"] {
+    line-height: 1.9 !important;
+    margin-bottom: 1.75rem !important;
+}
+html[dir="rtl"] #view-home .hero-clinic-line {
+    line-height: 1.8 !important;
+    margin-bottom: 1.75rem !important;
+}
+html[dir="rtl"] #view-home p[data-i18n="heroTrustLine"] {
+    line-height: 1.85 !important;
+    margin-bottom: 2rem !important;
+}
+html[dir="rtl"] #view-home .kinetic-reveal.kinetic-delay-3 { margin-bottom: 2rem !important; }
+html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
+
+/* the same pass, tuned for the phone, where the type is smaller */
+@media (max-width: 640px) {
+    html[dir="rtl"] #view-home .hero-headline { line-height: 1.28 !important; margin-bottom: 1.9rem !important; }
+    html[dir="rtl"] #view-home .badge-row { margin-bottom: 1.6rem !important; row-gap: .7rem !important; }
+    html[dir="rtl"] #view-home p[data-i18n="heroSubtitle"] { line-height: 1.95 !important; margin-bottom: 1.45rem !important; }
+    html[dir="rtl"] #view-home .hero-clinic-line { line-height: 1.85 !important; margin-bottom: 1.45rem !important; }
+    html[dir="rtl"] #view-home p[data-i18n="heroTrustLine"] { line-height: 1.95 !important; margin-bottom: 1.75rem !important; }
+    html[dir="rtl"] #view-home .kinetic-reveal.kinetic-delay-3 { margin-bottom: 1.9rem !important; }
+    html[dir="rtl"] #vxm { margin-top: 2rem !important; }
+}
+
+/* Phone: the badge + status line stack instead of fighting for one row */
         @media (max-width: 560px) {
             .badge-row {
                 flex-direction: column !important;
