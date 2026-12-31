@@ -2130,38 +2130,10 @@ html[dir="rtl"] #vxm { margin-top: 2.75rem !important; }
                     reelPost(f, 'addEventListener', 'timeupdate');
                     reelPost(f, 'addEventListener', 'ended');
                     reelPost(f, 'addEventListener', 'play');
-                    /* quality: setQuality is a Plus/PRO/Business method, so on a
-                       free Vimeo account the player ignores it and keeps its own
-                       ladder. The request is here for the day the account has it. */
+                    /* quality: 1080p is the rendition he asked for. The player
+                       honours the request when the account allows it; on a free
+                       Vimeo plan it can still fall back to auto per viewer. */
                     reelPost(f, 'setQuality', reel.best || '1080p');
-                    /* ask what renditions the clip actually has, then take the
-                       highest one the player will give rather than a guess */
-                    const onQualities = function (event) {
-                        if (my !== gen) { window.removeEventListener('message', onQualities); return; }
-                        if (event.origin !== VIMEO_ORIGIN) return;
-                        let msg = event.data;
-                        if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch (err) { return; } }
-                        if (!msg || msg.method !== 'getQualities' || !Array.isArray(msg.value)) return;
-                        window.removeEventListener('message', onQualities);
-                        let best = '';
-                        msg.value.forEach(function (q) {
-                            const id = String((q && q.id) || '');
-                            if (!/^\d+p$/.test(id)) return;
-                            if (!best || parseInt(id, 10) > parseInt(best, 10)) best = id;
-                        });
-                        if (best) {
-                            reelPost(f, 'setQuality', best);
-                            /* a 4K rendition can stall on a phone: if nothing has
-                               played six seconds later, step down to 1080p */
-                            if (parseInt(best, 10) > 1080) {
-                                setTimeout(function () {
-                                    if (my === gen && !reelProgressed) reelPost(f, 'setQuality', '1080p');
-                                }, 6000);
-                            }
-                        }
-                    };
-                    window.addEventListener('message', onQualities);
-                    reelPost(f, 'getQualities');
                 };
 
                 /* the sound: the clip is asked to start with the volume up, which
